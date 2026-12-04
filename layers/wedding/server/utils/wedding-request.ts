@@ -12,7 +12,12 @@ export const WEDDING_ADMIN_COOKIE = 'wedding_admin'
 
 // A host that keeps weddings somewhere other than `weddings/` sets these on the
 // request before any handler runs. README.md › Shared host.
-declare module 'nitro/h3' {
+//
+// Declared on 'h3', not 'nitro/h3': nitro/h3 is an `export *` of h3, which
+// TypeScript cannot augment through, so the fields would silently not apply in a
+// repo with two h3 copies. Nuxt's tsconfig maps 'h3' to Nitro's h3 v2, the
+// module that declares H3EventContext.
+declare module 'h3' {
   interface H3EventContext {
     wedding?: WeddingConfig
     /** Path the wedding is mounted under, such as `/maya-and-theo`. Empty at the root. */
