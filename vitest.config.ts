@@ -1,8 +1,8 @@
-// Tests run inside workerd through @cloudflare/vitest-pool-workers, so the
+// Tests run inside workerd through @cloudflare/vitest-plugin, so the
 // guest-list store is exercised against a real D1 with the real migrations.
 import { fileURLToPath } from 'node:url'
 
-import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-pool-workers'
+import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-plugin'
 import { defineConfig } from 'vitest/config'
 
 const migrationsPath = fileURLToPath(new URL('./server/db/migrations', import.meta.url))
