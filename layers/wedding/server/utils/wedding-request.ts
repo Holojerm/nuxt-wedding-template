@@ -1,4 +1,4 @@
-import type { H3Event } from 'h3'
+import type { H3Event } from 'nitro/h3'
 
 import {
   WEDDING_DEV_COOKIE,
@@ -12,7 +12,7 @@ export const WEDDING_ADMIN_COOKIE = 'wedding_admin'
 
 // A host that keeps weddings somewhere other than `weddings/` sets these on the
 // request before any handler runs. README.md › Shared host.
-declare module 'h3' {
+declare module 'nitro/h3' {
   interface H3EventContext {
     wedding?: WeddingConfig
     /** Path the wedding is mounted under, such as `/maya-and-theo`. Empty at the root. */

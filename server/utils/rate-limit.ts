@@ -1,5 +1,5 @@
 import { kv } from '@nuxthub/kv'
-import type { H3Event } from 'h3'
+import type { H3Event } from 'nitro/h3'
 
 // Fixed-window counter in KV, keyed by name and client IP. KV is eventually
 // consistent, so a burst can overshoot by a few requests; for RSVP lookups

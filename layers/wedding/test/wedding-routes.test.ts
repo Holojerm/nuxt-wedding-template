@@ -6,7 +6,7 @@
 
 import { env } from 'cloudflare:test'
 import { drizzle } from 'drizzle-orm/d1'
-import * as h3 from 'h3'
+import * as h3 from 'nitro/h3'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import * as schema from '../../../server/db/schema'
