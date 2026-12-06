@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "slug": "nuxt-wedding-template",
+  "name": "Wedding template demo",
+  "stage": "personal",
+  "urls": {
+    "prod": "https://nuxt-wedding-template.jeremy-ettlinger.workers.dev",
+    "health": "/"
+  },
+  "workers": ["nuxt-wedding-template"],
+  "bindings": {
+    "d1": [{ "name": "nuxt-wedding-template-db", "id": "f9379b05-a94e-4763-bb58-55ae33278498" }],
+    "kv": ["53969ae2be514d779b4921e0dda6abf0"]
+  },
+  "crons": [],
+  "deploy": "manual",
+  "template": null,
+  "features": {
+    "auth": false,
+    "billing": false,
+    "posthog": null,
+    "opsEvents": false
+  },
+  "search": { "indexable": false },
+  "secrets": [],
+  "links": {
+    "github": "https://github.com/Holojerm/nuxt-wedding-template"
+  }
+}
