@@ -55,6 +55,11 @@ export interface WeddingPhoto {
   credit?: { author: string; license: string; licenseUrl: string; sourceUrl: string; note?: string }
   /** Kept off the home page: shown only by the Nearby place or place to stay that names it. */
   guideOnly?: boolean
+  /**
+   * Scrolls behind the names when the layout is `reel`, instead of standing as a plate lower on
+   * the home page. With no photo marked, the reel shows every home page photo and the plates stay.
+   */
+  reel?: boolean
 }
 
 /** Decimal degrees, WGS 84: what every map site shows for a place. */

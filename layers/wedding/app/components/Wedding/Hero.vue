@@ -12,8 +12,17 @@ const props = defineProps<{
 }>()
 const url = useWeddingUrl()
 
-const layout = computed(() => props.wedding.look.layout)
+const reel = computed(() => reelPhotos(props.wedding))
+// A reel with nothing to show is drawn as the invitation it otherwise sits on.
+const layout = computed(() => {
+  const chosen = props.wedding.look.layout
+  return chosen === 'reel' && !reel.value.length ? 'formal' : chosen
+})
 const photo = computed(() => heroPhoto(props.wedding))
+// The reel's photos appear nowhere else when they are marked for it (`platePhotos`).
+const reelOnly = computed(() => reel.value.some((p) => p.reel))
+// The script's ampersand reads as a small "e", so a written name says "and".
+const amp = computed(() => (props.wedding.look.type === 'handwritten' ? 'and' : '&'))
 const longest = computed(() =>
   longestWord(`${props.wedding.couple.first} ${props.wedding.couple.second}`),
 )
@@ -23,17 +32,33 @@ const FRAME = {
   lush: 'flex flex-col items-center gap-6 py-20 text-center sm:py-28',
   spare: 'flex flex-col items-start gap-6 py-16 sm:py-32',
   relaxed: 'grid items-center gap-12 py-12 sm:py-20 md:grid-cols-2',
+  // Room above and below the panel, and at its sides on a wide screen, for the photos.
+  reel: 'relative z-10 flex justify-center pt-36 pb-20 sm:py-32',
 } as const
+const CENTERED = new Set(['formal', 'lush', 'reel'])
 </script>
 
 <template>
   <div>
-    <section :class="{ 'wedding-field': layout === 'lush' }">
+    <section
+      :class="{
+        'wedding-field': layout === 'lush',
+        'wedding-reel relative isolate overflow-hidden bg-muted': layout === 'reel',
+      }"
+    >
       <div
         class="mx-auto max-w-(--ui-container) px-4 sm:px-6"
         :class="[FRAME[layout], { 'pb-40 sm:pb-56': layout === 'lush' && photo }]"
       >
-        <div :class="layout === 'relaxed' ? 'wedding-names-box flex flex-col items-start gap-6' : 'contents'">
+        <div
+          :class="
+            layout === 'relaxed'
+              ? 'wedding-names-box flex flex-col items-start gap-6'
+              : layout === 'reel'
+                ? 'wedding-reel-panel wedding-names-box flex w-full max-w-2xl flex-col items-center gap-6 bg-default px-5 py-12 text-center sm:px-12 sm:py-16'
+                : 'contents'
+          "
+        >
           <WeddingOrnament size="lg" />
           <WeddingLabel :text="`${wedding.city} · ${wedding.date?.slice(0, 4) ?? ''}`" />
 
@@ -43,7 +68,7 @@ const FRAME = {
             :style="{ '--wedding-longest': longest }"
           >
             {{ wedding.couple.first }}
-            <span class="wedding-and italic text-primary">&amp;</span>
+            <span class="wedding-and italic text-primary">{{ amp }}</span>
             {{ wedding.couple.second }}
           </h1>
           <h1
@@ -80,7 +105,7 @@ const FRAME = {
           />
           <div
             class="flex flex-wrap gap-3"
-            :class="{ 'justify-center': layout === 'formal' || layout === 'lush' }"
+            :class="{ 'justify-center': CENTERED.has(layout) }"
           >
             <UButton v-if="!closed" :to="url('/rsvp')" size="xl">RSVP</UButton>
             <UButton
@@ -118,6 +143,7 @@ const FRAME = {
           sizes="lg:100vw xl:100vw xxl:50vw 3xl:560px"
         />
       </div>
+      <WeddingReel v-if="layout === 'reel'" :photos="reel" :described="reelOnly" />
     </section>
 
     <div

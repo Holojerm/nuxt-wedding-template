@@ -13,7 +13,7 @@ export const mayatheo: WeddingConfig = {
   hosts: ['mayatheo.example.com', 'nuxt-wedding-template.jeremy-ettlinger.workers.dev'],
   couple: { first: 'Maya', second: 'Theo' },
   title: 'Maya & Theo',
-  look: PRESET_LOOKS.letterpress,
+  look: PRESET_LOOKS.keepsake,
   date: '2027-06-12',
   timeZone: 'America/New_York',
   city: 'Pittsburgh',
