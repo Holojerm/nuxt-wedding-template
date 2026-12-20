@@ -7,6 +7,7 @@ import type { WeddingPhoto } from '../../../shared/utils/wedding-types'
 // note and the address. DESIGN.md › The Nearby page.
 const props = defineProps<{ entry: NumberedItem; photo?: WeddingPhoto; city: string }>()
 const item = props.entry.item
+const mapHref = guideMapsLink(item, props.city)
 
 // The map's pin, so it has the pin's size (NearbyMap.vue).
 const NUMBER =
@@ -74,7 +75,8 @@ onBeforeUnmount(() => observer?.disconnect())
     </div>
     <div class="mt-1 flex flex-wrap gap-x-3 sm:gap-x-5">
       <a
-        :href="mapsLink(item, city)"
+        v-if="mapHref"
+        :href="mapHref"
         target="_blank"
         rel="noopener"
         class="inline-flex min-h-11 items-center gap-1 rounded-sm text-sm text-primary underline underline-offset-4 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-primary"

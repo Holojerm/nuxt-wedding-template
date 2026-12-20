@@ -295,6 +295,8 @@ with no photos or map, since most couples start with neither.
 - **A place** (`WeddingGuidePlace`) is one short row: name (`text-2xl`), `area` in `secondary`, two
   lines of the note, then Map and Website as 44px targets. "More" opens the rest of the note and
   the address. The clipped text is still in the page, so browser search finds it.
+- **Map** shows only on an entry with an `address` or a `position`. One with neither is a note
+  ("Sunset"), not a place.
 - **`area`** is one free line, a town, a distance or both, because that is how a guest sorts a list
   of places. There is no `kind` field: the section's title already says it.
 
@@ -318,8 +320,8 @@ these are near each other, and near the venue?"; directions are the maps app's j
 
 ## Links out
 
-- An address is always a map link, built by `mapsLink()`, `eventMapsLink()` or `venueMapsLink()`
-  in `shared/utils/wedding-links.ts`. Never build a maps URL in a component.
+- An address is always a map link, built by `mapsLink()`, `eventMapsLink()`, `venueMapsLink()` or
+  `guideMapsLink()` in `shared/utils/wedding-links.ts`. Never build a maps URL in a component.
 - Wherever the venue appears with its details, so does a link to `venue.url`: on its name at a
   glance and on any event held there (`isAtVenue()`), or as "About the venue" under a heading.
 - Text the couple writes goes through `WeddingText`, which links the `https://` addresses in it

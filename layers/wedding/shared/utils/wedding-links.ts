@@ -2,7 +2,7 @@
 // wedding.ts, so test/wedding-links.test.ts can call them directly.
 
 import { normalizeName } from './wedding'
-import type { WeddingConfig, WeddingEvent } from './wedding-types'
+import type { WeddingConfig, WeddingEvent, WeddingGuideItem } from './wedding-types'
 
 /** What stands in for a place not settled yet, which no map can find. */
 const UNSETTLED = /\bto (?:come|be (?:announced|confirmed|decided|determined))$|^tb[acd]$/i
@@ -49,6 +49,21 @@ export function eventMapsLink(
   return isAtVenue(event, wedding.venue)
     ? venueMapsLink(wedding)
     : mapsLink({ name: event.venue, address: event.address }, wedding.city)
+}
+
+/**
+ * Where an entry on the Nearby page leads. Without an address it opens at the
+ * entry's own position, as a search by name can land elsewhere. Null with
+ * neither: the entry is a note ("Sunset"), not a place.
+ */
+export function guideMapsLink(
+  item: Pick<WeddingGuideItem, 'name' | 'address' | 'position'>,
+  city: string,
+): string | null {
+  if (item.address?.trim()) return mapsLink(item, city)
+  if (!item.position) return null
+  const { lat, lng } = item.position
+  return `https://maps.google.com/?q=${lat},${lng}`
 }
 
 export interface TextPart {

@@ -77,7 +77,8 @@ A wedding with a `guide` gets a Nearby page. Each place needs a `name` and a `no
 also have:
 
 - `area`: where it is, in a few words ("Oakland, 5 min on foot");
-- `address` and `url`;
+- `address` and `url`. An entry with neither an `address` nor a `position` is a note, not a place,
+  and gets no Map link;
 - `photo`: the `src` of an entry in `photos`. Give that photo `guideOnly: true` to keep it off
   the home page. Its caption and credit are listed at the foot of the Nearby page;
 - `position`: `{ lat, lng }` in decimal degrees, from the place's page on openstreetmap.org or
