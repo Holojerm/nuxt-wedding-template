@@ -143,6 +143,7 @@
 /* The first line of a form's next step takes focus so it is read out
  * (useStepFocus). It can't be acted on, so it gets no ring. */
 [data-step-start]:focus {
+  /* design-check-ignore: not a control, as above */
   outline: none;
 }
 
