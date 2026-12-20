@@ -7,7 +7,9 @@ import {
   addressLines,
   csvField,
   dayOf,
+  guestErrorMessage,
   localDate,
+  looksLikeEmail,
   normalizeName,
   rsvpDaysLeft,
   parseGuestImport,
@@ -395,6 +397,30 @@ describe('song requests', () => {
     expect((await listHouseholds(db, wedding.slug))[0]?.songRequest).toBe('September')
     await saveRsvp(db, wedding, h!.id, { guests, songRequest: '' })
     expect((await listHouseholds(db, wedding.slug))[0]?.songRequest).toBeNull()
+  })
+})
+
+describe('what a guest is told', () => {
+  const failed = (statusCode: number, message: string) => ({ statusCode, data: { message } })
+
+  it('passes on a sentence the API wrote, and nothing else', () => {
+    const closed = 'RSVPs have closed. Please email us.'
+    expect(guestErrorMessage(failed(409, closed), 'Try again.')).toBe(closed)
+    // A failed validation carries the validator's JSON; a 5xx, our own fault.
+    expect(guestErrorMessage(failed(400, '[{"code":"invalid_format"}]'), 'Try again.')).toBe(
+      'Try again.',
+    )
+    expect(guestErrorMessage(failed(500, 'D1_ERROR'), 'Try again.')).toBe('Try again.')
+    expect(guestErrorMessage(failed(429, 'Too many requests'), 'Try again.')).toMatch(/^Too many/)
+    expect(guestErrorMessage(new TypeError('Failed to fetch'), 'Try again.')).toBe('Try again.')
+    expect(guestErrorMessage(null, 'Try again.')).toBe('Try again.')
+  })
+
+  it('catches a half-typed email', () => {
+    expect(looksLikeEmail(' sam@example.com ')).toBe(true)
+    for (const bad of ['sam@', 'sam@example', 'sam example.com', 'sam @example.com']) {
+      expect(looksLikeEmail(bad), bad).toBe(false)
+    }
   })
 })
 

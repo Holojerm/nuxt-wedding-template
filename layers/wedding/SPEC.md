@@ -45,6 +45,7 @@ pages don't exist there.
 | `/faq` | Questions | Dress code explained, kids, plus-ones, accessibility, photos, deadline. Plain text, searchable |
 | `/rsvp` | Reply | See RSVP flow below |
 | `/guide` | Nearby | Things to do around the venue, from the config's `guide`; linked as "Nearby" only when present |
+| any other address | Not found | Says so in the couple's own layout with a way back to their home page, and answers 404 |
 | `/address` | Save-the-date addresses | Personal link `/address?code=` (or name lookup) collects a mailing address. Never linked from public pages |
 | `/manage` | Couple's back office | See Admin below. Never linked from public pages |
 | `/labels` | Printing | Avery 5160 address labels (30 per letter sheet) from collected addresses; country omitted for domestic mail |
@@ -76,7 +77,7 @@ buttons, "Joyfully accepts" / "Regretfully declines". If attending an event with
 full-width meal choice. Per person: dietary notes. Per household: optional email, a note to
 the couple, and a song request. A plus-one slot asks for the guest's name only if they're coming (R3, R7).
 
-**Validate** on submit, naming the first problem in plain words. The server re-validates
+**Validate** on submit, naming the first problem in plain words, a mistyped email included. The server re-validates
 everything: the guest must be on this invitation, the event must be one the household is invited
 to, and the meal must be one the event offers.
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The shell for every wedding page: the couple's theme on <html>, a quiet
-// header with RSVP always one tap away, and a draft ribbon while the config
-// still holds placeholder copy.
+// header that stays put so RSVP is always one tap away, and a draft ribbon
+// (which scrolls off) while the config still holds placeholder copy.
 const wedding = useWedding()
 const url = useWeddingUrl()
 
@@ -47,6 +47,9 @@ watch(
   },
 )
 
+// A long pair of names takes two lines of the fixed-height header, so it is set smaller.
+const longTitle = wedding.title.length > 16
+
 const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 'Date to come'))
 </script>
 
@@ -66,32 +69,34 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
       Draft · some details below are placeholders
     </p>
 
-    <header class="border-b border-muted print:hidden">
+    <!-- Only the header sticks. Its height is --ui-header-height, which wedding.css
+         also uses to keep jump targets clear of it; z-40 sits under overlays and the skip link. -->
+    <header class="sticky top-0 z-40 border-b border-muted bg-default print:hidden">
       <div
-        class="mx-auto flex max-w-(--ui-container) items-center justify-between gap-4 px-4 py-4 sm:px-6"
+        class="mx-auto flex h-(--ui-header-height) max-w-(--ui-container) items-center justify-between gap-4 px-4 sm:px-6"
       >
         <NuxtLink
           :to="url('/')"
-          class="wedding-display rounded-sm text-2xl text-highlighted focus-visible:ring-2 focus-visible:ring-primary"
+          class="wedding-display line-clamp-2 min-w-0 rounded-sm leading-tight text-highlighted focus-visible:ring-2 focus-visible:ring-primary"
+          :class="longTitle ? 'text-xl lg:text-2xl' : 'text-2xl'"
         >
           {{ wedding.title }}
         </NuxtLink>
 
-        <nav aria-label="Wedding" class="hidden items-center gap-6 md:flex">
+        <nav aria-label="Wedding" class="hidden shrink-0 items-center gap-4 md:flex lg:gap-6">
           <NuxtLink
             v-for="link in links"
             :key="link.to"
             :to="link.to"
-            class="rounded-sm text-sm uppercase tracking-widest text-muted hover:text-highlighted focus-visible:ring-2 focus-visible:ring-primary"
-            active-class="text-highlighted"
+            class="min-touch inline-flex items-center justify-center rounded-sm py-1 text-sm uppercase tracking-widest text-muted decoration-primary underline-offset-8 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-primary aria-[current=page]:text-highlighted aria-[current=page]:underline"
           >
             {{ link.label }}
           </NuxtLink>
-          <UButton :to="url('/rsvp')" size="md">RSVP</UButton>
+          <UButton :to="url('/rsvp')" size="md" class="min-touch justify-center px-4">RSVP</UButton>
         </nav>
 
-        <div class="flex items-center gap-2 md:hidden">
-          <UButton :to="url('/rsvp')" size="md">RSVP</UButton>
+        <div class="flex shrink-0 items-center gap-2 md:hidden">
+          <UButton :to="url('/rsvp')" size="md" class="min-touch justify-center px-4">RSVP</UButton>
           <USlideover v-model:open="menuOpen" title="Menu" side="right">
             <UButton
               icon="i-lucide-menu"
@@ -111,7 +116,7 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
                   ]"
                   :key="link.to"
                   :to="link.to"
-                  class="wedding-display rounded-sm py-2 text-3xl text-highlighted focus-visible:ring-2 focus-visible:ring-primary"
+                  class="wedding-display rounded-sm py-2 text-3xl text-highlighted decoration-primary decoration-2 underline-offset-8 focus-visible:ring-2 focus-visible:ring-primary aria-[current=page]:underline"
                 >
                   {{ link.label }}
                 </NuxtLink>
@@ -122,7 +127,11 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
       </div>
     </header>
 
-    <main id="main" class="flex-1">
+    <!-- tabindex="-1" so the skip link moves focus here, not only the scroll
+         position; without it the next Tab lands back in the header. No ring: only the
+         skip link ever focuses `main`, and a ring around the whole page reads as a bug.
+         design-check-ignore (a marker for hosts that lint for removed outlines) -->
+    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
 

@@ -116,6 +116,23 @@ export function formatPlainDate(date: string): string {
   }).format(new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1)))
 }
 
+/** Enough to catch a slip of the thumb before sending; the server's check is stricter. */
+export const looksLikeEmail = (s: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim())
+
+/**
+ * What to tell a guest when a request fails. A 4xx the API answers on purpose
+ * carries a sentence written for them. A 400 is a failed validation, whose
+ * message is the validator's own JSON, and a 5xx describes our fault, so both
+ * get `fallback`.
+ */
+export function guestErrorMessage(error: unknown, fallback: string): string {
+  const e = error as { statusCode?: number; data?: { message?: unknown } } | null
+  const status = e?.statusCode ?? 0
+  if (status === 429) return 'Too many tries. Wait a few minutes and try again.'
+  if (status <= 400 || status >= 500) return fallback
+  return typeof e?.data?.message === 'string' && e.data.message ? e.data.message : fallback
+}
+
 export interface ImportedHousehold {
   label: string
   email: string | null
@@ -166,7 +183,7 @@ export function parseGuestImport(
       errors.push(`Line ${lineNo}: needs at least one named guest`)
       return
     }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email && !looksLikeEmail(email)) {
       errors.push(`Line ${lineNo}: "${email}" is not an email address`)
       return
     }

@@ -62,6 +62,9 @@ function firstProblem(): string | null {
       return 'Please tell us your guest’s name.'
     }
   }
+  if (email.value.trim() && !looksLikeEmail(email.value)) {
+    return 'Please check your email address, or leave it empty.'
+  }
   return null
 }
 
@@ -94,9 +97,10 @@ async function submit() {
     })
     emit('saved', saved)
   } catch (e: unknown) {
-    const data = (e as { data?: { message?: string } }).data
-    error.value =
-      data?.message ?? `Something went wrong. Try again, or email ${props.contactEmail}.`
+    error.value = guestErrorMessage(
+      e,
+      `Something went wrong. Try again, or email ${props.contactEmail}.`,
+    )
   } finally {
     saving.value = false
   }

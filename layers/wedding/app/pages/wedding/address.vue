@@ -44,8 +44,8 @@ async function lookup(body: { name: string } | { code: string }) {
     invitation.value = res.invitations[0]!
     Object.assign(address, invitation.value.household.mailingAddress ?? {})
     step.value = 'form'
-  } catch {
-    problem.value = 'Something went wrong. Please try again.'
+  } catch (e: unknown) {
+    problem.value = guestErrorMessage(e, 'Something went wrong. Please try again.')
   } finally {
     looking.value = false
   }
@@ -63,6 +63,10 @@ async function save() {
     problem.value = 'Please fill in the street address and city.'
     return
   }
+  if (email.value.trim() && !looksLikeEmail(email.value)) {
+    problem.value = 'Please check your email address, or leave it empty.'
+    return
+  }
   saving.value = true
   problem.value = null
   try {
@@ -71,8 +75,11 @@ async function save() {
       body: { householdId: invitation.value.household.id, address, email: email.value.trim() },
     })
     step.value = 'done'
-  } catch {
-    problem.value = `That didn’t save. Please try again, or email ${wedding.rsvp.contactEmail}.`
+  } catch (e: unknown) {
+    problem.value = guestErrorMessage(
+      e,
+      `That didn’t save. Please try again, or email ${wedding.rsvp.contactEmail}.`,
+    )
   } finally {
     saving.value = false
   }

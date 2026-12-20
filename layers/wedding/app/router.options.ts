@@ -14,6 +14,9 @@ export default {
     const base = useWeddingBase()
     return scanned
       .filter((r) => WEDDING_PREFIX.test(r.path))
+      // No guide in the config, no page: /guide is then answered like any other
+      // wrong address, by app/pages/wedding/[...missing].vue.
+      .filter((r) => r.path !== '/wedding/guide' || wedding.guide)
       .map((r) => ({ ...r, path: `${base}${r.path.replace(WEDDING_PREFIX, '')}` || '/' }))
   },
 } satisfies RouterConfig

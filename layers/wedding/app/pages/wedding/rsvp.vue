@@ -46,11 +46,7 @@ async function lookup(body: { name: string } | { code: string }) {
     else if (res.invitations.length === 1) open(res.invitations[0]!)
     else step.value = 'choose'
   } catch (e: unknown) {
-    const status = (e as { statusCode?: number }).statusCode
-    error.value =
-      status === 429
-        ? 'Too many tries. Wait a few minutes and try again.'
-        : 'Something went wrong. Please try again.'
+    error.value = guestErrorMessage(e, 'Something went wrong. Please try again.')
   } finally {
     looking.value = false
   }
