@@ -17,9 +17,13 @@ useSeo({
     <!-- Plain headings and paragraphs rather than an accordion: every answer is
          findable with the browser's own search, and nothing hides behind a tap. -->
     <div class="mt-10 flex flex-col">
-      <div v-for="item in wedding.faq" :key="item.q" class="border-b border-muted py-6">
-        <h2 class="text-3xl text-highlighted">{{ item.q }}</h2>
-        <p class="mt-2 text-lg leading-relaxed"><WeddingText :text="item.a" /></p>
+      <div v-for="(item, i) in wedding.faq" :key="i" class="border-b border-muted py-6">
+        <h2 class="text-3xl text-highlighted">
+          <WeddingStoredText :field="`faq[${i}].q`" :text="item.q" />
+        </h2>
+        <p class="mt-2 text-lg leading-relaxed">
+          <WeddingStoredText :field="`faq[${i}].a`" :text="item.a" linked />
+        </p>
       </div>
     </div>
     <p class="mt-10 text-muted">

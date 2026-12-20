@@ -14,7 +14,9 @@ useSeo({
 <template>
   <section class="wedding-column mx-auto max-w-2xl px-4 py-16 sm:px-6">
     <WeddingHeading :level="1" label="Gifts" title="Registry" />
-    <p class="mt-4 text-lg text-toned"><WeddingText :text="wedding.registry.intro" /></p>
+    <p class="mt-4 text-lg text-toned">
+      <WeddingStoredText field="registry.intro" :text="wedding.registry.intro" linked />
+    </p>
     <ul v-if="wedding.registry.links.length" class="mt-10 flex flex-col gap-4">
       <li v-for="link in wedding.registry.links" :key="link.url">
         <UButton
