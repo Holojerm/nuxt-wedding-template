@@ -8,6 +8,11 @@ import type { WeddingPhoto } from '../../../shared/utils/wedding-types'
 const props = defineProps<{ entry: NumberedItem; photo?: WeddingPhoto; city: string }>()
 const item = props.entry.item
 
+// The map's pin, so it has the pin's size (NearbyMap.vue).
+const NUMBER =
+  // design-check-ignore: a fixed size, as the pin's is
+  'flex h-6.5 min-w-6.5 shrink-0 -translate-y-0.5 items-center justify-center rounded-full bg-primary px-1.5 font-sans text-[13px] leading-none font-medium tracking-normal tabular-nums text-inverted'
+
 // A web address in the hidden part of a note opens it when tabbed to.
 const open = ref(false)
 const note = ref<HTMLElement | null>(null)
@@ -35,7 +40,7 @@ onBeforeUnmount(() => observer?.disconnect())
         >
           <span
             v-if="entry.number"
-            class="flex h-6.5 min-w-6.5 shrink-0 -translate-y-0.5 items-center justify-center rounded-full bg-primary px-1.5 font-sans text-[13px] leading-none font-medium tracking-normal tabular-nums text-inverted"
+            :class="NUMBER"
             ><span class="sr-only">Number </span>{{ entry.number }}</span
           >
           <span class="min-w-0">{{ item.name }}</span>

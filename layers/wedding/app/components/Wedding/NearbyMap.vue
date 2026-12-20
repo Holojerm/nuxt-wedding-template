@@ -49,7 +49,10 @@ const onCloseAutoFocus = (event: Event) => {
   followed = false
 }
 const PIN =
+  // design-check-ignore: pins are laid out at a fixed size, which rem would change
   'absolute flex h-6.5 min-w-6.5 -translate-1/2 items-center justify-center whitespace-nowrap rounded-full border border-(--ui-bg) bg-primary px-1.5 text-[13px] leading-none font-medium tabular-nums text-inverted hover:z-10 focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'
+// design-check-ignore: labels on a drawing, laid out at a fixed size like the pins
+const NAME = 'map-name absolute -translate-1/2 whitespace-nowrap text-[11px] leading-none'
 </script>
 
 <template>
@@ -76,8 +79,7 @@ const PIN =
           v-for="label in layout.labels"
           :key="label.name"
           aria-hidden="true"
-          class="map-name absolute -translate-1/2 whitespace-nowrap text-[11px] leading-none"
-          :class="label.kind === 'water' ? 'italic text-muted' : 'text-toned'"
+          :class="[NAME, label.kind === 'water' ? 'italic text-muted' : 'text-toned']"
           :style="at(label)"
           >{{ label.name }}</span
         >
