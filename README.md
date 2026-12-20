@@ -15,6 +15,8 @@ Cloudflare Workers' free tier. No ads, no upsells, no guest accounts.
   invitation, or their name. Per-person answers per event, meal choice, dietary notes, a song
   request. They can come back and change answers until the deadline.
 - Add-to-calendar for the whole weekend, private events included for those invited to them.
+- A Nearby page with your own picks, photos, and a map drawn in the site's colors that loads
+  nothing from a map company.
 - A "today" view across the wedding weekend with the next event and directions.
 
 ## What the couple gets
@@ -68,5 +70,6 @@ That gives you `https://<name>.<your-subdomain>.workers.dev`. For your own domai
 
 ## License
 
-MIT. The sample photographs are by Dllu, CC BY-SA 4.0, via Wikimedia Commons; credits are in
-`layers/wedding/weddings/mayatheo.ts`.
+MIT. The sample photographs are from Wikimedia Commons, mostly by Dllu under CC BY-SA 4.0; each
+one's credit and license are in `layers/wedding/weddings/mayatheo.ts`. The sample map is drawn from
+OpenStreetMap data (ODbL) in the OpenMapTiles schema (CC BY), and credits both on the page.

@@ -214,8 +214,45 @@ of it:
   template serves the masters as they are until you switch `image.provider` to `cloudflare` in
   `nuxt.config.ts`. The first plate is
   lazy-loaded like the rest, since it sits below the fold.
-- No map embeds (they need third-party frames the CSP refuses, and they're slow); link to the
-  phone's maps app instead.
+- **Guide photos** (`guideOnly`) illustrate a place on the Nearby page: a square thumbnail, cropped
+  to its center, beside the place's name. The same sources and credit rules apply, with captions
+  and credits listed once at the foot of the page instead of under each thumbnail.
+- No map embeds: they need third-party frames the CSP refuses, they send guests' addresses to a map
+  company, and they're slow. Every address links to the phone's maps app, and the Nearby page has
+  a drawing of our own (below).
+
+---
+
+## The Nearby page
+
+Guests skim it on a phone, often standing outside. It has to work for three places or sixty, and
+with no photos or map, since most couples start with neither.
+
+- **Opening:** the title, the intro, then a link to each section with its count. The map sits
+  under them on a phone and beside them from `lg`.
+- **Sections** alternate between paper and `bg-muted` bands across the full width, so the page has
+  landmarks even when every place looks alike. Places run in two columns from `md`.
+- **A place** (`WeddingGuidePlace`) is one short row: name (`text-2xl`), `area` in `secondary`, two
+  lines of the note, then Map and Website as 44px targets. "More" opens the rest of the note and
+  the address. The clipped text is still in the page, so browser search finds it.
+- **`area`** is one free line, a town, a distance or both, because that is how a guest sorts a list
+  of places. There is no `kind` field: the section's title already says it.
+
+### The Nearby map
+
+`WeddingNearbyMap` is a picture with links on it, 4:3, not a map to pan. It answers "which of
+these are near each other, and near the venue?"; directions are the maps app's job.
+
+- **Drawing:** shapes only, in an SVG of ours. The page colors them from the theme: woods and parks
+  in `secondary` at 15%, water in `--ui-border`, roads in `--ui-bg-accented` by width. It follows
+  any theme without being redrawn.
+- **Pins** are `primary` discs numbered as the list is. Pins that would overlap become one that
+  opens a list of its places. The venue is an inverted disc with a heart, and nothing covers it.
+- **Names** of towns and water are set at 11px as texture, and the towns beside a pin are placed
+  first. A name that does not fit is dropped. They are hidden from screen readers, as every place
+  has its `area` in the list.
+- **Credit:** "© OpenMapTiles, data from OpenStreetMap", linked, always visible under the map. The
+  data's licenses require it.
 
 ---
 

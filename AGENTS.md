@@ -22,6 +22,7 @@ bun run dev           # then open http://localhost:3000/?wedding=mayatheo
 bun run test          # engine tests, in workerd against a real D1
 bun run ci            # typecheck + test + build: run before every push
 bun run deploy        # ci, then remote D1 migrations, then wrangler deploy
+bun run map <slug>    # after changing a position in a wedding's guide: redraws its Nearby map
 bun run db:generate   # after a schema change
 ```
 

@@ -2,7 +2,7 @@
 // test/wedding.test.ts can call them directly.
 
 import { weddings } from '../../weddings'
-import type { MailingAddress, WeddingConfig, WeddingEvent } from './wedding-types'
+import type { MailingAddress, WeddingConfig, WeddingEvent, WeddingPhoto } from './wedding-types'
 
 export const WEDDING_DEV_COOKIE = 'wedding_dev'
 
@@ -36,6 +36,11 @@ export function eventsForHousehold(
   invitedEventIds: readonly string[],
 ): WeddingEvent[] {
   return wedding.events.filter((e) => e.isPublic || invitedEventIds.includes(e.id))
+}
+
+/** The photos the home page shows, and the link preview falls back to. */
+export function homePhotos(wedding: Pick<WeddingConfig, 'photos'>): WeddingPhoto[] {
+  return wedding.photos.filter((photo) => !photo.guideOnly)
 }
 
 /** The calendar date (`YYYY-MM-DD`) of an instant in a given time zone. */

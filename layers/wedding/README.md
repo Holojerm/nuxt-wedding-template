@@ -53,6 +53,41 @@ API, sent as the couple (`"Maya & Theo" <address>`) with reply-to set to the wed
 With neither, nothing sends and `/manage` says so. Who hears about replies is the config's
 `rsvp.notifyEmails`.
 
+## The Nearby page (optional)
+
+A wedding with a `guide` gets a Nearby page. Each place needs a `name` and a `note`, and can
+also have:
+
+- `area`: where it is, in a few words ("Oakland, 5 min on foot");
+- `address` and `url`;
+- `photo`: the `src` of an entry in `photos`. Give that photo `guideOnly: true` to keep it off
+  the home page. Its caption and credit are listed at the foot of the Nearby page;
+- `position`: `{ lat, lng }` in decimal degrees, from the place's page on openstreetmap.org or
+  the right-click menu of any map site.
+
+### The Nearby map
+
+With a `position` on `venue` and on at least one place, the page can show a map:
+
+```bash
+bun run map <slug>
+```
+
+This writes `public/weddings/<slug>/nearby-map.svg` and `weddings/<slug>.map.ts`; import
+`guideMap` from that file into the wedding's config. Run it again after changing a position. A
+place many times farther out than the rest stays in the list without a pin.
+
+The drawing is made once from OpenStreetMap data in [OpenFreeMap](https://openfreemap.org)'s
+vector tiles, which need no account or key, and is served from your own site: a guest's browser
+never contacts a map provider. The page prints the credit the data requires; keep it. OpenFreeMap
+runs on donations and allows small downloads a person starts (at most 3,000 tiles, 4 at a time,
+with a User-Agent of your own); a map here is at most 12 tiles. Set `MAP_USER_AGENT` to name your
+site.
+
+A host that keeps weddings elsewhere calls `guideMapBounds()` and `drawGuideMap()` when a guide is
+saved, stores the SVG it returns, and puts the rest in `guideMap` with the file's path as `src`.
+The path has to be on the site's own origin, because browsers refuse `<use>` from any other.
+
 ## Letters that open later (optional)
 
 Set `letters: { url, opensOn }` in a wedding's file to print cards that ask guests to write

@@ -6,6 +6,7 @@ definePageMeta({ layout: 'wedding', colorMode: 'light' })
 
 const wedding = useWedding()
 const url = useWeddingUrl()
+const photos = homePhotos(wedding)
 
 useSeo({
   title: wedding.title,
@@ -147,7 +148,7 @@ const nudge =
     </section>
 
     <section
-      v-if="wedding.photos.length"
+      v-if="photos.length"
       aria-labelledby="venue"
       class="mx-auto max-w-(--ui-container) px-4 pb-20 sm:px-6"
     >
@@ -159,10 +160,10 @@ const nudge =
         </p>
       </div>
       <div class="mt-10 flex flex-col gap-12">
-        <WeddingPlate :photo="wedding.photos[0]!" :number="1" />
-        <div v-if="wedding.photos.length > 1" class="grid items-start gap-12 md:grid-cols-2">
+        <WeddingPlate :photo="photos[0]!" :number="1" />
+        <div v-if="photos.length > 1" class="grid items-start gap-12 md:grid-cols-2">
           <WeddingPlate
-            v-for="(photo, i) in wedding.photos.slice(1)"
+            v-for="(photo, i) in photos.slice(1)"
             :key="photo.src"
             :photo="photo"
             :number="i + 2"
@@ -173,7 +174,7 @@ const nudge =
     </section>
 
     <section aria-labelledby="weekend" class="mx-auto max-w-2xl px-4 pb-24 sm:px-6">
-      <WeddingLabel :number="wedding.photos.length ? 3 : 2" text="The weekend" />
+      <WeddingLabel :number="photos.length ? 3 : 2" text="The weekend" />
       <h2 id="weekend" class="mt-3 text-5xl text-highlighted">Schedule</h2>
       <div class="mt-8 flex flex-col gap-6">
         <WeddingEventCard

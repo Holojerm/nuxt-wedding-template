@@ -53,11 +53,46 @@ export interface WeddingPhoto {
   caption: string
   /** Required for anything the couple didn't shoot. Rendered under the caption. */
   credit?: { author: string; license: string; licenseUrl: string; sourceUrl: string; note?: string }
+  /** Kept off the home page: shown only by the guide place that names it. */
+  guideOnly?: boolean
+}
+
+/** Decimal degrees, WGS 84: what every map site shows for a place. */
+export interface WeddingPosition {
+  lat: number
+  lng: number
+}
+
+export interface WeddingGuideItem {
+  name: string
+  note: string
+  /** Where it is, as a guest would say it: a town, a distance, or both ("Oakland, 5 min on foot"). */
+  area?: string
+  address?: string
+  url?: string
+  /** The `src` of one of the wedding's `photos`. */
+  photo?: string
+  /** Puts a numbered pin on the Nearby map. */
+  position?: WeddingPosition
 }
 
 export interface WeddingGuideSection {
   title: string
-  items: { name: string; note: string; address?: string; url?: string }[]
+  items: WeddingGuideItem[]
+}
+
+/**
+ * The drawing behind the Nearby map, made once by server/utils/wedding-map-draw.ts.
+ * Pins are not in it: the page places them from the venue's and places' positions.
+ */
+export interface WeddingGuideMap {
+  /** Root-relative path to the SVG, on the site's own origin. */
+  src: string
+  width: number
+  height: number
+  bounds: { north: number; south: number; east: number; west: number }
+  /** Names to write on it, most important first; x and y are shares of the width and height. */
+  labels: { name: string; x: number; y: number; kind: 'place' | 'water' }[]
 }
 
 export interface MailingAddress {
@@ -82,7 +117,14 @@ export interface WeddingConfig {
   /** IANA zone the events happen in; dates render in it, not the guest's zone. */
   timeZone: string
   city: string
-  venue: { name: string; address: string; mapsUrl: string; url?: string }
+  venue: {
+    name: string
+    address: string
+    mapsUrl: string
+    url?: string
+    /** Centers the Nearby map. Without it there is no map. */
+    position?: WeddingPosition
+  }
   /** A line under the names on the home page. */
   tagline: string
   story: string[]
@@ -91,10 +133,12 @@ export interface WeddingConfig {
   registry: { intro: string; links: WeddingRegistry[] }
   faq: WeddingFaq[]
   photos: WeddingPhoto[]
-  /** The link-preview image; defaults to the first photo. Root-relative. */
+  /** The link-preview image; defaults to the first home page photo. Root-relative. */
   shareImage?: string
   /** Optional "Nearby" page for out-of-town guests. */
   guide?: { intro: string; sections: WeddingGuideSection[] }
+  /** The Nearby page's map. The page works without one. */
+  guideMap?: WeddingGuideMap
   rsvp: {
     /** ISO `YYYY-MM-DD`. Responses close at the end of this day in `timeZone`. */
     deadline: string | null
