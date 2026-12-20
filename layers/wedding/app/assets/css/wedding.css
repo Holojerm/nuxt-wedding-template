@@ -268,6 +268,11 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+/* Spaced capitals are half as wide again, so in the header a long name is fitted
+ * to the room the RSVP and menu buttons leave on a phone. */
+:root[data-wedding-type='marquee'] .wedding-wordmark {
+  font-size: min(var(--text-2xl), calc((100vw - 12rem) / (var(--wedding-longest) * var(--wedding-em))));
+}
 :root[data-wedding-type='poster'] :is(h1, h2, h3, .wedding-display) {
   font-family: 'Fraunces', ui-serif, Georgia, serif;
   font-weight: 700;
