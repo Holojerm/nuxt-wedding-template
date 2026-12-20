@@ -12,19 +12,17 @@ export default defineEventHandler(async (event) => {
   const wedding = requireWedding(event)
   await rateLimit(event, { name: `wedding-lookup:${wedding.slug}`, limit: 20, windowSeconds: 600 })
   const body = await readValidatedBody(event, bodySchema.parse)
+  const about = { closed: rsvpClosed(wedding), emailsCopy: weddingEmailEnabled() }
 
   if ('code' in body) {
     const household = await findByCode(db, wedding.slug, body.code)
     return {
-      closed: rsvpClosed(wedding),
+      ...about,
       // Holding the code is holding the invitation, so the address it already
       // gave us can be shown back for editing.
       invitations: household ? [toInvitation(wedding, household, { revealAddress: true })] : [],
     }
   }
   const households = await findByName(db, wedding.slug, body.name)
-  return {
-    closed: rsvpClosed(wedding),
-    invitations: households.map((h) => toInvitation(wedding, h)),
-  }
+  return { ...about, invitations: households.map((h) => toInvitation(wedding, h)) }
 })

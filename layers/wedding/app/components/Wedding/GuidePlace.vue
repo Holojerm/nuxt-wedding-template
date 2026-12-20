@@ -43,7 +43,7 @@ onBeforeUnmount(() => observer?.disconnect())
             :class="NUMBER"
             ><span class="sr-only">Number </span>{{ entry.number }}</span
           >
-          <span class="min-w-0">{{ item.name }}</span>
+          <span class="min-w-0 wrap-anywhere">{{ item.name }}</span>
         </h3>
         <p v-if="item.area" class="mt-1 text-sm text-secondary">{{ item.area }}</p>
         <p

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 // The shell for every wedding page: the couple's look on <html>, a quiet
 // header that stays put so RSVP is always one tap away, and a draft ribbon
-// (which scrolls off) while the config still holds placeholder copy.
+// (which scrolls off) while the config still holds placeholder copy. Words wrap
+// anywhere they must (`wrap-break-word`), so a long name or venue on a small
+// phone breaks instead of making the whole page scroll sideways.
 const wedding = useWedding()
 const url = useWeddingUrl()
 
@@ -63,7 +65,9 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
 </script>
 
 <template>
-  <div class="flex min-h-dvh flex-col bg-default text-default">
+  <div class="flex min-h-dvh flex-col bg-default text-default wrap-break-word">
+    <!-- Moving between pages changes no focus, so this reads the new page's title out. -->
+    <NuxtRouteAnnouncer />
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-elevated focus:px-4 focus:py-2 focus:text-highlighted focus:ring-2 focus:ring-primary"

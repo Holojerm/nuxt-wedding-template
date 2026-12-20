@@ -15,15 +15,7 @@ const url = useWeddingUrl()
 const layout = computed(() => props.wedding.look.layout)
 const photo = computed(() => heroPhoto(props.wedding))
 const longest = computed(() =>
-  Math.max(
-    ...`${props.wedding.couple.first} ${props.wedding.couple.second}`
-      .split(/\s+/)
-      .map((word) => word.length),
-  ),
-)
-// The two original looks keep the sizes they were published with.
-const fitted = computed(
-  () => layout.value !== 'formal' || !['bookish', 'stationery'].includes(props.wedding.look.type),
+  longestWord(`${props.wedding.couple.first} ${props.wedding.couple.second}`),
 )
 
 const FRAME = {
@@ -67,9 +59,8 @@ const FRAME = {
           </h1>
           <h1
             v-else
-            class="text-6xl leading-none text-highlighted sm:text-8xl"
-            :class="{ 'wedding-names': fitted }"
-            :style="fitted ? { '--wedding-longest': longest } : undefined"
+            class="wedding-names text-6xl leading-none text-highlighted sm:text-8xl"
+            :style="{ '--wedding-longest': longest }"
           >
             {{ wedding.couple.first }}
             <span class="wedding-and block py-2 text-4xl italic text-primary sm:text-5xl">and</span>

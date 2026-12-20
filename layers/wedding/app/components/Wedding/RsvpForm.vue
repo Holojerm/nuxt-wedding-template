@@ -4,7 +4,13 @@ import type { InvitationView } from '../../../shared/utils/wedding-types'
 // One form for the whole party: each person answers each event they are
 // invited to with two big buttons, then a meal if the event serves one.
 // Built for a grandparent on a phone first. research.md › Key takeaways 3, 7.
-const props = defineProps<{ invitation: InvitationView; contactEmail: string; timeZone: string }>()
+const props = defineProps<{
+  invitation: InvitationView
+  contactEmail: string
+  timeZone: string
+  /** This site can send mail, so an address gets a copy of the answers. */
+  emailsCopy: boolean
+}>()
 const emit = defineEmits<{ saved: [InvitationView & { emailed?: boolean }] }>()
 const url = useWeddingUrl()
 
@@ -172,7 +178,14 @@ async function submit() {
 
     <fieldset class="flex flex-col gap-6 border-t border-default pt-8">
       <legend class="wedding-display text-4xl text-highlighted">Anything else</legend>
-      <UFormField label="Email" hint="Optional: we’ll send you a copy of your answers">
+      <UFormField
+        label="Email"
+        :hint="
+          emailsCopy
+            ? 'Optional: we’ll send you a copy of your answers'
+            : 'Optional, in case we need to reach you'
+        "
+      >
         <UInput v-model="email" type="email" size="xl" autocomplete="email" class="w-full" />
       </UFormField>
       <UFormField label="A note for the couple" hint="Optional">

@@ -127,6 +127,10 @@ export function formatPlainDate(date: string): string {
   }).format(new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1)))
 }
 
+/** Letters in the longest unbreakable run, for sizing a heading to a phone (wedding.css, `wedding-fit`). */
+export const longestWord = (text: string): number =>
+  Math.max(1, ...text.split(/[\s-]+/).map((word) => [...word].length))
+
 /** Enough to catch a slip of the thumb before sending; the server's check is stricter. */
 export const looksLikeEmail = (s: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim())
 

@@ -17,6 +17,7 @@ useSeo({
 })
 
 const step = ref<'find' | 'form' | 'done'>('find')
+useStepFocus(step)
 const name = ref('')
 const looking = ref(false)
 const problem = ref<string | null>(null)
@@ -113,7 +114,7 @@ async function save() {
       class="mt-10 flex flex-col gap-4"
       @submit.prevent="save"
     >
-      <p class="text-lg">
+      <p data-step-start tabindex="-1" class="text-lg">
         For <span class="text-highlighted">{{ invitation.household.label }}</span>
       </p>
       <UFormField label="Street address">
@@ -153,9 +154,11 @@ async function save() {
       color="success"
       variant="subtle"
       icon="i-lucide-check"
-      title="Thank you. Watch your mailbox."
-      role="status"
-    />
+    >
+      <template #title>
+        <p data-step-start tabindex="-1">Thank you. Watch your mailbox.</p>
+      </template>
+    </UAlert>
 
     <UAlert
       v-if="problem"
