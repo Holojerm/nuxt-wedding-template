@@ -89,7 +89,7 @@ export const mayatheo: WeddingConfig = {
       },
     ],
     gettingThere: [
-      'Bus: the 61 and 71 lines run from downtown to Forbes Avenue in Oakland, a 10-minute walk away.',
+      'Bus: the 61 and 71 lines run from downtown to Forbes Avenue in Oakland, a 10-minute walk away. Times are at https://www.rideprt.org.',
       'Car: there is metered parking along Schenley Drive. A cab or car service is easiest on the night.',
       'Airport: Pittsburgh International is about 35 minutes by car.',
     ],

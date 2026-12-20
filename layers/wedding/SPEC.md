@@ -39,8 +39,8 @@ pages don't exist there.
 | Path | Purpose | Must have |
 | --- | --- | --- |
 | `/` | Landing | Names, date, venue, countdown, RSVP + add-to-calendar buttons; an "at a glance" band (when / where / dress / reply-by) right below; story; public schedule (R8). In the last 14 days before the deadline, a "N days left to reply" line; after it, the RSVP button becomes "RSVPs have closed · Email us". **Day-of mode:** across the wedding weekend the page opens with Today: the next event, its time, dress and a Directions button, then the rest of the day |
-| `/schedule` | The weekend | Public events as wall-label cards, numbered; local-time note; calendar download |
-| `/travel` | Getting there | Venue card with Maps link; transit lines; hotels with booking links |
+| `/schedule` | The weekend | Public events as wall-label cards, numbered, each address a map link; local-time note; calendar download |
+| `/travel` | Getting there | Venue card with links to a map and the venue's own site; transit lines; hotels with map and booking links |
 | `/registry` | Gifts | Intro; outbound links. Works with zero links |
 | `/faq` | Questions | Dress code explained, kids, plus-ones, accessibility, photos, deadline. Plain text, searchable |
 | `/rsvp` | Reply | See RSVP flow below |
