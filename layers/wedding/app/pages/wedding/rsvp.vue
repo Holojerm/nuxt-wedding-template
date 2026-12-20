@@ -86,9 +86,8 @@ function answerFor(g: InvitationView['household']['guests'][number], eventId: st
 </script>
 
 <template>
-  <section class="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-    <WeddingLabel text="Kindly reply" />
-    <h1 class="mt-3 text-6xl text-highlighted">RSVP</h1>
+  <section class="wedding-column mx-auto max-w-2xl px-4 py-16 sm:px-6">
+    <WeddingHeading :level="1" label="Kindly reply" title="RSVP" />
     <p v-if="deadline" class="mt-4 text-lg text-toned">Please reply by {{ deadline }}.</p>
 
     <!-- Find -->
@@ -219,7 +218,7 @@ function answerFor(g: InvitationView['household']['guests'][number], eventId: st
       <div
         v-for="e in invitation.events"
         :key="e.id"
-        class="border-l-2 border-primary bg-elevated px-6 py-5"
+        class="wedding-card border-l-2 border-primary bg-elevated px-6 py-5"
       >
         <h2 class="text-3xl text-highlighted">{{ e.name }}</h2>
         <ul class="mt-3 flex flex-col gap-1">

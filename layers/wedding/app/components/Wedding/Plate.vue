@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { WeddingPhoto } from '../../../shared/utils/wedding-types'
 
-// A photograph set like a catalogue plate: matted, numbered, captioned, with
+// A photograph set like a catalogue plate: framed as the look says, captioned, with
 // the photographer's credit that a CC license requires. DESIGN.md › Imagery.
 //
 // `sizes` must name a screen on every entry: a bare `100vw` resolves against
@@ -14,14 +14,16 @@ const props = withDefaults(
 )
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
+const wedding = useWedding()
+// The numeral belongs to the museum mat; the other frames go without.
 const plate = computed(() =>
-  props.number ? `Plate ${ROMAN[props.number - 1] ?? props.number}` : null,
+  props.number && wedding.look.frame === 'mat' ? `Plate ${ROMAN[props.number - 1] ?? props.number}` : null,
 )
 </script>
 
 <template>
   <figure class="flex flex-col gap-3">
-    <div class="border border-default bg-elevated p-2 sm:p-3">
+    <div class="wedding-frame border border-default bg-elevated p-2 sm:p-3">
       <NuxtImg
         :src="photo.src"
         :width="photo.width"

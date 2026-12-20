@@ -48,6 +48,7 @@ const count = (n: number) => `${n} ${n === 1 ? 'place' : 'places'}`
       :class="{ 'lg:grid-cols-2 lg:gap-12': map }"
     >
       <div>
+        <WeddingOrnament class="mb-5" />
         <WeddingLabel :text="wedding.city" />
         <h1 class="mt-3 text-6xl text-highlighted">Nearby</h1>
         <p v-if="guide.intro" class="mt-4 max-w-2xl text-lg text-toned">{{ guide.intro }}</p>

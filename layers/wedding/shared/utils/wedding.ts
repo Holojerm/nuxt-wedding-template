@@ -30,6 +30,12 @@ export function normalizeName(name: string): string {
     .trim()
 }
 
+/** The photo the look's layout sets at the top of the home page, if it sets one there. */
+export function heroPhoto(wedding: WeddingConfig): WeddingPhoto | null {
+  const leads = wedding.look.layout === 'relaxed' || wedding.look.layout === 'lush'
+  return (leads && homePhotos(wedding)[0]) || null
+}
+
 /** Events a household may see and answer: every public one, plus any it was invited to by id. */
 export function eventsForHousehold(
   wedding: WeddingConfig,

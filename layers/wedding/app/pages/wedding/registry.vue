@@ -12,9 +12,8 @@ useSeo({
 </script>
 
 <template>
-  <section class="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-    <WeddingLabel text="Gifts" />
-    <h1 class="mt-3 text-6xl text-highlighted">Registry</h1>
+  <section class="wedding-column mx-auto max-w-2xl px-4 py-16 sm:px-6">
+    <WeddingHeading :level="1" label="Gifts" title="Registry" />
     <p class="mt-4 text-lg text-toned"><WeddingText :text="wedding.registry.intro" /></p>
     <ul v-if="wedding.registry.links.length" class="mt-10 flex flex-col gap-4">
       <li v-for="link in wedding.registry.links" :key="link.url">

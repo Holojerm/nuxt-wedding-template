@@ -6,7 +6,14 @@ definePageMeta({ layout: 'wedding', colorMode: 'light' })
 
 const wedding = useWedding()
 const url = useWeddingUrl()
-const photos = homePhotos(wedding)
+// The layouts that show the first photo at the top leave the rest to this page.
+const photos = computed(() => homePhotos(wedding).slice(heroPhoto(wedding) ? 1 : 0))
+// One wide plate, then pairs. With the first photo already up there, an even
+// number is all pairs: a wide one would leave a gap at the end.
+const wide = computed(() =>
+  heroPhoto(wedding) && photos.value.length % 2 === 0 ? null : (photos.value[0] ?? null),
+)
+const paired = computed(() => (wide.value ? photos.value.slice(1) : photos.value))
 
 useSeo({
   title: wedding.title,
@@ -33,56 +40,17 @@ const nudge =
   daysLeft === null || daysLeft > 14
     ? null
     : daysLeft === 0
-      ? 'Today is the last day to reply'
-      : `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left to reply`
+      ? `Today is the last day to reply · by ${deadline.value}`
+      : `${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} left to reply · by ${deadline.value}`
 </script>
 
 <template>
   <div>
     <WeddingToday :wedding="wedding" :now="now" />
 
-    <section
-      class="mx-auto flex max-w-(--ui-container) flex-col items-center gap-6 px-4 py-20 text-center sm:px-6 sm:py-28"
-    >
-      <WeddingLabel :text="`${wedding.city} · ${wedding.date?.slice(0, 4) ?? ''}`" />
-      <h1 class="text-6xl leading-none text-highlighted sm:text-8xl">
-        {{ wedding.couple.first }}
-        <span class="block py-2 text-4xl italic text-primary sm:text-5xl">and</span>
-        {{ wedding.couple.second }}
-      </h1>
-      <p class="max-w-xl text-lg text-toned">{{ wedding.tagline }}</p>
-      <p class="text-sm uppercase tracking-widest text-highlighted">
-        {{ dateLine }} · {{ wedding.venue.name }}
-      </p>
-      <WeddingCountdown v-if="wedding.date" :date="wedding.date" :time-zone="wedding.timeZone" />
-      <div class="flex flex-wrap justify-center gap-3">
-        <UButton v-if="!closed" :to="url('/rsvp')" size="xl">RSVP</UButton>
-        <UButton
-          v-else
-          :to="`mailto:${wedding.rsvp.contactEmail}`"
-          external
-          size="xl"
-          icon="i-lucide-mail"
-        >
-          RSVPs have closed · Email us
-        </UButton>
-        <UButton
-          :to="url('/wedding.ics')"
-          external
-          size="xl"
-          color="neutral"
-          variant="outline"
-          icon="i-lucide-calendar-plus"
-        >
-          Add to calendar
-        </UButton>
-      </div>
-      <p v-if="nudge && !closed" class="text-sm uppercase tracking-widest text-primary">
-        {{ nudge }} · by {{ deadline }}
-      </p>
-    </section>
+    <WeddingHero :wedding="wedding" :date-line="dateLine" :closed="closed" :nudge="nudge" />
 
-    <section aria-labelledby="glance" class="border-y border-muted bg-muted">
+    <section aria-labelledby="glance" class="wedding-band border-y border-muted bg-muted">
       <div class="mx-auto max-w-(--ui-container) px-4 py-12 sm:px-6">
         <h2 id="glance" class="sr-only">At a glance</h2>
         <dl class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -139,9 +107,8 @@ const nudge =
       </div>
     </section>
 
-    <section aria-labelledby="story" class="mx-auto max-w-2xl px-4 py-20 sm:px-6">
-      <WeddingLabel :number="1" text="The story" />
-      <h2 id="story" class="mt-3 text-5xl text-highlighted">How we got here</h2>
+    <section aria-labelledby="story" class="wedding-column mx-auto max-w-2xl px-4 py-20 sm:px-6">
+      <WeddingHeading id="story" :number="1" label="The story" title="How we got here" />
       <div class="mt-6 flex flex-col gap-4 text-lg leading-relaxed text-default">
         <p v-for="(paragraph, i) in wedding.story" :key="i"><WeddingText :text="paragraph" /></p>
       </div>
@@ -152,30 +119,33 @@ const nudge =
       aria-labelledby="venue"
       class="mx-auto max-w-(--ui-container) px-4 pb-20 sm:px-6"
     >
-      <div class="mx-auto max-w-2xl">
-        <WeddingLabel :number="2" text="The venue" />
-        <h2 id="venue" class="mt-3 text-5xl text-highlighted">{{ wedding.venue.name }}</h2>
+      <div class="wedding-column-head mx-auto max-w-2xl">
+        <WeddingHeading id="venue" :number="2" label="The venue" :title="wedding.venue.name" />
         <p v-if="wedding.venue.url" class="mt-3 text-muted">
           <WeddingOutsideLink :href="wedding.venue.url">About the venue</WeddingOutsideLink>
         </p>
       </div>
-      <div class="mt-10 flex flex-col gap-12">
-        <WeddingPlate :photo="photos[0]!" :number="1" />
-        <div v-if="photos.length > 1" class="grid items-start gap-12 md:grid-cols-2">
+      <div class="wedding-plates mt-10 flex flex-col gap-12">
+        <WeddingPlate v-if="wide" :photo="wide" :number="1" />
+        <div v-if="paired.length" class="grid items-start gap-12 md:grid-cols-2">
           <WeddingPlate
-            v-for="(photo, i) in photos.slice(1)"
+            v-for="(photo, i) in paired"
             :key="photo.src"
             :photo="photo"
-            :number="i + 2"
+            :number="i + (wide ? 2 : 1)"
             sizes="lg:100vw xl:100vw xxl:50vw 3xl:560px"
           />
         </div>
       </div>
     </section>
 
-    <section aria-labelledby="weekend" class="mx-auto max-w-2xl px-4 pb-24 sm:px-6">
-      <WeddingLabel :number="photos.length ? 3 : 2" text="The weekend" />
-      <h2 id="weekend" class="mt-3 text-5xl text-highlighted">Schedule</h2>
+    <section aria-labelledby="weekend" class="wedding-column mx-auto max-w-2xl px-4 pb-24 sm:px-6">
+      <WeddingHeading
+        id="weekend"
+        :number="photos.length ? 3 : 2"
+        label="The weekend"
+        title="Schedule"
+      />
       <div class="mt-8 flex flex-col gap-6">
         <WeddingEventCard
           v-for="event in publicEvents"
@@ -184,7 +154,7 @@ const nudge =
           :time-zone="wedding.timeZone"
         />
       </div>
-      <div class="mt-8">
+      <div class="wedding-actions mt-8">
         <UButton
           :to="url('/travel')"
           color="neutral"

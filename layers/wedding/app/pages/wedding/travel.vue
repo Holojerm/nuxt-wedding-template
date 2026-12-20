@@ -12,12 +12,11 @@ useSeo({
 </script>
 
 <template>
-  <section class="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-    <WeddingLabel :text="wedding.city" />
-    <h1 class="mt-3 text-6xl text-highlighted">Travel</h1>
+  <section class="wedding-column mx-auto max-w-2xl px-4 py-16 sm:px-6">
+    <WeddingHeading :level="1" :label="wedding.city" title="Travel" />
     <p class="mt-4 text-lg text-toned"><WeddingText :text="wedding.travel.intro" /></p>
 
-    <div class="mt-8 border-l-2 border-primary bg-elevated px-6 py-5">
+    <div class="wedding-card mt-8 border-l-2 border-primary bg-elevated px-6 py-5">
       <WeddingLabel text="The venue" />
       <h2 class="mt-2 text-3xl text-highlighted">{{ wedding.venue.name }}</h2>
       <p v-if="wedding.venue.address" class="mt-2">
