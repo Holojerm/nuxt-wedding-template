@@ -20,10 +20,20 @@ to Cloudflare. This repo is the layer's source of truth.
 ```bash
 bun run dev           # then open http://localhost:3000/?wedding=mayatheo
 bun run test          # engine tests, in workerd against a real D1
-bun run ci            # typecheck + test + build: run before every push
+bun run ci            # typecheck + test + build: the gate, which runs on every pull request
 bun run deploy        # ci, then remote D1 migrations, then wrangler deploy
 bun run map <slug>    # after changing a position in a wedding's guide: redraws its Nearby map
 bun run db:generate   # after a schema change
 ```
 
-Use bun, not npm. Deploys are manual (`bun run deploy`); pushing to `main` doesn't deploy.
+Use bun, not npm. Deploys are manual (`bun run deploy`); merging to `main` doesn't deploy.
+
+## Pull requests
+
+- Open as a draft and run `gh pr ready` after the last push. Once the check `gate`
+  (`.github/workflows/ci.yml`) is green, the owner's pull requests queue themselves and Mergify
+  squash-merges them (`.mergify.yml`). Nobody merges by hand.
+- A pull request from anyone else runs the gate once the owner approves the run, and merges only
+  when the owner queues it.
+- The repository is public: the workflow stays on GitHub-hosted runners, with a read-only token
+  and no secrets.
