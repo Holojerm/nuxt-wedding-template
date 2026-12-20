@@ -5,6 +5,9 @@ import type { WeddingEvent } from '../../../shared/utils/wedding-types'
 // title/maker/date/medium/credit order of a museum placard. DESIGN.md › Motifs.
 const props = defineProps<{ event: WeddingEvent; timeZone: string; number?: number }>()
 
+const wedding = useWedding()
+const site = computed(() => (isAtVenue(props.event, wedding.venue) ? wedding.venue.url : undefined))
+
 const day = computed(() => formatEventDay(props.event.startsAt, props.timeZone))
 const time = computed(
   () =>
@@ -24,7 +27,14 @@ const time = computed(
       <div>
         <dt class="sr-only">Place</dt>
         <dd>
-          {{ event.venue }}<span class="text-muted">, {{ event.address }}</span>
+          <WeddingOutsideLink v-if="site" :href="site">{{ event.venue }}</WeddingOutsideLink>
+          <template v-else>{{ event.venue }}</template>
+          <WeddingOutsideLink
+            v-if="event.address"
+            :href="eventMapsLink(wedding, event)"
+            class="block text-muted"
+            >{{ event.address }}</WeddingOutsideLink
+          >
         </dd>
       </div>
       <div v-if="event.dress">
@@ -32,6 +42,8 @@ const time = computed(
         <dd class="ml-1 inline">{{ event.dress }}</dd>
       </div>
     </dl>
-    <p v-if="event.description" class="mt-3 italic text-toned">{{ event.description }}</p>
+    <p v-if="event.description" class="mt-3 italic text-toned">
+      <WeddingText :text="event.description" />
+    </p>
   </article>
 </template>

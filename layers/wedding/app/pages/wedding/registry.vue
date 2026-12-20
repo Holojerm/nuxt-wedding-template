@@ -15,7 +15,7 @@ useSeo({
   <section class="mx-auto max-w-2xl px-4 py-16 sm:px-6">
     <WeddingLabel text="Gifts" />
     <h1 class="mt-3 text-6xl text-highlighted">Registry</h1>
-    <p class="mt-4 text-lg text-toned">{{ wedding.registry.intro }}</p>
+    <p class="mt-4 text-lg text-toned"><WeddingText :text="wedding.registry.intro" /></p>
     <ul v-if="wedding.registry.links.length" class="mt-10 flex flex-col gap-4">
       <li v-for="link in wedding.registry.links" :key="link.url">
         <UButton
@@ -29,7 +29,7 @@ useSeo({
         >
           {{ link.name }}
         </UButton>
-        <p v-if="link.note" class="mt-2 text-sm text-muted">{{ link.note }}</p>
+        <p v-if="link.note" class="mt-2 text-sm text-muted"><WeddingText :text="link.note" /></p>
       </li>
     </ul>
   </section>

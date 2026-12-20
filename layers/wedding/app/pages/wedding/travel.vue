@@ -15,14 +15,18 @@ useSeo({
   <section class="mx-auto max-w-2xl px-4 py-16 sm:px-6">
     <WeddingLabel :text="wedding.city" />
     <h1 class="mt-3 text-6xl text-highlighted">Travel</h1>
-    <p class="mt-4 text-lg text-toned">{{ wedding.travel.intro }}</p>
+    <p class="mt-4 text-lg text-toned"><WeddingText :text="wedding.travel.intro" /></p>
 
     <div class="mt-8 border-l-2 border-primary bg-elevated px-6 py-5">
       <WeddingLabel text="The venue" />
       <h2 class="mt-2 text-3xl text-highlighted">{{ wedding.venue.name }}</h2>
-      <p class="mt-2">{{ wedding.venue.address }}</p>
+      <p v-if="wedding.venue.address" class="mt-2">
+        <WeddingOutsideLink :href="venueMapsLink(wedding)">{{
+          wedding.venue.address
+        }}</WeddingOutsideLink>
+      </p>
       <div class="mt-4 flex flex-wrap gap-3">
-        <UButton :to="wedding.venue.mapsUrl" target="_blank" icon="i-lucide-map-pin">
+        <UButton :to="venueMapsLink(wedding)" target="_blank" icon="i-lucide-map-pin">
           Open in Maps
         </UButton>
         <UButton
@@ -45,7 +49,7 @@ useSeo({
         :key="i"
         class="border-b border-muted pb-3"
       >
-        {{ line }}
+        <WeddingText :text="line" />
       </li>
     </ul>
 
@@ -53,8 +57,12 @@ useSeo({
     <ul class="mt-6 flex flex-col gap-6">
       <li v-for="hotel in wedding.travel.hotels" :key="hotel.name">
         <h3 class="text-2xl text-highlighted">{{ hotel.name }}</h3>
-        <p class="text-muted">{{ hotel.address }}</p>
-        <p v-if="hotel.note" class="mt-1">{{ hotel.note }}</p>
+        <p v-if="hotel.address" class="text-muted">
+          <WeddingOutsideLink :href="mapsLink(hotel, wedding.city)">{{
+            hotel.address
+          }}</WeddingOutsideLink>
+        </p>
+        <p v-if="hotel.note" class="mt-1"><WeddingText :text="hotel.note" /></p>
         <UButton
           v-if="hotel.url"
           :to="hotel.url"

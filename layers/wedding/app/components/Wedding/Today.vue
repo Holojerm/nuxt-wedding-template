@@ -7,7 +7,6 @@ const props = defineProps<{ wedding: WeddingConfig; now: Date }>()
 
 const state = computed(() => dayOf(props.wedding, props.now))
 const time = (iso: string) => formatEventTime(iso, props.wedding.timeZone)
-const mapsLink = (address: string) => `https://maps.google.com/?q=${encodeURIComponent(address)}`
 </script>
 
 <template>
@@ -27,7 +26,7 @@ const mapsLink = (address: string) => `https://maps.google.com/?q=${encodeURICom
         <p v-if="state.next.dress" class="text-muted">Dress: {{ state.next.dress }}</p>
         <div class="mt-4">
           <UButton
-            :to="mapsLink(`${state.next.venue}, ${state.next.address}`)"
+            :to="eventMapsLink(wedding, state.next)"
             target="_blank"
             size="xl"
             icon="i-lucide-map-pin"
