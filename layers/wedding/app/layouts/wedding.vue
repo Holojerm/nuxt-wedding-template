@@ -35,7 +35,7 @@ useSeoMeta(
     ogImage: shareImage,
     ogImageWidth: shareImage ? 1200 : undefined,
     ogImageHeight: shareImage ? 630 : undefined,
-    ogImageAlt: shareImage ? `${wedding.title} at the ${wedding.venue.name}` : undefined,
+    ogImageAlt: shareImage ? `${wedding.title} ${atVenue(wedding.venue.name)}` : undefined,
     twitterImage: shareImage,
   },
   { tagPriority: 'high' },
@@ -60,6 +60,8 @@ watch(
 
 // A long pair of names takes two lines of the fixed-height header, so it is set smaller.
 const longTitle = wedding.title.length > 16
+// An ampersand in the title is its own span, so a script that draws a poor one can borrow the sans's.
+const titleParts = computed(() => wedding.title.split('&'))
 
 const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 'Date to come'))
 </script>
@@ -94,7 +96,9 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
           :class="longTitle ? 'wedding-wordmark text-xl lg:text-2xl' : 'text-2xl'"
           :style="{ '--wedding-longest': longestWord(wedding.title) }"
         >
-          {{ wedding.title }}
+          <template v-for="(part, i) in titleParts" :key="i"
+            ><span v-if="i" class="wedding-amp">&amp;</span>{{ part }}</template
+          >
         </NuxtLink>
 
         <nav aria-label="Wedding" class="hidden shrink-0 items-center gap-4 md:flex lg:gap-6">
@@ -157,7 +161,11 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
         class="mx-auto flex max-w-(--ui-container) flex-col items-center gap-2 px-4 py-12 text-center sm:px-6"
       >
         <WeddingOrnament class="mb-4" />
-        <p class="wedding-display text-3xl text-highlighted">{{ wedding.title }}</p>
+        <p class="wedding-display text-3xl text-highlighted">
+          <template v-for="(part, i) in titleParts" :key="i"
+            ><span v-if="i" class="wedding-amp">&amp;</span>{{ part }}</template
+          >
+        </p>
         <p class="wedding-caps text-sm uppercase tracking-widest text-muted">
           {{ dateLine }} · {{ wedding.venue.name }}
         </p>

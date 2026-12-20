@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import * as schema from '../../../server/db/schema'
 import {
   addressLines,
+  atVenue,
   csvField,
   dayOf,
   guestErrorMessage,
@@ -16,6 +17,10 @@ import {
   parseGuestImport,
   rsvpClosed,
   hashAdminToken,
+  heroPhoto,
+  homePhotos,
+  platePhotos,
+  reelPhotos,
   weddingForHost,
 } from '../shared/utils/wedding'
 import type { WeddingConfig } from '../shared/utils/wedding-types'
@@ -120,6 +125,58 @@ describe('longestWord', () => {
     expect(longestWord('Anne-Sophie  Bartholomew')).toBe(11)
     expect(longestWord('Zoë')).toBe(3)
     expect(longestWord('')).toBe(1)
+  })
+})
+
+describe('atVenue', () => {
+  it('does not say "the The"', () => {
+    expect(atVenue('Phipps Conservatory')).toBe('at the Phipps Conservatory')
+    expect(atVenue('The Frick')).toBe('at The Frick')
+    expect(atVenue('the Glasshouse ')).toBe('at the Glasshouse')
+    expect(atVenue('Theater Row')).toBe('at the Theater Row')
+  })
+})
+
+describe('the photos on the home page', () => {
+  const photo = (src: string, extra: object = {}) => ({
+    src,
+    width: 800,
+    height: 2400,
+    alt: src,
+    caption: src,
+    ...extra,
+  })
+  const venue = [photo('/a.jpg'), photo('/b.jpg'), photo('/guide.jpg', { guideOnly: true })]
+  const booth = [photo('/booth-1.jpg', { reel: true }), photo('/booth-2.jpg', { reel: true })]
+  const looking = (layout: WeddingConfig['look']['layout'], photos = [...venue, ...booth]) => ({
+    ...wedding,
+    look: { ...wedding.look, layout },
+    photos,
+  })
+  const srcs = (photos: { src: string }[]) => photos.map((p) => p.src)
+
+  it('scrolls the marked ones in the reel, and keeps them off the plates', () => {
+    const reel = looking('reel')
+    expect(srcs(reelPhotos(reel))).toEqual(['/booth-1.jpg', '/booth-2.jpg'])
+    expect(srcs(platePhotos(reel))).toEqual(['/a.jpg', '/b.jpg'])
+    expect(heroPhoto(reel)).toBeNull()
+  })
+
+  it('scrolls every home photo when none is marked, and still sets them as plates', () => {
+    const reel = looking('reel', venue)
+    expect(srcs(reelPhotos(reel))).toEqual(['/a.jpg', '/b.jpg'])
+    expect(srcs(platePhotos(reel))).toEqual(['/a.jpg', '/b.jpg'])
+  })
+
+  it('never shows a guide photo, and has no reel without photos', () => {
+    expect(srcs(reelPhotos(looking('reel', [photo('/g.jpg', { guideOnly: true, reel: true })])))).toEqual([])
+    expect(reelPhotos(looking('reel', []))).toEqual([])
+  })
+
+  it('treats a marked photo as any other in the other layouts', () => {
+    expect(reelPhotos(looking('formal'))).toEqual([])
+    expect(srcs(platePhotos(looking('formal')))).toEqual(srcs(homePhotos(looking('formal'))))
+    expect(srcs(platePhotos(looking('relaxed')))).toEqual(['/b.jpg', '/booth-1.jpg', '/booth-2.jpg'])
   })
 })
 
