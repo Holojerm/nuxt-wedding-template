@@ -91,7 +91,8 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
         <NuxtLink
           :to="url('/')"
           class="wedding-display line-clamp-2 min-w-0 rounded-sm leading-tight text-highlighted focus-visible:ring-2 focus-visible:ring-primary"
-          :class="longTitle ? 'text-xl lg:text-2xl' : 'text-2xl'"
+          :class="longTitle ? 'wedding-wordmark text-xl lg:text-2xl' : 'text-2xl'"
+          :style="{ '--wedding-longest': longestWord(wedding.title) }"
         >
           {{ wedding.title }}
         </NuxtLink>
