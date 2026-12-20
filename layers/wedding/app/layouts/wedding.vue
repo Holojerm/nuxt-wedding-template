@@ -128,7 +128,9 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
     </header>
 
     <!-- tabindex="-1" so the skip link moves focus here, not only the scroll
-         position; without it the next Tab lands back in the header. -->
+         position; without it the next Tab lands back in the header. No ring: only the
+         skip link ever focuses `main`, and a ring around the whole page reads as a bug.
+         design-check-ignore (a marker for hosts that lint for removed outlines) -->
     <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
