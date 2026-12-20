@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   eventMapsLink,
-  guideMapsLink,
+  placeMapsLink,
   isAtVenue,
   mapsLink,
   textParts,
@@ -78,27 +78,27 @@ describe('venue links', () => {
   })
 })
 
-describe('guideMapsLink', () => {
+describe('placeMapsLink', () => {
   const position = { lat: 40.4344, lng: -79.9428 }
 
   it('searches for an address, with or without a position', () => {
     const plaza = { name: 'Schenley Plaza', address: '4100 Forbes Avenue' }
     for (const item of [plaza, { ...plaza, position }]) {
-      expect(query(guideMapsLink(item, 'Pittsburgh')!)).toBe(
+      expect(query(placeMapsLink(item, 'Pittsburgh')!)).toBe(
         'Schenley Plaza, 4100 Forbes Avenue, Pittsburgh',
       )
     }
   })
 
   it('opens at the position when there is no address', () => {
-    expect(query(guideMapsLink({ name: 'Schenley Park', position }, 'Pittsburgh')!)).toBe(
+    expect(query(placeMapsLink({ name: 'Schenley Park', position }, 'Pittsburgh')!)).toBe(
       '40.4344,-79.9428',
     )
   })
 
   it('links nothing for a note that is not a place', () => {
-    expect(guideMapsLink({ name: 'Sunset' }, 'Pittsburgh')).toBeNull()
-    expect(guideMapsLink({ name: 'Sunset', address: ' ' }, 'Pittsburgh')).toBeNull()
+    expect(placeMapsLink({ name: 'Sunset' }, 'Pittsburgh')).toBeNull()
+    expect(placeMapsLink({ name: 'Sunset', address: ' ' }, 'Pittsburgh')).toBeNull()
   })
 })
 

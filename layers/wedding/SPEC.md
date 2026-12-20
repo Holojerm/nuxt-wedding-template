@@ -40,7 +40,7 @@ pages don't exist there.
 | --- | --- | --- |
 | `/` | Landing | Names, date, venue, countdown, RSVP + add-to-calendar buttons; an "at a glance" band (when / where / dress / reply-by) right below; story; public schedule (R8). In the last 14 days before the deadline, a "N days left to reply" line; after it, the RSVP button becomes "RSVPs have closed · Email us". **Day-of mode:** across the wedding weekend the page opens with Today: the next event, its time, dress and a Directions button, then the rest of the day |
 | `/schedule` | The weekend | Public events as wall-label cards, numbered, each address a map link; local-time note; calendar download |
-| `/travel` | Getting there | Venue card with links to a map and the venue's own site; transit lines; hotels with map and booking links |
+| `/travel` | Getting there | Laid out like Nearby: the venue card with links to a map and the venue's own site, beside a map of the venue and the places to stay; then the places to stay as numbered rows (area, two lines of the note, Map and "Book a room", an optional photo), and the transit lines. Complete without a map or photos |
 | `/registry` | Gifts | Intro; outbound links. Works with zero links |
 | `/faq` | Questions | Dress code explained, kids, plus-ones, accessibility, photos, deadline. Plain text, searchable |
 | `/rsvp` | Reply | See RSVP flow below |
@@ -138,7 +138,7 @@ Rotating the token signs out every device.
 | --- | --- | --- |
 | Names, date, venue, story, events, travel, registry, FAQ, look, deadline | `weddings/<slug>.ts` (typed `WeddingConfig`) | a commit or PR |
 | Guest list, aliases, RSVPs, notes, addresses | D1: `wedding_households`, `wedding_guests`, `wedding_guest_aliases`, `wedding_responses` | `/manage` and guests |
-| Photos, share image, Nearby guide and its map | `public/weddings/<slug>/`, listed in the config | a PR |
+| Photos, share image, Nearby guide, the Nearby and Travel maps | `public/weddings/<slug>/`, listed in the config | a PR |
 
 Content in code keeps v1 small and versioned; the couple rarely changes it, and a PR is a fine
 approval step. Event ids are stored with every RSVP, so **never rename an event id after

@@ -274,12 +274,12 @@ of it:
   template serves the masters as they are until you switch `image.provider` to `cloudflare` in
   `nuxt.config.ts`. The first plate is
   lazy-loaded like the rest, since it sits below the fold.
-- **Guide photos** (`guideOnly`) illustrate a place on the Nearby page: a square thumbnail, cropped
-  to its center, beside the place's name. The same sources and credit rules apply, with captions
+- **Place photos** (`guideOnly`) illustrate a place on the Nearby or Travel page: a square
+  thumbnail, cropped to its center, beside the place's name. The same sources and credit rules apply, with captions
   and credits listed once at the foot of the page instead of under each thumbnail.
 - No map embeds: they need third-party frames the CSP refuses, they send guests' addresses to a map
-  company, and they're slow. Every address links to the phone's maps app, and the Nearby page has
-  a drawing of our own (below).
+  company, and they're slow. Every address links to the phone's maps app, and the Nearby and
+  Travel pages have drawings of our own (below).
 
 ---
 
@@ -292,18 +292,37 @@ with no photos or map, since most couples start with neither.
   under them on a phone and beside them from `lg`.
 - **Sections** alternate between paper and `bg-muted` bands across the full width, so the page has
   landmarks even when every place looks alike. Places run in two columns from `md`.
-- **A place** (`WeddingGuidePlace`) is one short row: name (`text-2xl`), `area` in `secondary`, two
-  lines of the note, then Map and Website as 44px targets. "More" opens the rest of the note and
-  the address. The clipped text is still in the page, so browser search finds it.
-- **Map** shows only on an entry with an `address` or a `position`. One with neither is a note
-  ("Sunset"), not a place.
 - **`area`** is one free line, a town, a distance or both, because that is how a guest sorts a list
   of places. There is no `kind` field: the section's title already says it.
 
-### The Nearby map
+## The Travel page
 
-`WeddingNearbyMap` is a picture with links on it, 4:3, not a map to pan. It answers "which of
-these are near each other, and near the venue?"; directions are the maps app's job.
+The same pattern for the three questions a guest brings: where is it, where do I sleep, how do I
+get there. It reads whole with no map, photos or `area`, as most couples start with none.
+
+- **Opening:** the title, the intro, links to the two sections, then the venue card (name, address,
+  Open in Maps, About the venue). With a map, the card carries the venue's heart, and the map of
+  the venue and the places to stay sits beside it from `lg`.
+- **Where to stay** comes first, right under the map its pins point to: numbered place rows, with
+  "Book a room" for the `url`.
+- **Getting there** stays words, one bordered line each, two columns from `md`. A station or an
+  airport is usually an hour off the map, so it is not a pin.
+
+## A place
+
+`WeddingPlaceRow`, on both pages, is one short row: number, name (`text-2xl`), `area` in
+`secondary`, two lines of the note, then Map and the `url` as 44px targets. "More" opens the rest
+of the note and the address; the clipped text is still in the page, so browser search finds it.
+
+- Without an `area`, the address takes its line, in `muted`, so a row always says where it is.
+- **Map** shows only on an entry with an `address` or a `position`. One with neither is a note
+  ("Sunset"), not a place.
+
+## The maps
+
+`WeddingPlaceMap` is a picture with links on it, 4:3, not a map to pan. It answers "which of
+these are near each other, and near the venue?"; directions are the maps app's job. Each page has
+its own drawing of its own places, so a hotel downtown does not shrink the Nearby map's streets.
 
 - **Drawing:** shapes only, in an SVG of ours. The page colors them from the look: woods and parks
   in `secondary` at 15%, water in `--ui-border`, roads in `--ui-bg-accented` by width. It follows
@@ -321,7 +340,7 @@ these are near each other, and near the venue?"; directions are the maps app's j
 ## Links out
 
 - An address is always a map link, built by `mapsLink()`, `eventMapsLink()`, `venueMapsLink()` or
-  `guideMapsLink()` in `shared/utils/wedding-links.ts`. Never build a maps URL in a component.
+  `placeMapsLink()` in `shared/utils/wedding-links.ts`. Never build a maps URL in a component.
 - Wherever the venue appears with its details, so does a link to `venue.url`: on its name at a
   glance and on any event held there (`isAtVenue()`), or as "About the venue" under a heading.
 - Text the couple writes goes through `WeddingText`, which links the `https://` addresses in it

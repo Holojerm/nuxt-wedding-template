@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { NumberedItem } from '../../../shared/utils/wedding-map'
-import type { WeddingGuideMap, WeddingPosition } from '../../../shared/utils/wedding-types'
+import type { WeddingMap, WeddingPosition } from '../../../shared/utils/wedding-types'
 
-// The venue and the numbered places on a drawing of the area. DESIGN.md › The
-// Nearby map. The drawing is our own file, coloured here through the theme;
-// nothing on this page contacts a map service.
+// The venue and the numbered places on a drawing of the area, for the Nearby
+// and Travel pages. DESIGN.md › The maps. The drawing is our own file,
+// coloured here through the theme; nothing on the page contacts a map service.
 const props = defineProps<{
-  map: WeddingGuideMap
+  map: WeddingMap
   venue: { name: string; position: WeddingPosition }
   places: NumberedItem[]
 }>()
@@ -18,7 +18,7 @@ const layouts = [
   { width: 540, class: 'hidden sm:block' },
 ].map((size) => ({
   ...size,
-  ...layoutGuideMap(props.map, props.venue.position, props.places, size.width),
+  ...layoutMap(props.map, props.venue.position, props.places, size.width),
 }))
 const venueAt = onMap(props.map.bounds, props.venue.position)
 

@@ -22,11 +22,11 @@ export interface WeddingEvent {
   isPublic: boolean
 }
 
-export interface WeddingHotel {
-  name: string
+/** A place to stay, on the Travel page. */
+export interface WeddingHotel extends WeddingPlace {
   address: string
+  /** The booking page, or the place's own site. */
   url?: string
-  note?: string
 }
 
 export interface WeddingRegistry {
@@ -53,7 +53,7 @@ export interface WeddingPhoto {
   caption: string
   /** Required for anything the couple didn't shoot. Rendered under the caption. */
   credit?: { author: string; license: string; licenseUrl: string; sourceUrl: string; note?: string }
-  /** Kept off the home page: shown only by the guide place that names it. */
+  /** Kept off the home page: shown only by the Nearby place or place to stay that names it. */
   guideOnly?: boolean
 }
 
@@ -63,17 +63,25 @@ export interface WeddingPosition {
   lng: number
 }
 
-export interface WeddingGuideItem {
+/** One row on the Nearby or Travel page, with a numbered pin on that page's map. */
+export interface WeddingPlace {
   name: string
-  note: string
-  /** Where it is, as a guest would say it: a town, a distance, or both ("Oakland, 5 min on foot"). */
+  note?: string
+  /**
+   * Where it is, as a guest would say it: a town, a time from the venue, or both
+   * ("Oakland, 5 min on foot"). A time is a real trip's, never a straight line's.
+   */
   area?: string
   address?: string
   url?: string
   /** The `src` of one of the wedding's `photos`. */
   photo?: string
-  /** Puts a numbered pin on the Nearby map. */
+  /** Puts a numbered pin on the page's map. */
   position?: WeddingPosition
+}
+
+export interface WeddingGuideItem extends WeddingPlace {
+  note: string
 }
 
 export interface WeddingGuideSection {
@@ -82,10 +90,10 @@ export interface WeddingGuideSection {
 }
 
 /**
- * The drawing behind the Nearby map, made once by server/utils/wedding-map-draw.ts.
+ * The drawing behind the Nearby or Travel map, made once by server/utils/wedding-map-draw.ts.
  * Pins are not in it: the page places them from the venue's and places' positions.
  */
-export interface WeddingGuideMap {
+export interface WeddingMap {
   /** Root-relative path to the SVG, on the site's own origin. */
   src: string
   width: number
@@ -123,7 +131,7 @@ export interface WeddingConfig {
     address: string
     mapsUrl: string
     url?: string
-    /** Centers the Nearby map. Without it there is no map. */
+    /** Centers the Nearby and Travel maps. Without it there is neither. */
     position?: WeddingPosition
   }
   /** A line under the names on the home page. */
@@ -139,7 +147,12 @@ export interface WeddingConfig {
   /** Optional "Nearby" page for out-of-town guests. */
   guide?: { intro: string; sections: WeddingGuideSection[] }
   /** The Nearby page's map. The page works without one. */
-  guideMap?: WeddingGuideMap
+  guideMap?: WeddingMap
+  /**
+   * The Travel page's map of the venue and the places to stay, drawn apart from
+   * the Nearby one because a stay is often farther out. The page works without one.
+   */
+  travelMap?: WeddingMap
   rsvp: {
     /** ISO `YYYY-MM-DD`. Responses close at the end of this day in `timeZone`. */
     deadline: string | null
