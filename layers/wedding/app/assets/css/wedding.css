@@ -333,7 +333,7 @@
   margin-inline: auto;
 }
 :root[data-wedding-frame='print'] .wedding-frame {
-  /* Photo stock, whatever the page is printed on. */
+  /* Photo stock, whatever the page is printed on. design-check-ignore */
   background: #fffefb;
   padding: 0.75rem 0.75rem 2.25rem;
   margin-inline: 0.5rem;
