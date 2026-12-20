@@ -106,7 +106,7 @@ const count = (n: number) => `${n} ${n === 1 ? 'place' : 'places'}`
         <ul class="mt-3 grid gap-x-12 gap-y-2 text-sm text-muted md:grid-cols-2">
           <li v-for="{ id, name, photo } in credits" :key="id" class="wrap-anywhere">
             <span class="text-default">{{ name }}.</span>
-            {{ photo.caption }}
+            <WeddingText :text="photo.caption" />{{ ' ' }}
             <WeddingCredit v-if="photo.credit" :credit="photo.credit" />
           </li>
         </ul>
