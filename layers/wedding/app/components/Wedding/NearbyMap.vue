@@ -94,7 +94,7 @@ const PIN =
           <UPopover v-else :content="{ onCloseAutoFocus }">
             <button
               type="button"
-              :aria-label="`${marker.places.length} places: ${marker.places.map(nameOf).join('; ')}`"
+              :aria-label="`${marker.text}: ${marker.places.map(({ item }) => item.name).join('; ')}`"
               class="cursor-pointer"
               :class="PIN"
               :style="at(marker)"
