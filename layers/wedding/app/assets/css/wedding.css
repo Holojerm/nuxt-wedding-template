@@ -143,6 +143,7 @@
 /* The first line of a form's next step takes focus so it is read out
  * (useStepFocus). It can't be acted on, so it gets no ring. */
 [data-step-start]:focus {
+  /* design-check-ignore: not a control, as above */
   outline: none;
 }
 
@@ -266,6 +267,11 @@
   font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+/* Spaced capitals are half as wide again, so in the header a long name is fitted
+ * to the room the RSVP and menu buttons leave on a phone. */
+:root[data-wedding-type='marquee'] .wedding-wordmark {
+  font-size: min(var(--text-2xl), calc((100vw - 12rem) / (var(--wedding-longest) * var(--wedding-em))));
 }
 :root[data-wedding-type='poster'] :is(h1, h2, h3, .wedding-display) {
   font-family: 'Fraunces', ui-serif, Georgia, serif;
