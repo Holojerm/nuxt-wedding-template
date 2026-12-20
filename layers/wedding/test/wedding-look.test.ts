@@ -153,6 +153,15 @@ describe('the rest of a look', () => {
     expect(lookEmailColors(PRESET_LOOKS.letterpress).primary).toBe('#204b7f')
   })
 
+  it('says when a dark page opens on a light block, and what becomes of the ornament', () => {
+    const dark = { paper: '#2e0f18', ink: '#f7ede6', accent: '#e8b4b8', trim: '#c9a24d' }
+    const words = (palette: typeof dark) =>
+      describeLook({ ...look(palette), ornament: 'stars', layout: 'lush' }).join(' ')
+    expect(words(dark)).toContain('this block is light')
+    expect(words(dark)).toMatch(/Gold would not show on it, so the ornament there is brownish mauve/)
+    expect(words(ORCHARD)).not.toContain('this block is light')
+  })
+
   it('describes itself in words', () => {
     const words = describeLook({ ...look(ORCHARD), type: 'italic', layout: 'lush' }).join(' ')
     expect(words).toContain('flowing italics')
@@ -172,6 +181,14 @@ describe('the rest of a look', () => {
     ['#2f5d3a', 'deep green'],
     ['#c9a24b', 'gold'],
     ['#f4c2c2', 'light pink'],
+    // A blush page was called ivory, and the brick preset's accent terracotta.
+    ['#f9eeea', 'very pale pink'],
+    ['#f7ede6', 'cream'],
+    ['#eef2f8', 'very pale blue'],
+    ['#893925', 'brick red'],
+    ['#c0512f', 'terracotta'],
+    ['#332f2c', 'near-black'],
+    ['#83595a', 'brownish mauve'],
   ])('calls %s %s', (hex, name) => {
     expect(colorName(hex)).toBe(name)
   })
