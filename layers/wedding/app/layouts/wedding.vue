@@ -13,7 +13,7 @@ useHead({
 // the host app's useSeo(), which brands og:* with the app; these win over it.
 // Cropped to 1200x630 at the edge (needs Image Transformations on the zone).
 const origin = useRequestURL().origin
-const shareSrc = wedding.shareImage ?? wedding.photos[0]?.src
+const shareSrc = wedding.shareImage ?? homePhotos(wedding)[0]?.src
 const shareImage = shareSrc
   ? `${origin}/cdn-cgi/image/width=1200,height=630,fit=cover,format=jpeg,quality=85${shareSrc}`
   : undefined

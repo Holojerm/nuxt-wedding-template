@@ -38,23 +38,7 @@ const plate = computed(() =>
     <figcaption class="flex flex-col gap-1">
       <WeddingLabel v-if="plate" :text="plate" />
       <span class="italic text-toned">{{ photo.caption }}</span>
-      <span v-if="photo.credit" class="text-xs text-muted">
-        Photo:
-        <a
-          :href="photo.credit.sourceUrl"
-          target="_blank"
-          rel="noopener"
-          class="rounded-sm underline underline-offset-2 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-primary"
-          >{{ photo.credit.author }}</a
-        >,
-        <a
-          :href="photo.credit.licenseUrl"
-          target="_blank"
-          rel="noopener license"
-          class="rounded-sm underline underline-offset-2 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-primary"
-          >{{ photo.credit.license }}</a
-        ><template v-if="photo.credit.note">, {{ photo.credit.note }}</template>
-      </span>
+      <WeddingCredit v-if="photo.credit" :credit="photo.credit" />
     </figcaption>
   </figure>
 </template>

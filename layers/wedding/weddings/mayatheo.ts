@@ -1,4 +1,5 @@
 import type { WeddingConfig } from '../shared/utils/wedding-types'
+import { guideMap } from './mayatheo.map'
 
 // The sample wedding: a fictional couple at a real, public venue. Copy this
 // file to start your own, then delete it. Anything you list in `placeholders`
@@ -20,6 +21,7 @@ export const mayatheo: WeddingConfig = {
     address: '1 Schenley Drive, Pittsburgh, PA 15213',
     mapsUrl: 'https://maps.google.com/?q=Phipps+Conservatory,+1+Schenley+Drive,+Pittsburgh',
     url: 'https://www.phipps.conservatory.org',
+    position: { lat: 40.43895, lng: -79.94771 },
   },
   tagline: 'Request the pleasure of your company under glass, at the edge of Schenley Park.',
   story: [
@@ -172,43 +174,132 @@ export const mayatheo: WeddingConfig = {
         note: 'scaled down',
       },
     },
+    // For the Nearby page only.
+    {
+      src: '/weddings/mayatheo/schenley-park.jpg',
+      width: 960,
+      height: 720,
+      alt: 'A low bridge of rough dark stone over a stream, among trees in full leaf',
+      caption: 'One of the stone bridges in Panther Hollow.',
+      credit: {
+        author: 'HoboJones',
+        license: 'CC BY-SA 3.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Cobblestone_Bridge_in_Schenley_Park_Pittsburgh.jpg',
+        note: 'scaled down',
+      },
+      guideOnly: true,
+    },
+    {
+      src: '/weddings/mayatheo/cathedral-of-learning.jpg',
+      width: 960,
+      height: 1280,
+      alt: 'A tall, stepped limestone tower above trees, against a clear blue sky',
+      caption: 'The tower from its lawn.',
+      credit: {
+        author: 'Alex Liivet',
+        license: 'CC0',
+        licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Cathedral_of_Learning_(30242122757).jpg',
+        note: 'scaled down',
+      },
+      guideOnly: true,
+    },
   ],
+  // The sights are real; the places to eat are made up.
   guide: {
     intro:
-      'Oakland is Pittsburgh’s museum and university district. If you’re in town for the weekend, these are all within a walk or a short ride.',
+      'Oakland is Pittsburgh’s museum and university district. Most of this is a walk from the conservatory.',
     sections: [
       {
         title: 'Next door',
         items: [
           {
             name: 'Schenley Park',
-            note: 'Four hundred acres of trails and overlooks that start at the conservatory’s back door.',
+            area: 'Starts at the back door',
+            note: 'Four hundred acres of trails and overlooks. The loop around Panther Hollow takes about forty minutes, and the path down to the lake is steep in places, so wear real shoes.',
+            photo: '/weddings/mayatheo/schenley-park.jpg',
+            position: { lat: 40.4344, lng: -79.9428 },
           },
           {
             name: 'Schenley Plaza',
-            note: 'A lawn, a carousel and food stands, five minutes’ walk toward Forbes Avenue.',
+            area: '8 min on foot',
+            note: 'A lawn, a carousel and food stands.',
             address: '4100 Forbes Avenue',
+            position: { lat: 40.44267, lng: -79.95257 },
           },
         ],
       },
       {
-        title: 'Museums',
+        title: 'Museums and sights',
         items: [
           {
             name: 'Carnegie Museums of Art and Natural History',
-            note: 'Two museums under one roof. Plan on a whole morning.',
+            area: '10 min on foot',
+            note: 'Two museums under one roof, one ticket for both. Plan on a whole morning, and start with the dinosaurs if you have children with you.',
             address: '4400 Forbes Avenue',
             url: 'https://carnegiemuseums.org',
+            position: { lat: 40.44361, lng: -79.95 },
           },
           {
             name: 'Cathedral of Learning',
+            area: '12 min on foot',
             note: 'A 42-story Gothic tower. The Nationality Rooms on the first floor are worth the detour.',
             address: '4200 Fifth Avenue',
+            photo: '/weddings/mayatheo/cathedral-of-learning.jpg',
+            position: { lat: 40.44417, lng: -79.95306 },
+          },
+        ],
+      },
+      {
+        title: 'Coffee and dinner',
+        items: [
+          {
+            name: 'Fern & Kettle',
+            area: 'Central Oakland',
+            note: 'Coffee and a proper breakfast from seven. Cash only.',
+            position: { lat: 40.4392, lng: -79.9558 },
+          },
+          {
+            name: 'The Long Table',
+            area: 'South Oakland',
+            note: 'One room, shared tables and a short menu that changes every week. They take bookings a month ahead and fill up on Fridays, so call early if you are coming as a group.',
+            position: { lat: 40.4352, lng: -79.9549 },
+          },
+          {
+            name: 'Marigold Counter',
+            area: 'North Oakland',
+            note: 'Late-night noodles, open after the dancing ends.',
+            position: { lat: 40.4462, lng: -79.9479 },
+          },
+        ],
+      },
+      {
+        title: 'Across town',
+        items: [
+          {
+            name: 'Duquesne Incline',
+            area: '20 min by car',
+            note: 'A cable car from 1877 up to the best view of the rivers. Go at dusk.',
+            address: '1197 West Carson Street',
+            url: 'https://www.duquesneincline.org',
+            position: { lat: 40.43917, lng: -80.01806 },
+          },
+          {
+            name: 'National Aviary',
+            area: 'North Side, 20 min by car',
+            note: 'Penguins, parrots and a room where the birds fly over your head.',
+            address: '700 Arch Street',
+            url: 'https://www.aviary.org',
+            position: { lat: 40.4533, lng: -80.01 },
           },
         ],
       },
     ],
   },
+  guideMap,
   rsvp: {
     deadline: '2027-04-30',
     contactEmail: 'hello@mayatheo.example.com',

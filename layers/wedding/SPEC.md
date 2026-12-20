@@ -44,7 +44,7 @@ pages don't exist there.
 | `/registry` | Gifts | Intro; outbound links. Works with zero links |
 | `/faq` | Questions | Dress code explained, kids, plus-ones, accessibility, photos, deadline. Plain text, searchable |
 | `/rsvp` | Reply | See RSVP flow below |
-| `/guide` | Nearby | Things to do around the venue, from the config's `guide`; linked as "Nearby" only when present |
+| `/guide` | Nearby | Things to do around the venue, from the config's `guide`; linked as "Nearby" only when present. Made to be skimmed: a link to each section, then a short row per place (name, area, two lines of the note, Map and Website). A place can carry one photo and a pin on a map of the area; the page is complete without either |
 | any other address | Not found | Says so in the couple's own layout with a way back to their home page, and answers 404 |
 | `/address` | Save-the-date addresses | Personal link `/address?code=` (or name lookup) collects a mailing address. Never linked from public pages |
 | `/manage` | Couple's back office | See Admin below. Never linked from public pages |
@@ -137,7 +137,7 @@ Rotating the token signs out every device.
 | --- | --- | --- |
 | Names, date, venue, story, events, travel, registry, FAQ, theme, deadline | `weddings/<slug>.ts` (typed `WeddingConfig`) | a commit or PR |
 | Guest list, aliases, RSVPs, notes, addresses | D1: `wedding_households`, `wedding_guests`, `wedding_guest_aliases`, `wedding_responses` | `/manage` and guests |
-| Photos, share image, Nearby guide | `public/weddings/<slug>/`, listed in the config | a PR |
+| Photos, share image, Nearby guide and its map | `public/weddings/<slug>/`, listed in the config | a PR |
 
 Content in code keeps v1 small and versioned; the couple rarely changes it, and a PR is a fine
 approval step. Event ids are stored with every RSVP, so **never rename an event id after

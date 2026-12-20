@@ -9,6 +9,7 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
+    "map": "bun scripts/draw-map.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate:remote": "wrangler d1 migrations apply nuxt-wedding-template-db --remote",
     "ci": "bun run typecheck && bun run test && bun run build",
