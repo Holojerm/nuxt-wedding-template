@@ -1,17 +1,13 @@
-// The Nearby page's map, minus the drawing: which area it covers, which places
-// get a pin, and where pins and names go at a given size. Pure, so the page,
-// the server that draws the map (server/utils/wedding-map-draw.ts) and the
-// tests share it. DESIGN.md › The Nearby map.
+// The Nearby and Travel maps, minus the drawing: which area each covers, which
+// places get a pin, and where pins and names go at a given size. Pure, so the
+// pages, the server that draws a map (server/utils/wedding-map-draw.ts) and the
+// tests share it. DESIGN.md › The maps.
 
-import type {
-  WeddingConfig,
-  WeddingGuideItem,
-  WeddingGuideMap,
-  WeddingPosition,
-} from './wedding-types'
+import type { WeddingConfig, WeddingMap, WeddingPlace, WeddingPosition } from './wedding-types'
 
 type Guide = NonNullable<WeddingConfig['guide']>
-export type MapBounds = WeddingGuideMap['bounds']
+type Travel = WeddingConfig['travel']
+export type MapBounds = WeddingMap['bounds']
 
 /** The drawing's own size. The page scales it; only the 4:3 shape is fixed. */
 export const MAP_WIDTH = 1600
@@ -54,13 +50,10 @@ export function distanceKm(a: WeddingPosition, b: WeddingPosition): number {
  * farther out than the rest is left off, because keeping it would push every
  * other pin into one spot.
  */
-export function guideMapBounds(
+export function mapBounds(
   venue: WeddingPosition | undefined,
-  guide: Guide | undefined,
+  places: WeddingPosition[],
 ): MapBounds | null {
-  const places = (guide?.sections ?? []).flatMap((section) =>
-    section.items.flatMap((item) => (item.position ? [item.position] : [])),
-  )
   if (!venue || !places.length) return null
 
   const distances = places.map((place) => distanceKm(venue, place)).sort((a, b) => a - b)
@@ -92,6 +85,17 @@ export function guideMapBounds(
   }
 }
 
+const positions = (places: WeddingPlace[]) =>
+  places.flatMap((place) => (place.position ? [place.position] : []))
+
+/** The Nearby map's area: the venue and the things to do. */
+export const guideMapBounds = (venue: WeddingPosition | undefined, guide: Guide | undefined) =>
+  mapBounds(venue, positions((guide?.sections ?? []).flatMap((section) => section.items)))
+
+/** The Travel map's area: the venue and the places to stay. */
+export const travelMapBounds = (venue: WeddingPosition | undefined, travel: Travel) =>
+  mapBounds(venue, positions(travel.hotels))
+
 export const sameBounds = (a: MapBounds, b: MapBounds): boolean =>
   a.north === b.north && a.south === b.south && a.east === b.east && a.west === b.west
 
@@ -112,7 +116,7 @@ export function onMap(
 }
 
 export interface NumberedItem {
-  item: WeddingGuideItem
+  item: WeddingPlace
   /** The element id on the page: `place-2-1`. */
   id: string
   /** Where it is kept in the wedding's content: `guide.sections[1].items[0]`. */
@@ -122,22 +126,40 @@ export interface NumberedItem {
   at: { x: number; y: number } | null
 }
 
-/** Every section's places with their pin numbers, counted through the page in reading order. */
-export function numberGuide(guide: Guide, map: WeddingGuideMap | undefined): NumberedItem[][] {
+/** Lists of places with their pin numbers, counted through the page in reading order. */
+function numberPlaces(
+  lists: { places: WeddingPlace[]; id: string; field: string }[],
+  map: WeddingMap | undefined,
+): NumberedItem[][] {
   let next = 1
-  return guide.sections.map((section, s) =>
-    section.items.map((item, i) => {
+  return lists.map((list) =>
+    list.places.map((item, i) => {
       const at = map && item.position ? onMap(map.bounds, item.position) : null
       return {
         item,
-        id: `place-${s + 1}-${i + 1}`,
-        field: `guide.sections[${s}].items[${i}]`,
+        id: `${list.id}-${i + 1}`,
+        field: `${list.field}[${i}]`,
         number: at ? next++ : null,
         at,
       }
     }),
   )
 }
+
+/** Every Nearby section's places, numbered. */
+export const numberGuide = (guide: Guide, map: WeddingMap | undefined): NumberedItem[][] =>
+  numberPlaces(
+    guide.sections.map((section, s) => ({
+      places: section.items,
+      id: `place-${s + 1}`,
+      field: `guide.sections[${s}].items`,
+    })),
+    map,
+  )
+
+/** The places to stay, numbered. */
+export const numberStays = (travel: Travel, map: WeddingMap | undefined): NumberedItem[] =>
+  numberPlaces([{ places: travel.hotels, id: 'stay', field: 'travel.hotels' }], map)[0]!
 
 /** "1, 3–5": the numbers on a pin that stands for several places. */
 export function numberRanges(numbers: number[]): string {
@@ -172,7 +194,7 @@ interface Box {
 const overlaps = (a: Box, b: Box, gap: number) =>
   Math.abs(a.x - b.x) < (a.w + b.w) / 2 + gap && Math.abs(a.y - b.y) < (a.h + b.h) / 2 + gap
 
-// CSS pixels, matching the classes in WeddingGuideMap.vue.
+// CSS pixels, matching the classes in WeddingPlaceMap.vue.
 const PIN_HEIGHT = 26
 const VENUE_SIZE = 32
 const pinText = (places: NumberedItem[]) => {
@@ -186,8 +208,8 @@ const pinWidth = (text: string) => Math.max(PIN_HEIGHT, 14 + text.length * 8)
  * another become one pin that names them all, nothing covers the venue, and a
  * name that does not fit is left out.
  */
-export function layoutGuideMap(
-  map: WeddingGuideMap,
+export function layoutMap(
+  map: WeddingMap,
   venue: WeddingPosition,
   places: NumberedItem[],
   width: number,

@@ -1,19 +1,21 @@
 import { describe, expect, it } from 'vitest'
 
-import { drawGuideMap, drawMapTiles, MAP_SHAPES, tilesFor } from '../server/utils/wedding-map-draw'
+import { drawMap, drawMapTiles, MAP_SHAPES, tilesFor } from '../server/utils/wedding-map-draw'
 import { readMapTile } from '../server/utils/wedding-map-tiles'
-import { homePhotos } from '../shared/utils/wedding'
+import { homePhotos, placePhoto } from '../shared/utils/wedding'
 import {
   distanceKm,
   guideMapBounds,
-  layoutGuideMap,
+  layoutMap,
   numberGuide,
   numberRanges,
+  numberStays,
   onMap,
   project,
+  travelMapBounds,
   unproject,
 } from '../shared/utils/wedding-map'
-import type { WeddingGuideMap, WeddingPosition } from '../shared/utils/wedding-types'
+import type { WeddingConfig, WeddingMap, WeddingPosition } from '../shared/utils/wedding-types'
 import { mayatheo } from '../weddings/mayatheo'
 
 const VENUE = { lat: 40.43895, lng: -79.94771 }
@@ -26,7 +28,7 @@ const guideOf = (...positions: (WeddingPosition | undefined)[]) => ({
     },
   ],
 })
-const mapOf = (guide: ReturnType<typeof guideOf>, labels: WeddingGuideMap['labels'] = []) => ({
+const mapOf = (guide: ReturnType<typeof guideOf>, labels: WeddingMap['labels'] = []) => ({
   src: '/map.svg',
   width: 1600,
   height: 1200,
@@ -83,6 +85,46 @@ describe('the area a map covers', () => {
   })
 })
 
+const travelOf = (...positions: (WeddingPosition | undefined)[]): WeddingConfig['travel'] => ({
+  intro: '',
+  gettingThere: [],
+  hotels: positions.map((position, i) => ({ name: `H${i + 1}`, address: '', position })),
+})
+
+describe('the Travel map', () => {
+  it('covers the venue and the places to stay, not the Nearby places', () => {
+    const downtown = { lat: 40.44137, lng: -79.99628 }
+    const bounds = travelMapBounds(VENUE, travelOf(downtown, undefined))!
+    expect(onMap(bounds, VENUE)).not.toBeNull()
+    expect(onMap(bounds, downtown)).not.toBeNull()
+    expect(travelMapBounds(VENUE, travelOf(undefined))).toBeNull()
+    expect(travelMapBounds(undefined, travelOf(downtown))).toBeNull()
+    // A stay outside the Nearby map still gets a pin on its own.
+    const nearby = guideMapBounds(VENUE, guideOf({ lat: 40.4447, lng: -79.953 }))!
+    expect(onMap(nearby, downtown)).toBeNull()
+  })
+
+  it('numbers only the stays it shows, and says where each is kept', () => {
+    const travel = travelOf({ lat: 40.4451, lng: -79.9549 }, undefined, VENUE)
+    const map = {
+      src: '/t.svg',
+      width: 1600,
+      height: 1200,
+      bounds: travelMapBounds(VENUE, travel)!,
+      labels: [],
+    }
+    const stays = numberStays(travel, map)
+    expect(stays.map((stay) => stay.number)).toEqual([1, null, 2])
+    expect(stays.map((stay) => stay.id)).toEqual(['stay-1', 'stay-2', 'stay-3'])
+    expect(stays.map((stay) => stay.field)).toEqual([
+      'travel.hotels[0]',
+      'travel.hotels[1]',
+      'travel.hotels[2]',
+    ])
+    expect(numberStays(travel, undefined).every((stay) => stay.number === null)).toBe(true)
+  })
+})
+
 describe('pins and names', () => {
   it('writes runs of numbers short', () => {
     expect(numberRanges([4, 1, 2, 3, 7])).toBe('1–4, 7')
@@ -100,7 +142,7 @@ describe('pins and names', () => {
     )
     const entries = numberGuide(guide, mapOf(guide)).flat()
     for (const width of [340, 540]) {
-      const { markers } = layoutGuideMap(mapOf(guide), VENUE, entries, width)
+      const { markers } = layoutMap(mapOf(guide), VENUE, entries, width)
       const held = markers.flatMap((marker) => marker.places.map((place) => place.number))
       expect(held.toSorted((a, b) => a! - b!)).toEqual(entries.map((entry) => entry.number))
       expect(markers.length).toBeLessThan(entries.length)
@@ -122,7 +164,7 @@ describe('pins and names', () => {
       label,
       ...Array.from({ length: 12 }, (_, i) => ({ ...same, name: `${same.name} ${i}` })),
     ])
-    const { labels } = layoutGuideMap(map, VENUE, numberGuide(guide, map).flat(), 340)
+    const { labels } = layoutMap(map, VENUE, numberGuide(guide, map).flat(), 340)
     expect(labels[0]!.name).toBe('Oakland')
     expect(labels.length).toBeLessThan(8)
   })
@@ -213,7 +255,7 @@ describe('the drawing', () => {
         ? Response.json({ tiles: [tileAt] })
         : new Response(TILE)
     }
-    await drawGuideMap(bounds, {
+    await drawMap(bounds, {
       userAgent: 'test-site',
       fetch: fake('https://tiles.openfreemap.org/planet/v1/{z}/{x}/{y}.pbf') as typeof fetch,
     })
@@ -224,13 +266,13 @@ describe('the drawing', () => {
     expect(most).toBeLessThanOrEqual(4)
 
     await expect(
-      drawGuideMap(bounds, {
+      drawMap(bounds, {
         userAgent: 'x',
         fetch: fake('https://example.com/{z}') as typeof fetch,
       }),
     ).rejects.toThrow()
     await expect(
-      drawGuideMap(bounds, {
+      drawMap(bounds, {
         userAgent: 'x',
         fetch: (async () => new Response('', { status: 503 })) as typeof fetch,
       }),
@@ -248,11 +290,13 @@ describe('the sample wedding', () => {
     )
   })
 
-  it('keeps guide photos off the home page, and every guide photo is one of its photos', () => {
+  it('keeps place photos off the home page, and every place photo is one of its photos', () => {
     const srcs = mayatheo.photos.map((photo) => photo.src)
-    const used = mayatheo.guide!.sections.flatMap((section) =>
-      section.items.flatMap((item) => (item.photo ? [item.photo] : [])),
-    )
+    const used = [
+      ...mayatheo.guide!.sections.flatMap((section) => section.items),
+      ...mayatheo.travel.hotels,
+    ].flatMap((item) => (item.photo ? [item.photo] : []))
+    expect(mayatheo.travel.hotels.some((stay) => placePhoto(mayatheo, stay.photo))).toBe(true)
     expect(used.length).toBeGreaterThan(0)
     for (const src of used) {
       expect(srcs).toContain(src)
@@ -260,9 +304,13 @@ describe('the sample wedding', () => {
     }
   })
 
-  it('has a map drawn for the positions it lists', () => {
+  it('has maps drawn for the positions it lists', () => {
     expect(mayatheo.guideMap!.bounds).toEqual(
       guideMapBounds(mayatheo.venue.position, mayatheo.guide),
     )
+    expect(mayatheo.travelMap!.bounds).toEqual(
+      travelMapBounds(mayatheo.venue.position, mayatheo.travel),
+    )
+    expect(numberStays(mayatheo.travel, mayatheo.travelMap).every((stay) => stay.number)).toBe(true)
   })
 })

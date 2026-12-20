@@ -1,13 +1,13 @@
-// Draws the Nearby page's background map once, as an SVG of plain shapes, from
+// Draws the background of a Nearby or Travel map once, as an SVG of plain shapes, from
 // OpenStreetMap data in OpenFreeMap's vector tiles (openfreemap.org: no account
 // or key). The host stores the file and serves it itself, so a guest's browser
-// never contacts a map provider. README.md › The Nearby map.
+// never contacts a map provider. README.md › The maps.
 //
 // The file holds numbers only: no text, colours or scripts. The page draws each
 // shape by id in the wedding's own colours, and lays names and pins over it.
 
 import { MAP_HEIGHT, MAP_WIDTH, project, type MapBounds } from '../../shared/utils/wedding-map'
-import type { WeddingGuideMap } from '../../shared/utils/wedding-types'
+import type { WeddingMap } from '../../shared/utils/wedding-types'
 import { readMapTile, type TileFeature } from './wedding-map-tiles'
 
 const TILEJSON = 'https://tiles.openfreemap.org/planet'
@@ -32,7 +32,7 @@ const LAYERS: ReadonlySet<string> = new Set([
   'place',
 ])
 
-/** The shapes in the file, back to front. WeddingGuideMap.vue gives each a colour. */
+/** The shapes in the file, back to front. WeddingPlaceMap.vue gives each a colour. */
 export const MAP_SHAPES = ['green', 'water', 'river', 'rail', 'street', 'road', 'highway'] as const
 type Shape = (typeof MAP_SHAPES)[number]
 
@@ -207,7 +207,7 @@ function cleanName(properties: TileFeature['properties']): string {
 
 export interface MapDrawing {
   svg: string
-  map: Omit<WeddingGuideMap, 'src'>
+  map: Omit<WeddingMap, 'src'>
 }
 
 /** Turns decoded tiles into the drawing. Split from the download so it can be tested. */
@@ -303,7 +303,7 @@ export function drawMapTiles(
     y: Math.round((at.y / MAP_HEIGHT) * 1e4) / 1e4,
     kind,
   })
-  const labels: WeddingGuideMap['labels'] = [
+  const labels: WeddingMap['labels'] = [
     ...[...places]
       .sort(([, a], [, b]) => a.rank - b.rank)
       .slice(0, MAX_LABELS - 4)
@@ -343,7 +343,7 @@ export function tilesFor(bounds: MapBounds): { z: number; x: number; y: number }
  * Downloads the tiles for an area and draws it. Throws when the map service
  * does not answer: the caller keeps what it had, and the page works without.
  */
-export async function drawGuideMap(
+export async function drawMap(
   bounds: MapBounds,
   options: {
     /** Names the site to the tile service, as its terms ask. */

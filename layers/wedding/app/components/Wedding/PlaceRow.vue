@@ -2,14 +2,25 @@
 import type { NumberedItem } from '../../../shared/utils/wedding-map'
 import type { WeddingPhoto } from '../../../shared/utils/wedding-types'
 
-// One place on the Nearby page, set to be skimmed: where, name, two lines of
-// the note, and the two things a guest does next. "More" holds the rest of the
-// note and the address. DESIGN.md › The Nearby page.
-const props = defineProps<{ entry: NumberedItem; photo?: WeddingPhoto; city: string }>()
+// One place on the Nearby or Travel page, set to be skimmed: where, name, two
+// lines of the note, and the two things a guest does next. "More" holds the rest
+// of the note and the address. DESIGN.md › A place.
+const props = withDefaults(
+  defineProps<{
+    entry: NumberedItem
+    photo?: WeddingPhoto
+    city: string
+    /** What its `url` is called: "Website", or "Book a room" for a place to stay. */
+    link?: string
+  }>(),
+  { photo: undefined, link: 'Website' },
+)
 const item = props.entry.item
-const mapHref = guideMapsLink(item, props.city)
+const mapHref = placeMapsLink(item, props.city)
+// Without an `area`, the address says where it is, in its place.
+const addressInLine = !item.area && !!item.address?.trim()
 
-// The map's pin, so it has the pin's size (NearbyMap.vue).
+// The map's pin, so it has the pin's size (PlaceMap.vue).
 const NUMBER =
   // design-check-ignore: a fixed size, as the pin's is
   'flex h-6.5 min-w-6.5 shrink-0 -translate-y-0.5 items-center justify-center rounded-full bg-primary px-1.5 font-sans text-[13px] leading-none font-medium tracking-normal tabular-nums text-inverted'
@@ -18,7 +29,7 @@ const NUMBER =
 const open = ref(false)
 const note = ref<HTMLElement | null>(null)
 // What two lines hold on a phone, until the browser can say whether it fits.
-const overflows = ref(item.note.length > (props.photo ? 56 : 84))
+const overflows = ref((item.note?.length ?? 0) > (props.photo ? 56 : 84))
 let observer: ResizeObserver | undefined
 onMounted(() => {
   const element = note.value
@@ -39,14 +50,13 @@ onBeforeUnmount(() => observer?.disconnect())
         <h3
           class="flex items-baseline gap-2 text-2xl leading-tight text-highlighted group-target:text-primary"
         >
-          <span
-            v-if="entry.number"
-            :class="NUMBER"
+          <span v-if="entry.number" :class="NUMBER"
             ><span class="sr-only">Number </span>{{ entry.number }}</span
           >
           <span class="min-w-0 wrap-anywhere">{{ item.name }}</span>
         </h3>
         <p v-if="item.area" class="mt-1 text-sm text-secondary">{{ item.area }}</p>
+        <p v-else-if="addressInLine" class="mt-1 text-sm text-muted">{{ item.address }}</p>
         <p
           v-if="item.note"
           :id="`${entry.id}-note`"
@@ -57,7 +67,9 @@ onBeforeUnmount(() => observer?.disconnect())
         >
           <WeddingStoredText :field="`${entry.field}.note`" :text="item.note" linked />
         </p>
-        <p v-if="open && item.address" class="mt-1 text-sm text-muted">{{ item.address }}</p>
+        <p v-if="open && item.address && !addressInLine" class="mt-1 text-sm text-muted">
+          {{ item.address }}
+        </p>
       </div>
       <!-- `width` is twice the size it is shown at; see Plate.vue for `format`. -->
       <NuxtImg
@@ -92,10 +104,10 @@ onBeforeUnmount(() => observer?.disconnect())
         class="inline-flex min-h-11 items-center gap-1 rounded-sm text-sm text-primary underline underline-offset-4 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-primary"
       >
         <UIcon name="i-lucide-external-link" class="size-4 shrink-0" aria-hidden="true" />
-        Website<span class="sr-only">: {{ item.name }}</span>
+        {{ link }}<span class="sr-only">: {{ item.name }}</span>
       </a>
       <button
-        v-if="overflows || open || item.address"
+        v-if="overflows || open || (item.address && !addressInLine)"
         type="button"
         :aria-expanded="open"
         :aria-controls="item.note ? `${entry.id}-note` : undefined"

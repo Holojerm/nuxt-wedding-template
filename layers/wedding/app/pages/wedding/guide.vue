@@ -31,13 +31,6 @@ const sections = guide.sections
   .map((section, i) => ({ title: section.title, id: `section-${i + 1}`, places: numbered[i]! }))
   .filter((section) => section.places.length)
 
-const photos = new Map(wedding.photos.map((photo) => [photo.src, photo]))
-const photoOf = (src: string | undefined) => (src ? photos.get(src) : undefined)
-// Set once at the foot: a credit under each thumbnail would be a wall of text again.
-const credits = places.flatMap(({ item, id }) => {
-  const photo = photoOf(item.photo)
-  return photo && (photo.credit || photo.caption) ? [{ id, name: item.name, photo }] : []
-})
 const count = (n: number) => `${n} ${n === 1 ? 'place' : 'places'}`
 </script>
 
@@ -70,7 +63,7 @@ const count = (n: number) => `${n} ${n === 1 ? 'place' : 'places'}`
           </ul>
         </nav>
       </div>
-      <WeddingNearbyMap v-if="map" v-bind="map" />
+      <WeddingPlaceMap v-if="map" v-bind="map" />
     </header>
 
     <section
@@ -87,33 +80,17 @@ const count = (n: number) => `${n} ${n === 1 ? 'place' : 'places'}`
           {{ section.title }}
         </h2>
         <ul class="mt-5 grid gap-x-12 md:grid-cols-2">
-          <WeddingGuidePlace
+          <WeddingPlaceRow
             v-for="place in section.places"
             :key="place.id"
             :entry="place"
-            :photo="photoOf(place.item.photo)"
+            :photo="placePhoto(wedding, place.item.photo)"
             :city="wedding.city"
           />
         </ul>
       </div>
     </section>
 
-    <section
-      v-if="credits.length"
-      aria-labelledby="photo-notes"
-      class="border-t border-muted"
-      :class="{ 'bg-muted': sections.length % 2 === 0 }"
-    >
-      <div class="mx-auto max-w-(--ui-container) px-4 py-10 sm:px-6">
-        <h2 id="photo-notes" class="text-2xl text-highlighted">About the photos</h2>
-        <ul class="mt-3 grid gap-x-12 gap-y-2 text-sm text-muted md:grid-cols-2">
-          <li v-for="{ id, name, photo } in credits" :key="id" class="wrap-anywhere">
-            <span class="text-default">{{ name }}.</span>
-            <WeddingText :text="photo.caption" />{{ ' ' }}
-            <WeddingCredit v-if="photo.credit" :credit="photo.credit" />
-          </li>
-        </ul>
-      </div>
-    </section>
+    <WeddingPhotoNotes :places :class="{ 'bg-muted': sections.length % 2 === 0 }" />
   </div>
 </template>
