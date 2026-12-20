@@ -8,10 +8,7 @@ import type { WeddingPhoto } from '../../../shared/utils/wedding-types'
 const props = defineProps<{ entry: NumberedItem; photo?: WeddingPhoto; city: string }>()
 const item = props.entry.item
 
-const mapsLink = `https://maps.google.com/?q=${encodeURIComponent(
-  `${item.name}, ${item.address || props.city}`,
-)}`
-
+// A web address in the hidden part of a note opens it when tabbed to.
 const open = ref(false)
 const note = ref<HTMLElement | null>(null)
 // What two lines hold on a phone, until the browser can say whether it fits.
@@ -50,8 +47,9 @@ onBeforeUnmount(() => observer?.disconnect())
           ref="note"
           class="mt-1 whitespace-pre-line"
           :class="{ 'line-clamp-2': !open }"
+          @focusin="open = true"
         >
-          {{ item.note }}
+          <WeddingText :text="item.note" />
         </p>
         <p v-if="open && item.address" class="mt-1 text-sm text-muted">{{ item.address }}</p>
       </div>
@@ -71,7 +69,7 @@ onBeforeUnmount(() => observer?.disconnect())
     </div>
     <div class="mt-1 flex flex-wrap gap-x-3 sm:gap-x-5">
       <a
-        :href="mapsLink"
+        :href="mapsLink(item, city)"
         target="_blank"
         rel="noopener"
         class="inline-flex min-h-11 items-center gap-1 rounded-sm text-sm text-primary underline underline-offset-4 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-primary"
@@ -93,7 +91,7 @@ onBeforeUnmount(() => observer?.disconnect())
         v-if="overflows || open || item.address"
         type="button"
         :aria-expanded="open"
-        :aria-controls="`${entry.id}-note`"
+        :aria-controls="item.note ? `${entry.id}-note` : undefined"
         class="inline-flex min-h-11 cursor-pointer items-center gap-1 rounded-sm text-sm text-muted hover:text-highlighted focus-visible:ring-2 focus-visible:ring-primary"
         @click="open = !open"
       >
