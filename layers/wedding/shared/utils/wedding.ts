@@ -37,7 +37,7 @@ export function heroPhoto(wedding: WeddingConfig): WeddingPhoto | null {
 }
 
 /**
- * The photos the `reel` layout scrolls behind the names: those marked `reel`, or every home page
+ * The photos the `reel` layout scrolls across its band: those marked `reel`, or every home page
  * photo when none is. Empty for any other layout, and then the reel is drawn as `formal`.
  */
 export function reelPhotos(wedding: Pick<WeddingConfig, 'photos' | 'look'>): WeddingPhoto[] {
@@ -45,6 +45,32 @@ export function reelPhotos(wedding: Pick<WeddingConfig, 'photos' | 'look'>): Wed
   const home = homePhotos(wedding)
   const marked = home.filter((photo) => photo.reel)
   return marked.length ? marked : home
+}
+
+/** Tiles in one pass of the reel: each is at least a tenth of the window wide, so a pass outruns it. */
+const REEL_TILES = 12
+
+/**
+ * One pass of the `reel` band: its photos repeated to at least `REEL_TILES` tiles, each with the
+ * shape it is drawn at (width over height, between 3:4 and 3:2, so a tall booth strip is cropped
+ * to its middle rather than drawn as a sliver), and the pass's width in band heights, which sets
+ * its speed. The band draws a pass twice and slides by one. A single photo is one still tile.
+ */
+export function reelPass(photos: WeddingPhoto[]): {
+  tiles: { photo: WeddingPhoto; shape: number }[]
+  span: number
+  moving: boolean
+} {
+  const moving = photos.length > 1
+  const repeats = moving ? Math.ceil(REEL_TILES / photos.length) : 1
+  const tiles = Array.from({ length: repeats }, () => photos)
+    .flat()
+    .map((photo) => ({
+      photo,
+      shape: Math.round(Math.min(1.5, Math.max(0.75, photo.width / photo.height)) * 1000) / 1000,
+    }))
+  const span = Math.round(tiles.reduce((sum, tile) => sum + tile.shape, 0) * 100) / 100
+  return { tiles, span, moving }
 }
 
 /** The home page photos set as plates under "The venue": none twice, and none only for the reel. */
