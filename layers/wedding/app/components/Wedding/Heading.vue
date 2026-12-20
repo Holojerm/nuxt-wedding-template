@@ -12,6 +12,13 @@ withDefaults(
     <WeddingOrnament class="mb-5" />
     <WeddingLabel :number="number" :text="label" />
     <h1 v-if="level === 1" :id="id" class="mt-3 text-6xl text-highlighted">{{ title }}</h1>
-    <h2 v-else :id="id" class="mt-3 text-5xl text-highlighted">{{ title }}</h2>
+    <h2
+      v-else
+      :id="id"
+      class="wedding-fit mt-3 text-5xl text-highlighted"
+      :style="{ '--wedding-longest': longestWord(title) }"
+    >
+      {{ title }}
+    </h2>
   </div>
 </template>

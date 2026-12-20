@@ -90,8 +90,8 @@ place over another cut of these.
 | `poster` | Fraunces 700, tracked −0.03em | Figtree | 0.75rem |
 | `plain` | Figtree 500, tracked −0.035em | Figtree | 0.25rem |
 
-The last four set their own display sizes, and outside the two presets the couple's longest name
-caps the size of the names, so "Christopher" fits a phone in every voice.
+The last four set their own display sizes. In every voice the couple's longest name caps the size of
+the names, so "Christopher" fits a phone, and section headings do the same for a venue's name.
 
 ### Presets
 
@@ -242,6 +242,10 @@ of it:
 - Validation runs on submit and reports the *first* unanswered question by name ("Please choose
   a meal for Sam Lee at Dinner & dancing"), not a field-by-field red wash.
 - The skip link moves focus into `main`, not only the scroll position.
+- A form that swaps its steps in place moves focus to the first line of the new step
+  (`useStepFocus()`), and `NuxtRouteAnnouncer` in the layout reads out each page's title.
+- No page scrolls sideways at 320px, whatever the couple's names or venue: their names and
+  the venue are set smaller to fit (`wedding-names`, `wedding-fit`), and any other long word breaks.
 - A guest never sees a raw error. `guestErrorMessage()` passes on a sentence the API wrote for
   them and replaces everything else.
 - After submitting, the page reads every answer back so mistakes are caught before the day

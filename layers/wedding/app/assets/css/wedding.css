@@ -140,6 +140,12 @@
   scroll-margin-top: calc(var(--ui-header-height) + 0.5rem);
 }
 
+/* The first line of a form's next step takes focus so it is read out
+ * (useStepFocus). It can't be acted on, so it gets no ring. */
+[data-step-start]:focus {
+  outline: none;
+}
+
 /* DESIGN.md › Accessibility: the menu sliding in is the only movement there is. */
 @media (prefers-reduced-motion: reduce) {
   :root[data-wedding-palette] :is(*, *::before, *::after) {
@@ -351,21 +357,25 @@
 
 /* ── Layout ───────────────────────────────────────────────────────────────── */
 
-/* Outside `formal`, the longest name sets the size once it would not fit. */
 :root[data-wedding-layout] .wedding-names {
   --wedding-names-size: var(--text-6xl);
+}
+/* `wedding-fit` is a section heading, which may be a venue's name. */
+:root[data-wedding-layout] .wedding-fit {
+  --wedding-names-size: var(--text-5xl);
+}
+/* The longest word sets the size once it would not fit. The room needs its own
+ * brackets: the fallback is pasted in as it is, and division binds first. */
+:root[data-wedding-layout] :is(.wedding-names, .wedding-fit) {
   font-size: min(
     var(--wedding-names-size),
-    calc(var(--wedding-names-room, 100vw - 3rem) / (var(--wedding-longest) * var(--wedding-em, 0.56)))
+    calc((var(--wedding-names-room, 100vw - 3rem)) / (var(--wedding-longest) * var(--wedding-em, 0.56)))
   );
 }
 @media (width >= 40rem) {
   :root[data-wedding-layout] .wedding-names {
     --wedding-names-size: var(--text-8xl);
   }
-}
-:root:not([data-wedding-type='bookish'], [data-wedding-type='stationery']) :is(h1, h2, h3) {
-  overflow-wrap: break-word;
 }
 
 /* relaxed: ordinary sentences, rounded cards. The names share their row with a
