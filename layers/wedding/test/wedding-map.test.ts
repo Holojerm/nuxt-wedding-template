@@ -239,6 +239,15 @@ describe('the drawing', () => {
 })
 
 describe('the sample wedding', () => {
+  it('says where each place is kept, for a host that edits in place', () => {
+    numberGuide(mayatheo.guide!, mayatheo.guideMap).forEach((places, s) =>
+      places.forEach(({ item, field }, i) => {
+        expect(field).toBe(`guide.sections[${s}].items[${i}]`)
+        expect(mayatheo.guide!.sections[s]!.items[i]).toBe(item)
+      }),
+    )
+  })
+
   it('keeps guide photos off the home page, and every guide photo is one of its photos', () => {
     const srcs = mayatheo.photos.map((photo) => photo.src)
     const used = mayatheo.guide!.sections.flatMap((section) =>

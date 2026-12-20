@@ -54,7 +54,7 @@ onBeforeUnmount(() => observer?.disconnect())
           :class="{ 'line-clamp-2': !open }"
           @focusin="open = true"
         >
-          <WeddingText :text="item.note" />
+          <WeddingStoredText :field="`${entry.field}.note`" :text="item.note" linked />
         </p>
         <p v-if="open && item.address" class="mt-1 text-sm text-muted">{{ item.address }}</p>
       </div>

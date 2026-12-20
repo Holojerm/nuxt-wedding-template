@@ -67,7 +67,9 @@ const FRAME = {
             {{ wedding.couple.second }}
           </h1>
 
-          <p class="max-w-xl text-lg text-toned">{{ wedding.tagline }}</p>
+          <p class="w-full max-w-xl text-lg text-toned">
+            <WeddingStoredText field="tagline" :text="wedding.tagline" />
+          </p>
           <p class="wedding-caps text-sm uppercase tracking-widest text-highlighted">
             {{ dateLine }} · {{ wedding.venue.name }}
           </p>

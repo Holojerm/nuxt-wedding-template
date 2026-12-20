@@ -324,6 +324,8 @@ these are near each other, and near the venue?"; directions are the maps app's j
   glance and on any event held there (`isAtVenue()`), or as "About the venue" under a heading.
 - Text the couple writes goes through `WeddingText`, which links the `https://` addresses in it
   and shows a long one as its host. It renders text only, so nothing typed can become HTML.
+  On the pages it is reached through `WeddingStoredText` (README.md › Editing in place), which also
+  draws the stored text that has no links in it.
 - All three use `WeddingOutsideLink`: underlined in the color of the text around it, opening in a
   new tab.
 
