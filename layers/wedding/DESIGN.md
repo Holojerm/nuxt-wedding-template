@@ -219,6 +219,19 @@ of it:
 
 ---
 
+## Links out
+
+- An address is always a map link, built by `mapsLink()`, `eventMapsLink()` or `venueMapsLink()`
+  in `shared/utils/wedding-links.ts`. Never build a maps URL in a component.
+- Wherever the venue appears with its details, so does a link to `venue.url`: on its name at a
+  glance and on any event held there (`isAtVenue()`), or as "About the venue" under a heading.
+- Text the couple writes goes through `WeddingText`, which links the `https://` addresses in it
+  and shows a long one as its host. It renders text only, so nothing typed can become HTML.
+- All three use `WeddingOutsideLink`: underlined in the color of the text around it, opening in a
+  new tab.
+
+---
+
 ## Voice
 
 Warm, brief and specific. "Please arrive by 5:00 pm. The ceremony starts on time." beats "We

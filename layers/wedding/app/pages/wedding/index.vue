@@ -97,15 +97,16 @@ const nudge =
           <div>
             <dt><WeddingLabel text="Where" /></dt>
             <dd class="mt-2 text-highlighted">
-              {{ wedding.venue.name }}
-              <a
-                :href="wedding.venue.mapsUrl"
-                target="_blank"
-                rel="noopener"
-                class="block rounded-sm text-muted underline underline-offset-4 hover:text-highlighted focus-visible:ring-2 focus-visible:ring-primary"
+              <WeddingOutsideLink v-if="wedding.venue.url" :href="wedding.venue.url">{{
+                wedding.venue.name
+              }}</WeddingOutsideLink>
+              <template v-else>{{ wedding.venue.name }}</template>
+              <WeddingOutsideLink
+                v-if="wedding.venue.address"
+                :href="venueMapsLink(wedding)"
+                class="block text-muted"
+                >{{ wedding.venue.address }}</WeddingOutsideLink
               >
-                {{ wedding.venue.address }}
-              </a>
             </dd>
           </div>
           <div v-if="main?.dress">
@@ -141,7 +142,7 @@ const nudge =
       <WeddingLabel :number="1" text="The story" />
       <h2 id="story" class="mt-3 text-5xl text-highlighted">How we got here</h2>
       <div class="mt-6 flex flex-col gap-4 text-lg leading-relaxed text-default">
-        <p v-for="(paragraph, i) in wedding.story" :key="i">{{ paragraph }}</p>
+        <p v-for="(paragraph, i) in wedding.story" :key="i"><WeddingText :text="paragraph" /></p>
       </div>
     </section>
 
@@ -153,6 +154,9 @@ const nudge =
       <div class="mx-auto max-w-2xl">
         <WeddingLabel :number="2" text="The venue" />
         <h2 id="venue" class="mt-3 text-5xl text-highlighted">{{ wedding.venue.name }}</h2>
+        <p v-if="wedding.venue.url" class="mt-3 text-muted">
+          <WeddingOutsideLink :href="wedding.venue.url">About the venue</WeddingOutsideLink>
+        </p>
       </div>
       <div class="mt-10 flex flex-col gap-12">
         <WeddingPlate :photo="wedding.photos[0]!" :number="1" />

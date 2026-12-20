@@ -20,7 +20,7 @@ useSeo({
     <div class="mt-10 flex flex-col">
       <div v-for="item in wedding.faq" :key="item.q" class="border-b border-muted py-6">
         <h2 class="text-3xl text-highlighted">{{ item.q }}</h2>
-        <p class="mt-2 text-lg leading-relaxed">{{ item.a }}</p>
+        <p class="mt-2 text-lg leading-relaxed"><WeddingText :text="item.a" /></p>
       </div>
     </div>
     <p class="mt-10 text-muted">
