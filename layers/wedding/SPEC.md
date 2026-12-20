@@ -84,10 +84,11 @@ to, and the meal must be one the event offers.
 **Read back.** After saving, the page lists every answer per event, with "Change answers". A
 guest can come back any time before the deadline, find themselves the same way, and edit (R5).
 
-**Confirm by email.** If the household has an email (stored or typed on the form), it gets a
-copy of every answer with a "Change your answers" button to its personal link. Everyone in the
-config's `rsvp.notifyEmails` gets a notice per reply, quoting the household's note. Emails send
-as the couple ("Maya & Theo"), reply-to the contact email, and never block saving.
+**Confirm by email.** The form offers a copy only when the site can send mail. If the household
+has an email (stored or typed on the form), it gets a copy of every answer with a "Change your
+answers" button to its personal link. Everyone in the config's `rsvp.notifyEmails` gets a notice
+per reply, quoting the household's note. Emails send as the couple ("Maya & Theo"), reply-to the
+contact email, and never block saving.
 
 **Deadline.** Closes at the end of `rsvp.deadline` in the wedding's time zone. After that the form
 is read-only and points at the couple's email (R6). The couple extends it by changing the date in

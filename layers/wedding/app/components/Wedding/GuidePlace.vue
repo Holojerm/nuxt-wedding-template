@@ -38,7 +38,7 @@ onBeforeUnmount(() => observer?.disconnect())
             class="flex h-6.5 min-w-6.5 shrink-0 -translate-y-0.5 items-center justify-center rounded-full bg-primary px-1.5 font-sans text-[13px] leading-none font-medium tracking-normal tabular-nums text-inverted"
             ><span class="sr-only">Number </span>{{ entry.number }}</span
           >
-          <span class="min-w-0">{{ item.name }}</span>
+          <span class="min-w-0 wrap-anywhere">{{ item.name }}</span>
         </h3>
         <p v-if="item.area" class="mt-1 text-sm text-secondary">{{ item.area }}</p>
         <p

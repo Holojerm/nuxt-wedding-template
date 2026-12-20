@@ -18,11 +18,13 @@ useSeo({
 
 type Step = 'find' | 'choose' | 'answer' | 'done'
 const step = ref<Step>('find')
+useStepFocus(step)
 const name = ref('')
 const code = ref('')
 const looking = ref(false)
 const notFound = ref(false)
 const closed = ref(rsvpClosed(wedding, useWeddingNow()))
+const emailsCopy = ref(false)
 const matches = ref<InvitationView[]>([])
 const invitation = ref<InvitationView | null>(null)
 const error = ref<string | null>(null)
@@ -36,11 +38,13 @@ async function lookup(body: { name: string } | { code: string }) {
   notFound.value = false
   error.value = null
   try {
-    const res = await $fetch<{ closed: boolean; invitations: InvitationView[] }>(
-      url('/api/wedding/lookup'),
-      { method: 'POST', body },
-    )
+    const res = await $fetch<{
+      closed: boolean
+      emailsCopy: boolean
+      invitations: InvitationView[]
+    }>(url('/api/wedding/lookup'), { method: 'POST', body })
     closed.value = res.closed
+    emailsCopy.value = res.emailsCopy
     matches.value = res.invitations
     if (res.invitations.length === 0) notFound.value = true
     else if (res.invitations.length === 1) open(res.invitations[0]!)
@@ -162,7 +166,9 @@ function answerFor(g: InvitationView['household']['guests'][number], eventId: st
 
     <!-- Choose between namesakes -->
     <div v-else-if="step === 'choose'" class="mt-10 flex flex-col gap-4">
-      <p class="text-lg">More than one invitation matches. Which is yours?</p>
+      <p data-step-start tabindex="-1" class="text-lg">
+        More than one invitation matches. Which is yours?
+      </p>
       <UButton
         v-for="m in matches"
         :key="m.household.id"
@@ -183,14 +189,14 @@ function answerFor(g: InvitationView['household']['guests'][number], eventId: st
 
     <!-- Answer -->
     <div v-else-if="step === 'answer' && invitation" class="mt-10">
-      <p class="mb-8 text-lg">
-        Welcome, <span class="text-highlighted">{{ invitation.household.label }}</span
-        >.
+      <p data-step-start tabindex="-1" class="mb-8 text-lg">
+        Welcome, <span class="text-highlighted">{{ invitation.household.label }}</span>.
       </p>
       <WeddingRsvpForm
         :invitation="invitation"
         :contact-email="wedding.rsvp.contactEmail"
         :time-zone="wedding.timeZone"
+        :emails-copy="emailsCopy"
         @saved="onSaved"
       />
     </div>
@@ -202,19 +208,26 @@ function answerFor(g: InvitationView['household']['guests'][number], eventId: st
         color="success"
         variant="subtle"
         icon="i-lucide-check"
-        :title="`Thank you, ${invitation.household.label}. Here’s what we have.`"
         :description="
           emailed ? 'We’ve emailed you a copy, with a link to change your answers.' : undefined
         "
-        role="status"
-      />
+      >
+        <template #title>
+          <p data-step-start tabindex="-1">
+            Thank you, {{ invitation.household.label }}. Here’s what we have.
+          </p>
+        </template>
+      </UAlert>
       <UAlert
         v-if="closed"
         color="neutral"
         variant="subtle"
-        title="RSVPs have closed"
         :description="`To change anything, email ${wedding.rsvp.contactEmail}.`"
-      />
+      >
+        <template #title>
+          <p data-step-start tabindex="-1">RSVPs have closed</p>
+        </template>
+      </UAlert>
       <div
         v-for="e in invitation.events"
         :key="e.id"

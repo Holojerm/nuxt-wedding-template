@@ -9,6 +9,7 @@ import {
   dayOf,
   guestErrorMessage,
   localDate,
+  longestWord,
   looksLikeEmail,
   normalizeName,
   rsvpDaysLeft,
@@ -110,6 +111,15 @@ describe('csvField', () => {
     expect(csvField('a,b')).toBe('"a,b"')
     expect(csvField('=HYPERLINK("x")')).toBe(`"'=HYPERLINK(""x"")"`)
     expect(csvField(null)).toBe('')
+  })
+})
+
+describe('longestWord', () => {
+  it('counts letters between spaces and hyphens, never zero', () => {
+    expect(longestWord('Maya Theo')).toBe(4)
+    expect(longestWord('Anne-Sophie  Bartholomew')).toBe(11)
+    expect(longestWord('Zoë')).toBe(3)
+    expect(longestWord('')).toBe(1)
   })
 })
 
@@ -370,9 +380,7 @@ describe('wedding email', () => {
     expect(mail?.html).toContain(`/rsvp?code=${saved!.inviteCode}`)
     expect(mail?.html).toContain('Attending · Fish')
     expect(mail?.html).not.toContain('<b>Lee</b>')
-    expect(mail?.text).toContain(
-      `Change your answers: https://mayatheo.example.com/rsvp?code=`,
-    )
+    expect(mail?.text).toContain(`Change your answers: https://mayatheo.example.com/rsvp?code=`)
 
     expect(coupleNoticeMail(wedding, saved!, 'https://x', true)).toBeNull()
     const notice = coupleNoticeMail(
