@@ -8,6 +8,9 @@ const props = defineProps<{ event: WeddingEvent; timeZone: string; number?: numb
 const wedding = useWedding()
 const site = computed(() => (isAtVenue(props.event, wedding.venue) ? wedding.venue.url : undefined))
 
+// Its place in the whole schedule: a page may show only the public events.
+const field = computed(() => `events[${wedding.events.findIndex((e) => e.id === props.event.id)}]`)
+
 const day = computed(() => formatEventDay(props.event.startsAt, props.timeZone))
 const time = computed(
   () =>
@@ -18,7 +21,9 @@ const time = computed(
 <template>
   <article class="wedding-card border-l-2 border-primary bg-elevated px-6 py-5">
     <WeddingLabel :number="number" :text="day" />
-    <h3 class="mt-2 text-3xl text-highlighted">{{ event.name }}</h3>
+    <h3 class="mt-2 text-3xl text-highlighted">
+      <WeddingStoredText :field="`${field}.name`" :text="event.name" />
+    </h3>
     <dl class="mt-3 grid gap-1 text-default">
       <div>
         <dt class="sr-only">Time</dt>
@@ -43,7 +48,7 @@ const time = computed(
       </div>
     </dl>
     <p v-if="event.description" class="mt-3 italic text-toned">
-      <WeddingText :text="event.description" />
+      <WeddingStoredText :field="`${field}.description`" :text="event.description" linked />
     </p>
   </article>
 </template>

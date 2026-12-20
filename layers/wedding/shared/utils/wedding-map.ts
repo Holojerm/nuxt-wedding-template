@@ -115,6 +115,8 @@ export interface NumberedItem {
   item: WeddingGuideItem
   /** The element id on the page: `place-2-1`. */
   id: string
+  /** Where it is kept in the wedding's content: `guide.sections[1].items[0]`. */
+  field: string
   /** The number on its pin and beside its name. Null when it is not on the map. */
   number: number | null
   at: { x: number; y: number } | null
@@ -126,7 +128,13 @@ export function numberGuide(guide: Guide, map: WeddingGuideMap | undefined): Num
   return guide.sections.map((section, s) =>
     section.items.map((item, i) => {
       const at = map && item.position ? onMap(map.bounds, item.position) : null
-      return { item, id: `place-${s + 1}-${i + 1}`, number: at ? next++ : null, at }
+      return {
+        item,
+        id: `place-${s + 1}-${i + 1}`,
+        field: `guide.sections[${s}].items[${i}]`,
+        number: at ? next++ : null,
+        at,
+      }
     }),
   )
 }

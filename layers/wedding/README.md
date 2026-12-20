@@ -141,6 +141,27 @@ event.context.weddingSignInUrl = '/login' // where /manage sends a couple who is
 - Entering a wedding from the host's own pages needs a full page load, not a client-side
   navigation: the route table is chosen when the app starts.
 
+### Editing in place
+
+The text a couple most often rewords (the tagline, story, event names and descriptions, travel and
+registry intros, hotel and Nearby notes, questions and answers) is drawn by `WeddingStoredText`,
+which is told where it is kept: `tagline`, `story[0]`, `events[1].description`, `faq[2].a`,
+`guide.sections[0].items[3].note`. By default it renders the words and nothing else. A host that
+lets a couple fix text on the page provides a component to draw it with instead, from its own
+layout:
+
+```ts
+const editor = shallowRef<Component | null>(null) // null draws the plain words
+provide(weddingTextEditor, editor)
+```
+
+- The component gets `field` and `text`, the text as it is stored rather than with its links made.
+  It is drawn inside the page's own `<p>`, `<li>` or heading, so it must use phrasing elements.
+- Who is editing, how a change is saved and what may be typed are the host's. Provide the component
+  only to the couple, and load it only for them.
+- On a shared host `useWedding()` is reactive in the browser, so setting the saved text on it
+  redraws the page.
+
 ## Vendoring into another repo
 
 The layer is self-contained, so an existing Nuxt app can serve wedding sites next to its own
