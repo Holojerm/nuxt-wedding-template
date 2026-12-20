@@ -1,12 +1,21 @@
 <script setup lang="ts">
-// The shell for every wedding page: the couple's theme on <html>, a quiet
+// The shell for every wedding page: the couple's look on <html>, a quiet
 // header that stays put so RSVP is always one tap away, and a draft ribbon
 // (which scrolls off) while the config still holds placeholder copy.
 const wedding = useWedding()
 const url = useWeddingUrl()
 
 useHead({
-  htmlAttrs: { 'data-wedding-theme': wedding.theme, lang: 'en' },
+  htmlAttrs: {
+    lang: 'en',
+    'data-wedding-palette': typeof wedding.look.palette === 'string' ? wedding.look.palette : 'custom',
+    'data-wedding-type': wedding.look.type,
+    'data-wedding-ornament': wedding.look.ornament,
+    'data-wedding-frame': wedding.look.frame,
+    'data-wedding-layout': wedding.look.layout,
+  },
+  // Hex colors the engine printed itself, never text from the config.
+  style: [{ key: 'wedding-look', innerHTML: lookCss(wedding.look) }],
 })
 
 // The link preview a guest sees when the site is texted to them. Pages call
@@ -135,12 +144,16 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
       <slot />
     </main>
 
-    <footer class="border-t border-muted print:hidden">
+    <footer
+      class="wedding-footer border-t border-muted print:hidden"
+      :class="{ 'wedding-field': wedding.look.layout === 'lush' }"
+    >
       <div
         class="mx-auto flex max-w-(--ui-container) flex-col items-center gap-2 px-4 py-12 text-center sm:px-6"
       >
+        <WeddingOrnament class="mb-4" />
         <p class="wedding-display text-3xl text-highlighted">{{ wedding.title }}</p>
-        <p class="text-sm uppercase tracking-widest text-muted">
+        <p class="wedding-caps text-sm uppercase tracking-widest text-muted">
           {{ dateLine }} · {{ wedding.venue.name }}
         </p>
         <p class="text-sm text-muted">

@@ -6,29 +6,7 @@
 
 import type { HouseholdView, WeddingConfig, WeddingEvent } from '../../shared/utils/wedding-types'
 import { eventsForHousehold, formatEventDay, formatPlainDate } from '../../shared/utils/wedding'
-
-/** DESIGN.md › Themes, as hex: email clients don't read OKLCH. */
-const EMAIL_COLORS: Record<
-  WeddingConfig['theme'],
-  { primary: string; paper: string; card: string; text: string; muted: string; border: string }
-> = {
-  catalogue: {
-    primary: '#893925',
-    paper: '#f9f6f1',
-    card: '#f1eee7',
-    text: '#332f2c',
-    muted: '#665f5a',
-    border: '#c9c3bc',
-  },
-  letterpress: {
-    primary: '#204b7f',
-    paper: '#faf7ee',
-    card: '#f2eee3',
-    text: '#2d3137',
-    muted: '#5c6167',
-    border: '#c8c4b9',
-  },
-}
+import { lookEmailColors } from '../../shared/utils/wedding-look'
 
 export interface WeddingMail {
   to: string[]
@@ -126,7 +104,7 @@ function layout(
     footnote?: string
   },
 ): string {
-  const c = EMAIL_COLORS[wedding.theme]
+  const c = lookEmailColors(wedding.look)
   const serif = "Georgia, 'Times New Roman', serif"
   const sans = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
   const block = (b: Block) => `

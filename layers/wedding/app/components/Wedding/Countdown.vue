@@ -17,9 +17,9 @@ const days = computed(() => {
 </script>
 
 <template>
-  <p v-if="days > 1" class="text-sm uppercase tracking-widest text-muted">
+  <p v-if="days > 1" class="wedding-caps text-sm uppercase tracking-widest text-muted">
     <span class="tabular-nums text-highlighted">{{ days }}</span> days to go
   </p>
-  <p v-else-if="days === 1" class="text-sm uppercase tracking-widest text-muted">Tomorrow</p>
-  <p v-else-if="days === 0" class="text-sm uppercase tracking-widest text-primary">Today</p>
+  <p v-else-if="days === 1" class="wedding-caps text-sm uppercase tracking-widest text-muted">Tomorrow</p>
+  <p v-else-if="days === 0" class="wedding-caps text-sm uppercase tracking-widest text-primary">Today</p>
 </template>

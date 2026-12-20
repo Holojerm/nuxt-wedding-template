@@ -2,7 +2,7 @@
 // file under layers/wedding/weddings/; only the guest list and RSVPs live in D1.
 // SPEC.md › Content model explains the split.
 
-export type WeddingTheme = 'catalogue' | 'letterpress'
+import type { WeddingLook } from './wedding-look'
 
 export interface WeddingEvent {
   /** Stable id stored with every RSVP. Never rename one after invitations go out. */
@@ -111,7 +111,8 @@ export interface WeddingConfig {
   couple: { first: string; second: string }
   /** How the names read together, e.g. "Maya & Theo". */
   title: string
-  theme: WeddingTheme
+  /** How it looks: palette, type, ornament, photo frame, layout. DESIGN.md › Looks. */
+  look: WeddingLook
   /** The headline date, ISO `YYYY-MM-DD`. Null until the date is set. */
   date: string | null
   /** IANA zone the events happen in; dates render in it, not the guest's zone. */

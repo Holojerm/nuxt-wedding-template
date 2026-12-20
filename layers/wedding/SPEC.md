@@ -135,7 +135,7 @@ Rotating the token signs out every device.
 
 | What | Where | Edited by |
 | --- | --- | --- |
-| Names, date, venue, story, events, travel, registry, FAQ, theme, deadline | `weddings/<slug>.ts` (typed `WeddingConfig`) | a commit or PR |
+| Names, date, venue, story, events, travel, registry, FAQ, look, deadline | `weddings/<slug>.ts` (typed `WeddingConfig`) | a commit or PR |
 | Guest list, aliases, RSVPs, notes, addresses | D1: `wedding_households`, `wedding_guests`, `wedding_guest_aliases`, `wedding_responses` | `/manage` and guests |
 | Photos, share image, Nearby guide and its map | `public/weddings/<slug>/`, listed in the config | a PR |
 

@@ -13,13 +13,13 @@ const time = (iso: string) => formatEventTime(iso, props.wedding.timeZone)
   <section
     v-if="state?.today.length"
     aria-labelledby="today"
-    class="border-b border-muted bg-muted"
+    class="wedding-band border-b border-muted bg-muted"
   >
     <div class="mx-auto max-w-2xl px-4 py-10 sm:px-6">
       <WeddingLabel :text="formatEventDay(now.toISOString(), wedding.timeZone)" />
       <h2 id="today" class="mt-2 text-5xl text-highlighted">Today</h2>
 
-      <div v-if="state.next" class="mt-6 border-l-2 border-primary bg-default px-6 py-5">
+      <div v-if="state.next" class="wedding-card mt-6 border-l-2 border-primary bg-default px-6 py-5">
         <p class="text-sm uppercase tracking-widest text-primary">Next</p>
         <p class="wedding-display mt-1 text-4xl text-highlighted">{{ state.next.name }}</p>
         <p class="mt-1 text-lg">{{ time(state.next.startsAt) }} · {{ state.next.venue }}</p>

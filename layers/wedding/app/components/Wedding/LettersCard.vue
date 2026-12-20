@@ -10,7 +10,7 @@ const opens = computed(() => (props.opensOn ? formatPlainDate(props.opensOn) : n
 <template>
   <aside
     aria-label="Write us a letter"
-    class="flex flex-col items-start gap-3 border-l-2 border-primary bg-elevated p-6"
+    class="wedding-card flex flex-col items-start gap-3 border-l-2 border-primary bg-elevated p-6"
   >
     <WeddingLabel text="A letter for later" />
     <p class="text-highlighted">

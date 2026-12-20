@@ -87,9 +87,8 @@ async function save() {
 </script>
 
 <template>
-  <section class="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-    <WeddingLabel text="Save the date" />
-    <h1 class="mt-3 text-6xl text-highlighted">Your address</h1>
+  <section class="wedding-column mx-auto max-w-2xl px-4 py-16 sm:px-6">
+    <WeddingHeading :level="1" label="Save the date" title="Your address" />
     <p class="mt-4 text-lg text-toned">
       Tell us where to send your invitation{{
         wedding.date ? ` for ${formatPlainDate(wedding.date)}` : ''
