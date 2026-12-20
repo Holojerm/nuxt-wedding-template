@@ -1,0 +1,72 @@
+# Merge queue. PRs queue themselves (see merge_protections_settings); "@mergifyio queue",
+# posted by a person, queues one by hand. Routines never post it: the cloud environment
+# they run in rewrites any bot command Claude posts, so Mergify never sees it. Never arm GitHub auto-merge, because a merge outside the queue
+# invalidates every speculative check in it.
+#
+# Mergify batches up to three queued PRs into one draft PR (waiting up to 30 seconds to
+# fill a batch) and tests up to three batches at once, each on top of main plus every
+# batch ahead of it, then squash-merges the originals in order. One CI run covers a
+# whole batch; a failed batch is split to find the culprit. It reads the
+# ruleset's required checks and applies them to both the PR and the drafts, so this
+# file names no checks and is identical in every repo. The PR's own checks must pass
+# before it enters the queue, so a PR broken on its own never invalidates the drafts
+# behind it.
+#
+# The ruleset keeps "require branches to be up to date" on, with Mergify as an exempt
+# bypass actor: Mergify skips that rule, every other merge still has to be up to date.
+merge_queue:
+  max_parallel_checks: 3
+
+# Auto-queue: a matching PR enters the queue once it meets queue_conditions, and again
+# after a push, which drops it from the queue. A draft never matches, so open as a draft
+# to hold. Three kinds of PR match:
+#
+# - The owner's PRs, except ops-triage's.
+# - An ops-triage PR, once that routine labels it ops-triage:mechanical (or pr-shepherd
+#   does, for a fix held only because a path was outside the row, once the row covers it).
+#   Either does so only after every check is green and the diff fits its Mechanical fixes
+#   row, a check the queue cannot make. needs-owner blocks it, and so does any file no
+#   mechanical fix may touch (_shared.md > Mechanical fixes > Contained, and ops-triage's hard limits):
+#   CI, config, dependencies, migrations, scripts, routines, agent instructions.
+# - A Dependabot PR, once dependency-merge labels it dependency-merge:approved. It does so
+#   only for a minor/patch update with every check green, which the queue cannot judge
+#   from a grouped PR. needs-owner blocks it, and so does any file but the manifest, the
+#   lockfile and a workflow (an action bump).
+#
+# A label is the gate for the last two, and anyone with triage access can set it: the
+# owner, a collaborator, or any routine or session using the owner's token. The file
+# conditions are what hold when it is set by mistake.
+merge_protections_settings:
+  auto_merge_conditions:
+    - or:
+        - and:
+            - author = Holojerm
+            - '-title ~= ^ops-triage:'
+        - and:
+            - author = Holojerm
+            - 'label = ops-triage:mechanical'
+            - '-label = needs-owner'
+            - '-files ~= (^\.github/|^\.claude/|^\.mergify\.yml$|^wrangler\.toml$|^[^/]+\.config\.ts$|(^|/)nuxt\.config\.ts$|^tsconfig\.json$|^\.ox(lint|fmt)rc\.json$|(^|/)package\.json$|^bun\.lock$|^patches/|^scripts/|^fleet\.json$|^AGENTS\.md$|(^|/)CLAUDE\.md$|(^|/)migrations/)'
+        - and:
+            - author = dependabot[bot]
+            - 'label = dependency-merge:approved'
+            - '-label = needs-owner'
+            - '-files ~= ^(?!(package\.json$|bun\.lock$|\.github/workflows/[^/]+\.ya?ml$))'
+
+queue_rules:
+  - name: default
+    merge_method: squash
+    batch_size: 3
+    # The automatic timeout (p95 of recent queue runs) is under 20 minutes, and drafts
+    # tested while the mini's runner is busy outlast it and get dequeued for nothing.
+    checks_timeout: 40 minutes
+    queue_conditions:
+      - base = main
+      - -draft
+    # Two-step CI: the browser workflows skip their Playwright steps on a PR and run
+    # them on the queue's drafts. Merge conditions that differ from the queue
+    # conditions are what tell Mergify this queue is two-step, which turns off
+    # "direct merge": otherwise a lone, up-to-date PR would merge on its own CI alone,
+    # without the browser suites ever running. The ruleset's checks still apply on top.
+    merge_conditions:
+      - base = main

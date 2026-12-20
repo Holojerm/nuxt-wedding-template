@@ -3,6 +3,7 @@
   "private": true,
   "license": "MIT",
   "type": "module",
+  "packageManager": "bun@1.4.0",
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
