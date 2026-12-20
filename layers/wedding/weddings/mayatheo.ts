@@ -1,3 +1,4 @@
+import { PRESET_LOOKS } from '../shared/utils/wedding-look'
 import type { WeddingConfig } from '../shared/utils/wedding-types'
 import { guideMap } from './mayatheo.map'
 
@@ -12,7 +13,7 @@ export const mayatheo: WeddingConfig = {
   hosts: ['mayatheo.example.com', 'nuxt-wedding-template.jeremy-ettlinger.workers.dev'],
   couple: { first: 'Maya', second: 'Theo' },
   title: 'Maya & Theo',
-  theme: 'letterpress',
+  look: PRESET_LOOKS.letterpress,
   date: '2027-06-12',
   timeZone: 'America/New_York',
   city: 'Pittsburgh',

@@ -16,7 +16,7 @@ const time = computed(
 </script>
 
 <template>
-  <article class="border-l-2 border-primary bg-elevated px-6 py-5">
+  <article class="wedding-card border-l-2 border-primary bg-elevated px-6 py-5">
     <WeddingLabel :number="number" :text="day" />
     <h3 class="mt-2 text-3xl text-highlighted">{{ event.name }}</h3>
     <dl class="mt-3 grid gap-1 text-default">

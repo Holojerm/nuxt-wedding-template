@@ -17,9 +17,8 @@ const events = computed(() => wedding.events.filter((e) => e.isPublic))
 </script>
 
 <template>
-  <section class="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-    <WeddingLabel text="The weekend" />
-    <h1 class="mt-3 text-6xl text-highlighted">Schedule</h1>
+  <section class="wedding-column mx-auto max-w-2xl px-4 py-16 sm:px-6">
+    <WeddingHeading :level="1" label="The weekend" title="Schedule" />
     <p class="mt-4 text-lg text-toned">
       All times are local to {{ wedding.city }}. Invited to something not listed here? It will be on
       your RSVP.
@@ -33,7 +32,7 @@ const events = computed(() => wedding.events.filter((e) => e.isPublic))
         :time-zone="wedding.timeZone"
       />
     </div>
-    <div class="mt-10 flex flex-wrap gap-3">
+    <div class="wedding-actions mt-10 flex flex-wrap gap-3">
       <UButton :to="url('/rsvp')" size="lg">RSVP</UButton>
       <UButton
         :to="url('/wedding.ics')"

@@ -17,7 +17,7 @@ server/routes/wedding.ics.get.ts
 
 ## Adding a wedding
 
-1. Copy `weddings/mayatheo.ts` to `weddings/<slug>.ts`, set `slug`, `hosts`, `theme` and the
+1. Copy `weddings/mayatheo.ts` to `weddings/<slug>.ts`, set `slug`, `hosts`, `look` and the
    content, and register it in `weddings/index.ts`.
 2. Add the hostname as a custom domain: a `[[routes]]` entry with `custom_domain = true` in
    `wrangler.toml` (the zone must be on the same Cloudflare account). A workers.dev hostname
@@ -27,6 +27,24 @@ server/routes/wedding.ics.get.ts
 Locally, the dev server can't answer on the real hostname, so open any page with
 `?wedding=<slug>` to pin a wedding for your browser; `?wedding=` clears it. This works only
 under `nuxt dev`.
+
+## Choosing a look
+
+`look` is `PRESET_LOOKS.catalogue`, `PRESET_LOOKS.letterpress`, or your own five choices:
+
+```ts
+look: {
+  palette: { paper: '#f7f3e8', ink: '#2c2a1f', accent: '#6b2337', trim: '#8f9a63' },
+  type: 'italic',
+  ornament: 'sprig',
+  frame: 'arch',
+  layout: 'lush',
+},
+```
+
+`bun run test` fails if the colors would be hard to read and says which to change. What each
+option does: [`DESIGN.md › Looks`](DESIGN.md#looks). A host that stores looks should call
+`lookProblems()` before saving one, and can use `describeLook()` to put it in words.
 
 ## Admin access
 

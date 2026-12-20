@@ -1,7 +1,7 @@
 # Wedding sites — design system
 
 The visual contract for every wedding site the `wedding` layer serves. One system, one
-theme per couple. A host app's own design system does not apply on a
+look per couple. A host app's own design system does not apply on a
 wedding host: the wedding layout swaps the tokens out from under NuxtUI, so components are the
 same and only the values change.
 
@@ -9,8 +9,9 @@ Research behind the decisions: [`docs/research.md`](docs/research.md) (cited bel
 its numbered takeaways).
 
 **Where the tokens live:** `app/assets/css/wedding.css`, compiled by hand from this file. Every
-rule there is scoped to `:root[data-wedding-theme]`, which only `app/layouts/wedding.vue` sets.
-Change a value here first, then in the CSS.
+rule there is scoped to a `data-wedding-*` attribute on `<html>`, which only
+`app/layouts/wedding.vue` sets. A couple's own colors are derived in
+`shared/utils/wedding-look.ts` instead. Change a value here first, then in the code.
 
 ---
 
@@ -20,63 +21,115 @@ Change a value here first, then in the CSS.
    to wear, how to reply, where to sleep. Decoration never sits between a guest and those answers
    (R8).
 2. **Editorial, not template.** A strong serif display face, a plain sans for details, generous
-   white space, one voice. No script fonts, no stock florals, no confetti (R10).
+   white space, one voice. No script fonts, no stock florals, no confetti (R10). A look may carry
+   one ornament, drawn by the engine in one color.
 3. **Built for the oldest guest on the smallest phone.** 18px body, 44px+ targets, big two-choice
    buttons, visible labels, plain-language errors. If it works for a grandparent on an iPhone SE,
    it works for everyone (R7).
-4. **The venue is the motif.** Each theme borrows from its real venue, lightly. Labels and
+4. **The couple's taste, the engine's craft.** A couple chooses from ranges; the engine does the
+   spacing, the shades and the sums, so no combination it accepts looks broken or is hard to read.
+5. **The venue is the motif.** Each preset borrows from its real venue, lightly. Labels and
    numbering, not illustrations (R11, R12).
-5. **Quiet by default.** No ads, no countdown animations, no autoplaying music, no parallax. The
+6. **Quiet by default.** No ads, no countdown animations, no autoplaying music, no parallax. The
    only motion is NuxtUI's own: focus, hover and the menu sliding in (R9). It stops under
    `prefers-reduced-motion`.
 
 ---
 
-## Themes
+## Looks
 
-A theme sets three ramps (`primary`, `secondary`, `neutral`, 50–950 each), two font families
-and a radius. The shared rules below map ramps to NuxtUI's semantic variables the same way for
-every theme. Add a theme by adding a block to `wedding.css`, a name to `WeddingTheme` in
-`shared/utils/wedding-types.ts`, and a section here.
+A wedding's `look` is five choices and nothing else. `shared/utils/wedding-look.ts` holds the
+types, what each choice does in words (`LOOK_CHOICES`), the validator (`lookProblems`) and the
+CSS (`lookCss`). Nothing a couple types reaches a stylesheet: colors are parsed to numbers and
+printed back as hex, and the rest are keys.
 
-### `catalogue` — a museum wedding
-
-Drawn for a neo-Georgian museum in red brick with marble trim, facing a formal garden. The
-theme reads like a museum's own exhibition catalogue: ivory stock, black label type, brick-red
-rules.
-
-| Role | Ramp | Hue (OKLCH) | Source |
-| --- | --- | --- | --- |
-| `primary` | brick | 35 | the façade's red brick |
-| `secondary` | park | 155 | the garden across the street |
-| `neutral` | marble/ink | 60–85, near-zero chroma | marble trim, gallery-label black |
-
-- **Display:** Cormorant Garamond 500, italic for the "and". A high-contrast old-style serif
-  fits a 1930s institution without going costume.
-- **Body and labels:** Jost. A geometric sans in the Futura family, contemporary with the
-  building (Futura dates from 1927) and very legible at small sizes in uppercase.
-- **Radius:** 0.125rem. Nearly square, like a mat board.
-
-### `letterpress` — venue-neutral
-
-For a wedding whose venue isn't chosen yet, or doesn't suggest a palette: cream card stock,
-ink blue, sage. The sample wedding uses it.
-
-| Role | Ramp | Hue (OKLCH) |
+| Choice | Options | Where it is drawn |
 | --- | --- | --- |
-| `primary` | ink blue | 255 |
-| `secondary` | sage | 135 |
-| `neutral` | cream → blue-black | 90 → 260 |
+| `palette` | `brick`, `ink-blue`, or four hex colors | `wedding.css` for the named two, `lookCss()` for the rest |
+| `type` | `bookish` `stationery` `italic` `marquee` `poster` `plain` | `wedding.css` › Type |
+| `ornament` | `none` `rules` `sprig` `deco` `scallop` `stars` `waves` | `components/Wedding/Ornament.vue` |
+| `frame` | `mat` `plain` `arch` `print` | `wedding.css` › Photo frames |
+| `layout` | `formal` `relaxed` `spare` `lush` | `components/Wedding/Hero.vue` and `wedding.css` › Layout |
 
-- **Display:** Fraunces 400. A soft, warm serif that reads like printed stationery.
-- **Body and labels:** Figtree.
-- **Radius:** 0.375rem.
+Five well-made choices beat twenty knobs. Corners come with the type, card tints with the trim,
+and spacing with the layout, so there is no radius, opacity or padding to get wrong. Before adding
+an option, check that it makes a page a guest would not mistake for one of the others.
+
+### Palette
+
+A couple gives four colors with fixed jobs.
+
+| Color | Job | Rule |
+| --- | --- | --- |
+| `paper` | the page; light, colored or dark | not a middle tone: some ink must reach 7:1 on it |
+| `ink` | all text | ≥ 7:1 on the paper |
+| `accent` | buttons, links, the "and", the `lush` blocks | ≥ 4.5:1 on the paper and on a card |
+| `trim` | ornament, frames, card tints | visibly different from the paper |
+
+The trim is what lets a couple have blush, champagne or gold, none of which can carry words on
+ivory. It is never used for text: the small labels take a shade of the same hue moved until it
+reads. Everything else (cards, borders, secondary text, alerts) is mixed from the four and
+measured, so each text pair clears AA in any palette the validator accepts.
+`test/wedding-look.test.ts` holds that over 6,000 random palettes. A refusal says which color,
+why, the measured ratio and the nearest color that passes.
+
+Dark paper is allowed. Those pages set `color-scheme: dark` and print dark on white.
+
+### Type
+
+Six voices cut from four families (Cormorant Garamond, Jost, Fraunces, Figtree). Each family adds
+about 12 KB of `@font-face` rules to every page of every wedding, so a new one has to earn its
+place over another cut of these.
+
+| Voice | Display | Body | Radius |
+| --- | --- | --- | --- |
+| `bookish` | Cormorant Garamond 500 | Jost | 0.125rem |
+| `stationery` | Fraunces 400 | Figtree | 0.375rem |
+| `italic` | Cormorant Garamond 500 italic | Figtree | 0.5rem |
+| `marquee` | Jost 400, capitals, tracked 0.14em | Jost | 0 |
+| `poster` | Fraunces 700, tracked −0.03em | Figtree | 0.75rem |
+| `plain` | Figtree 500, tracked −0.035em | Figtree | 0.25rem |
+
+The last four set their own display sizes, and outside the two presets the couple's longest name
+caps the size of the names, so "Christopher" fits a phone in every voice.
+
+### Presets
+
+Two finished looks, exported as `PRESET_LOOKS`.
+
+- **`catalogue`**: `brick`, `bookish`, no ornament, `mat`, `formal`. Drawn for a neo-Georgian museum
+  in red brick with marble trim, facing a formal garden. Reads like a museum's own exhibition
+  catalogue: ivory stock, black label type, brick-red rules, nearly square corners like a mat
+  board. Jost is in the Futura family, contemporary with the building.
+- **`letterpress`**: `ink-blue`, `stationery`, no ornament, `mat`, `formal`. For a wedding whose
+  venue isn't chosen yet, or doesn't suggest a palette: cream card stock, ink blue, sage. The
+  sample wedding uses it.
+
+Their palettes are hand-tuned OKLCH ramps rather than derived ones:
+
+| Palette | `primary` | `secondary` | `neutral` |
+| --- | --- | --- | --- |
+| `brick` | brick, hue 35 | park green, 155 | marble to label black, 60–85 |
+| `ink-blue` | ink blue, 255 | sage, 135 | cream to blue-black, 90 → 260 |
+
+### Examples
+
+Five more, to show the range. Each is one `look` on the sample wedding.
+
+| | Palette (paper, ink, accent, trim) | Type | Ornament | Frame | Layout |
+| --- | --- | --- | --- | --- | --- |
+| [Midnight](../../docs/looks/midnight.jpg) | `#131d33` `#f4ecdc` `#d9b46a` `#b98f45` | marquee | deco | plain | formal |
+| [Orchard](../../docs/looks/orchard.jpg) | `#f7f3e8` `#2c2a1f` `#6b2337` `#8f9a63` | italic | sprig | arch | lush |
+| [Seaside](../../docs/looks/seaside.jpg) | `#fdf6ec` `#23333d` `#b5432a` `#6fb0ad` | poster | waves | print | relaxed |
+| [City hall](../../docs/looks/cityhall.jpg) | `#f3f3f1` `#111212` `#1f3fd0` `#8a8d91` | plain | none | plain | spare |
+| [Sunny](../../docs/looks/sunny.jpg) | `#f9d9c9` `#4a1526` `#a11f3f` `#e8963f` | poster | scallop | arch | lush |
 
 ---
 
 ## Color
 
-Shared across every theme (`:root[data-wedding-theme]` in the CSS):
+How the two named palettes map to NuxtUI's variables. A couple's own colors fill the same
+variables by measurement instead (Looks › Palette):
 
 | Variable | Shade | Why |
 | --- | --- | --- |
@@ -90,14 +143,15 @@ Shared across every theme (`:root[data-wedding-theme]` in the CSS):
 | `--ui-secondary` | secondary-700 | wall-label eyebrows |
 
 Use only semantic utilities in wedding components (`text-muted`, `bg-elevated`,
-`border-primary`), never raw palette classes, so a theme change reaches every component.
+`border-primary`), never raw palette classes, so a look reaches every component.
 Colors are defined in OKLCH, which keeps lightness steps even across hues and is the space
 Tailwind v4's own palette uses.
 
 ### Color mode
 
-**Light only.** Every wedding page declares `colorMode: 'light'`. Invitations are paper, and a
-wedding site in dark mode reads like a different event. It also halves the contrast surface to
+**One mode.** Every wedding page declares `colorMode: 'light'` and ignores the guest's setting.
+Invitations are paper, and a site that changed with the phone would read like a different event.
+A couple may choose dark paper; then it is dark for everyone. It also halves the contrast surface to
 verify. There is no color-mode toggle.
 
 ---
@@ -149,8 +203,9 @@ Used sparingly. Each one has a job beyond decoration.
   catalogue plate (`No. 02 — The weekend`). It marks sections and is decorative; the real
   heading always follows it.
 - **Event placard** (`WeddingEventCard`): an event set out in a museum label's order —
-  title, time, place, dress, note — on an elevated card with a 2px primary rule on the left
-  (R12).
+  title, time, place, dress, note — on an elevated card (R12). `formal` gives it a 2px primary
+  rule on the left, `relaxed` rounds it, `spare` leaves one line, `lush` frames it.
+- **Ornament** (`WeddingOrnament`): at the head of the home page, each section and the footer.
 - **Draft ribbon**: an inverted bar at the very top while the wedding's `placeholders` list is
   non-empty, so nobody mistakes placeholder copy for the real date.
 
@@ -198,8 +253,9 @@ of it:
 
 - Photos are optional; every page has to work with none.
 - **Venue plates** (`WeddingPlate`): up to three photographs on the home page under "The venue",
-  one wide plate and then two side by side. Each is matted (a 1px border and padding on
-  `bg-elevated`), numbered in Roman numerals ("Plate II"), and captioned in the wall-label voice:
+  one wide plate and then two side by side. `relaxed` and `lush` set the first at the top of the
+  page instead. The `mat` frame is a 1px border and padding on `bg-elevated` and is numbered in
+  Roman numerals ("Plate II"). Each is captioned in the wall-label voice:
   one factual sentence, never a superlative.
 - **Sources:** the couple's own photos, or freely licensed ones (Wikimedia Commons CC BY / CC
   BY-SA / public domain) with the credit the license requires printed under the caption, linked
@@ -243,7 +299,7 @@ with no photos or map, since most couples start with neither.
 `WeddingNearbyMap` is a picture with links on it, 4:3, not a map to pan. It answers "which of
 these are near each other, and near the venue?"; directions are the maps app's job.
 
-- **Drawing:** shapes only, in an SVG of ours. The page colors them from the theme: woods and parks
+- **Drawing:** shapes only, in an SVG of ours. The page colors them from the look: woods and parks
   in `secondary` at 15%, water in `--ui-border`, roads in `--ui-bg-accented` by width. It follows
   any theme without being redrawn.
 - **Pins** are `primary` discs numbered as the list is. Pins that would overlap become one that
