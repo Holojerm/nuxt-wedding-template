@@ -49,6 +49,14 @@ export function homePhotos(wedding: Pick<WeddingConfig, 'photos'>): WeddingPhoto
   return wedding.photos.filter((photo) => !photo.guideOnly)
 }
 
+/** The photo a Nearby place or a place to stay names by its `src`. */
+export function placePhoto(
+  wedding: Pick<WeddingConfig, 'photos'>,
+  src: string | undefined,
+): WeddingPhoto | undefined {
+  return src ? wedding.photos.find((photo) => photo.src === src) : undefined
+}
+
 /** The calendar date (`YYYY-MM-DD`) of an instant in a given time zone. */
 export function localDate(timeZone: string, at: Date | string = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', {

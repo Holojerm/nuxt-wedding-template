@@ -1,6 +1,6 @@
 import { PRESET_LOOKS } from '../shared/utils/wedding-look'
 import type { WeddingConfig } from '../shared/utils/wedding-types'
-import { guideMap } from './mayatheo.map'
+import { guideMap, travelMap } from './mayatheo.map'
 
 // The sample wedding: a fictional couple at a real, public venue. Copy this
 // file to start your own, then delete it. Anything you list in `placeholders`
@@ -82,13 +82,18 @@ export const mayatheo: WeddingConfig = {
     hotels: [
       {
         name: 'The Oaklander Hotel',
+        area: 'North Oakland, 15 min on foot',
         address: '5130 Bigelow Boulevard',
-        note: 'Closest to the conservatory, about a 15-minute walk.',
+        note: 'The closest hotel to the conservatory, a walk through the university to the park.',
+        photo: '/weddings/mayatheo/oaklander-hotel.jpg',
+        position: { lat: 40.44514, lng: -79.95489 },
       },
       {
         name: 'Kimpton Hotel Monaco',
+        area: 'Downtown, 15 min by car',
         address: '620 William Penn Place',
-        note: 'Downtown, fifteen minutes by car.',
+        note: 'For a weekend in the city as well: the rivers and the restaurants are a short walk away.',
+        position: { lat: 40.44137, lng: -79.99628 },
       },
     ],
     gettingThere: [
@@ -175,7 +180,7 @@ export const mayatheo: WeddingConfig = {
         note: 'scaled down',
       },
     },
-    // For the Nearby page only.
+    // For the Nearby and Travel pages only.
     {
       src: '/weddings/mayatheo/schenley-park.jpg',
       width: 960,
@@ -204,6 +209,22 @@ export const mayatheo: WeddingConfig = {
         licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
         sourceUrl:
           'https://commons.wikimedia.org/wiki/File:Cathedral_of_Learning_(30242122757).jpg',
+        note: 'scaled down',
+      },
+      guideOnly: true,
+    },
+    {
+      src: '/weddings/mayatheo/oaklander-hotel.jpg',
+      width: 960,
+      height: 1280,
+      alt: 'A tall hotel of pale stone and dark glass against an evening sky, with a glass canopy over its door',
+      caption: 'The Oaklander, on Bigelow Boulevard.',
+      credit: {
+        author: 'Varun Punnam',
+        license: 'CC BY-SA 4.0',
+        licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+        sourceUrl:
+          'https://commons.wikimedia.org/wiki/File:Pittsburgh_Oaklander_Hotel_Autograph_Collection.jpg',
         note: 'scaled down',
       },
       guideOnly: true,
@@ -301,6 +322,7 @@ export const mayatheo: WeddingConfig = {
     ],
   },
   guideMap,
+  travelMap,
   rsvp: {
     deadline: '2027-04-30',
     contactEmail: 'hello@mayatheo.example.com',

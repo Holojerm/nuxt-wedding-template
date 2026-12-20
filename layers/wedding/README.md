@@ -71,30 +71,34 @@ API, sent as the couple (`"Maya & Theo" <address>`) with reply-to set to the wed
 With neither, nothing sends and `/manage` says so. Who hears about replies is the config's
 `rsvp.notifyEmails`.
 
-## The Nearby page (optional)
+## Places: the Nearby and Travel pages
 
-A wedding with a `guide` gets a Nearby page. Each place needs a `name` and a `note`, and can
-also have:
+A wedding with a `guide` gets a Nearby page of things to do; every wedding has a Travel page, whose
+places to stay are `travel.hotels`. Both list places the same way. Each needs a `name` (a Nearby
+place also a `note`, a place to stay an `address`), and can also have:
 
-- `area`: where it is, in a few words ("Oakland, 5 min on foot");
-- `address` and `url`. An entry with neither an `address` nor a `position` is a note, not a place,
-  and gets no Map link;
+- `area`: where it is, in a few words ("Oakland, 5 min on foot", "Downtown, 15 min by car"). Give
+  a time as the trip really takes, from a maps app's directions, never from a straight line;
+- `address` and `url`. On Nearby, an entry with neither an `address` nor a `position` is a note,
+  not a place, and gets no Map link. A place to stay's `url` is its "Book a room" link;
 - `photo`: the `src` of an entry in `photos`. Give that photo `guideOnly: true` to keep it off
-  the home page. Its caption and credit are listed at the foot of the Nearby page;
+  the home page. Its caption and credit are listed at the foot of the page that shows it;
 - `position`: `{ lat, lng }` in decimal degrees, from the place's page on openstreetmap.org or
   the right-click menu of any map site.
 
-### The Nearby map
+### The maps
 
-With a `position` on `venue` and on at least one place, the page can show a map:
+With a `position` on `venue` and on at least one place, each page can show a map:
 
 ```bash
 bun run map <slug>
 ```
 
-This writes `public/weddings/<slug>/nearby-map.svg` and `weddings/<slug>.map.ts`; import
-`guideMap` from that file into the wedding's config. Run it again after changing a position. A
-place many times farther out than the rest stays in the list without a pin.
+This writes `public/weddings/<slug>/nearby-map.svg` and `travel-map.svg`, and `guideMap` and
+`travelMap` in `weddings/<slug>.map.ts`; import both into the wedding's config. Run it again after
+changing a position. Each map covers its own page's places and the venue, as places to stay are
+often farther out than things to do. A place many times farther out than the rest of its page
+stays in the list without a pin.
 
 The drawing is made once from OpenStreetMap data in [OpenFreeMap](https://openfreemap.org)'s
 vector tiles, which need no account or key, and is served from your own site: a guest's browser
@@ -103,9 +107,11 @@ runs on donations and allows small downloads a person starts (at most 3,000 tile
 with a User-Agent of your own); a map here is at most 12 tiles. Set `MAP_USER_AGENT` to name your
 site.
 
-A host that keeps weddings elsewhere calls `guideMapBounds()` and `drawGuideMap()` when a guide is
-saved, stores the SVG it returns, and puts the rest in `guideMap` with the file's path as `src`.
-The path has to be on the site's own origin, because browsers refuse `<use>` from any other.
+A host that keeps weddings elsewhere calls `guideMapBounds()` or `travelMapBounds()`, then
+`drawMap()`, when the places are saved, stores the SVG it returns, and puts the rest in `guideMap`
+or `travelMap` with the file's path as `src`. When the bounds still equal the stored map's
+(`sameBounds()`), the drawing is current. The path has to be on the site's own origin, because
+browsers refuse `<use>` from any other.
 
 ## Letters that open later (optional)
 
@@ -147,7 +153,7 @@ event.context.weddingSignInUrl = '/login' // where /manage sends a couple who is
 The text a couple most often rewords (the tagline, story, event names and descriptions, travel and
 registry intros, hotel and Nearby notes, questions and answers) is drawn by `WeddingStoredText`,
 which is told where it is kept: `tagline`, `story[0]`, `events[1].description`, `faq[2].a`,
-`guide.sections[0].items[3].note`. By default it renders the words and nothing else. A host that
+`guide.sections[0].items[3].note`, `travel.hotels[1].note`. By default it renders the words and nothing else. A host that
 lets a couple fix text on the page provides a component to draw it with instead, from its own
 layout:
 

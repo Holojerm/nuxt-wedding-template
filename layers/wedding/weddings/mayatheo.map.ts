@@ -1,7 +1,7 @@
 // Written by `bun run map mayatheo`. Do not edit.
-import type { WeddingGuideMap } from '../shared/utils/wedding-types'
+import type { WeddingMap } from '../shared/utils/wedding-types'
 
-export const guideMap: WeddingGuideMap = {
+export const guideMap: WeddingMap = {
   "src": "/weddings/mayatheo/nearby-map.svg",
   "width": 1600,
   "height": 1200,
@@ -53,6 +53,38 @@ export const guideMap: WeddingGuideMap = {
       "x": 0.2667,
       "y": 0.0543,
       "kind": "place"
+    }
+  ]
+}
+
+export const travelMap: WeddingMap = {
+  "src": "/weddings/mayatheo/travel-map.svg",
+  "width": 1600,
+  "height": 1200,
+  "bounds": {
+    "north": 40.46129,
+    "west": -80.00572,
+    "south": 40.42279,
+    "east": -79.93827
+  },
+  "labels": [
+    {
+      "name": "Pittsburgh",
+      "x": 0.0467,
+      "y": 0.5349,
+      "kind": "place"
+    },
+    {
+      "name": "Monongahela River",
+      "x": 0.2131,
+      "y": 0.7457,
+      "kind": "water"
+    },
+    {
+      "name": "Allegheny River",
+      "x": 0.3147,
+      "y": 0.1281,
+      "kind": "water"
     }
   ]
 }
