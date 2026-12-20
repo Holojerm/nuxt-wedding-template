@@ -476,16 +476,23 @@ export function colorName(hex: string): string {
   const chroma = Math.hypot(a, b)
   const hue = ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360
   const warm = hue > 20 && hue < 125
+  const rosy = hue <= 48 || hue >= 330
+  // A pale paper's tint is what people notice, so a blush page is not "ivory".
+  if (L > 0.88 && chroma >= 0.008 && chroma < 0.028 && (rosy || hue > 125)) {
+    return `very pale ${rosy ? 'pink' : hue <= 185 ? 'green' : hue <= 290 ? 'blue' : 'lilac'}`
+  }
   if (chroma < 0.028) {
     if (L > 0.985 && chroma < 0.004) return 'white'
     if (L > 0.94) return chroma < 0.006 ? 'off-white' : warm ? (chroma > 0.014 ? 'cream' : 'ivory') : 'cool white'
-    if (L < 0.3) return chroma < 0.008 ? 'near-black' : warm ? 'warm near-black' : 'blue-black'
+    if (L < 0.33) return chroma < 0.008 ? 'near-black' : warm ? 'warm near-black' : 'blue-black'
     const tone = L > 0.8 ? 'pale' : L > 0.6 ? 'soft' : L > 0.42 ? 'mid' : 'dark'
     return `${tone} ${chroma < 0.008 ? 'gray' : warm ? 'warm gray' : 'cool gray'}`
   }
   const named = HUES.find(([end]) => hue <= end)![1]
   // The wedding colors that a hue and a lightness alone would misname.
+  if ((hue <= 32 || hue >= 330) && L > 0.4 && L < 0.62 && chroma < 0.065) return 'brownish mauve'
   if (named === 'pink' && L < 0.5) return L < 0.28 ? 'very dark burgundy' : 'burgundy'
+  if (hue > 32 && hue <= 42 && L > 0.3 && L < 0.52 && chroma >= 0.09) return 'brick red'
   const base = L > 0.74 && hue > 12 && hue <= 70 ? (hue <= 38 ? 'pink' : 'peach') : named
   const brownish = hue > 32 && hue < 95 && L < 0.58 && chroma < 0.11
   const muted = chroma < 0.065 && L > 0.4 && L < 0.85 ? 'muted ' : ''
@@ -493,7 +500,24 @@ export function colorName(hex: string): string {
   return `${tone}${muted}${brownish ? 'brown' : base}`
 }
 
+const sentence = (words: string) => words[0]!.toUpperCase() + words.slice(1)
 const article = (words: string) => (/^[aeiou]/.test(words) ? `an ${words}` : `a ${words}`)
+
+/** The accent block of the `lush` layout: the first thing a guest sees, so its surprises are said. */
+function describeField({ palette: chosen, ornament }: WeddingLook): string {
+  const palette = hexPalette(chosen)
+  const { paper, accent, trim } = palette
+  const drawn = fieldTokens(palette)['--wedding-trim']
+  return [
+    `Here that is ${article(colorName(accent))} block with ${colorName(paper)} lettering.`,
+    ...(luminance(accent) > luminance(paper)
+      ? ['The page is dark but this block is light, and on the home page it fills the first screen.']
+      : []),
+    ...(drawn === trim || ornament === 'none'
+      ? []
+      : [`${sentence(colorName(trim))} would not show on it, so the ornament there is ${colorName(drawn)}.`]),
+  ].join(' ')
+}
 
 /** What a look does to the site, for someone who cannot see it. One sentence for each choice. */
 export function describeLook(look: WeddingLook): string[] {
@@ -510,7 +534,7 @@ export function describeLook(look: WeddingLook): string[] {
     `Ornament: ${LOOK_CHOICES.ornament[look.ornament]}`,
     `Photos: ${LOOK_CHOICES.frame[look.frame]}`,
     `Layout: ${LOOK_CHOICES.layout[look.layout]}${
-      look.layout === 'lush' ? ` Here that is ${article(colorName(accent))} block with ${colorName(paper)} lettering.` : ''
+      look.layout === 'lush' ? ` ${describeField(look)}` : ''
     }`,
     `Contrast: text is ${ratio(colorContrast(ink, paper))} on the paper and the accent ${ratio(colorContrast(accent, paper))}. The accessibility minimum is 4.5 to 1.`,
   ]
