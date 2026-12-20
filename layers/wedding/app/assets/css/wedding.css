@@ -173,7 +173,7 @@
 }
 
 /* ── Type ─────────────────────────────────────────────────────────────────
- * Six voices from four families. Each sets its faces, its corners and, where
+ * Seven voices from five families. Each sets its faces, its corners and, where
  * the letters run wide or small, its own display sizes. The families are
  * declared on `font-family` as well as in the variables because @nuxt/fonts
  * finds and self-hosts only what it reads there. */
@@ -234,6 +234,21 @@
   --wedding-em: 0.6;
 }
 
+:root[data-wedding-type='handwritten'] {
+  --font-display: 'Homemade Apple', 'Segoe Script', 'Bradley Hand', cursive;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --ui-radius: 0.5rem;
+  /* The script's lowercase is as tall as most faces' capitals, so it is set smaller. */
+  --text-2xl: 1.25rem;
+  --text-3xl: 1.5rem;
+  --text-4xl: 1.75rem;
+  --text-5xl: 2.25rem;
+  --text-6xl: 2.75rem;
+  --text-8xl: 4.5rem;
+  /* Measured on long names (Christopher 0.59, Bartholomew 0.67), plus the slant's overhang. */
+  --wedding-em: 0.74;
+}
+
 :root:is([data-wedding-type='bookish'], [data-wedding-type='marquee']) body {
   font-family: 'Jost', ui-sans-serif, system-ui, sans-serif;
 }
@@ -241,7 +256,8 @@
     [data-wedding-type='stationery'],
     [data-wedding-type='italic'],
     [data-wedding-type='poster'],
-    [data-wedding-type='plain']
+    [data-wedding-type='plain'],
+    [data-wedding-type='handwritten']
   )
   body {
   font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
@@ -283,6 +299,31 @@
   font-weight: 500;
   letter-spacing: -0.035em;
 }
+:root[data-wedding-type='handwritten'] :is(h1, h2, h3, .wedding-display) {
+  font-family: 'Homemade Apple', 'Segoe Script', 'Bradley Hand', cursive;
+  font-weight: 400;
+  font-style: normal;
+  /* One weight and no italic: a browser's slanted or emboldened copy would smear it. */
+  font-synthesis: none;
+  letter-spacing: 0;
+  /* Its loops reach 1.3em above the baseline and 0.85em below, so lines need room. */
+  line-height: 1.6;
+}
+:root[data-wedding-type='handwritten'] .wedding-names {
+  line-height: 1.45;
+}
+/* The header clips at two lines, which would cut the loops off at a tighter leading,
+ * and a long first name is fitted to the room the buttons leave rather than broken. */
+:root[data-wedding-type='handwritten'] header .wedding-display {
+  font-size: min(var(--text-xl), calc((100vw - 12rem) / (var(--wedding-longest) * var(--wedding-em))));
+  line-height: 1.6;
+}
+@media (width >= 48rem) {
+  :root[data-wedding-type='handwritten'] header .wedding-display {
+    font-size: var(--text-xl);
+  }
+}
+
 /* The "and" is italic beside roman names; beside italic ones it is the roman. */
 :root[data-wedding-type='italic'] .wedding-and {
   font-style: normal;
@@ -290,6 +331,17 @@
 :root:is([data-wedding-type='marquee'], [data-wedding-type='plain']) .wedding-and {
   font-style: normal;
   font-weight: 400;
+}
+/* Its ampersand reads as a small "e": the one in a title is the sans's. */
+:root[data-wedding-type='handwritten'] .wedding-amp {
+  font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.85em;
+  color: var(--ui-primary);
+}
+/* Written in the same hand, a little smaller, as on an envelope. */
+:root[data-wedding-type='handwritten'] .wedding-and {
+  font-style: normal;
+  line-height: 1.2;
 }
 
 /* ── Ornament ─────────────────────────────────────────────────────────────
@@ -425,6 +477,10 @@
     --wedding-names-size: calc(var(--text-8xl) * 1.6);
   }
 }
+/* Set that tight, a script's loops would run into the line above. */
+:root[data-wedding-type='handwritten'][data-wedding-layout='spare'] .wedding-names {
+  line-height: 1.3;
+}
 :root[data-wedding-layout='spare'] .wedding-column {
   max-width: var(--ui-container);
 }
@@ -480,6 +536,91 @@
 }
 :root[data-wedding-layout='lush'] .wedding-card .flex-wrap {
   justify-content: center;
+}
+
+/* reel: the photos drift left to right behind a panel of paper, so every word
+ * sits on the paper and keeps the palette's contrast. Tiles fill two rows column
+ * by column; one copy of them is half the track, so moving it by -50% joins up
+ * without a seam (margins, not a column gap, so the halves are equal). Each tile has a
+ * fixed shape before its photo arrives, so nothing shifts, and the photo is
+ * cropped to it (object-fit), never stretched. */
+:root[data-wedding-layout='reel'] .wedding-reel-panel .wedding-names {
+  --wedding-names-room: 100cqi;
+}
+.wedding-reel-panel {
+  border: 1px solid var(--wedding-trim);
+  border-radius: var(--ui-radius);
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.45);
+}
+.wedding-reel-photos {
+  padding-block: 0.75rem;
+}
+.wedding-reel-track {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  row-gap: 0.75rem;
+  /* About 50px a second: a column every 8 seconds. */
+  animation: wedding-reel calc(var(--wedding-reel-tiles) * 4s) linear infinite;
+  will-change: transform;
+}
+.wedding-reel-photos[data-paused] .wedding-reel-track {
+  animation-play-state: paused;
+}
+@keyframes wedding-reel {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.wedding-reel-tile {
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  margin-inline-end: 0.75rem;
+  overflow: hidden;
+  background: var(--ui-bg-accented);
+}
+:root[data-wedding-frame='mat'] .wedding-reel-tile {
+  border: 1px solid var(--wedding-trim);
+  padding: 0.375rem;
+  background: var(--ui-bg-elevated);
+}
+:root[data-wedding-frame='arch'] .wedding-reel-tile {
+  border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+}
+/* Prints from a photo booth, laid in a row and tilted by hand. */
+:root[data-wedding-frame='print'] .wedding-reel-tile {
+  /* Photo stock, whatever the paper. design-check-ignore */
+  background: #fffefb;
+  padding: 0.5rem 0.5rem 1.5rem;
+  margin-block: 0.5rem;
+  height: calc(100% - 1rem);
+  margin-inline-end: 1.25rem;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.18),
+    0 10px 24px -10px rgb(0 0 0 / 0.35);
+  rotate: -1.5deg;
+}
+:root[data-wedding-frame='print'] .wedding-reel-tile:nth-child(even) {
+  rotate: 1.2deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wedding-reel-track {
+    animation: none;
+  }
+  /* Nothing moves, so there is nothing to pause. */
+  .wedding-reel-pause {
+    display: none;
+  }
+}
+@media print {
+  .wedding-reel-photos,
+  .wedding-reel-pause {
+    display: none;
+  }
 }
 
 /* Avery 5160 address labels (/labels). A named page keeps these margins off

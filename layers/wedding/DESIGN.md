@@ -31,7 +31,8 @@ rule there is scoped to a `data-wedding-*` attribute on `<html>`, which only
 5. **The venue is the motif.** Each preset borrows from its real venue, lightly. Labels and
    numbering, not illustrations (R11, R12).
 6. **Quiet by default.** No ads, no countdown animations, no autoplaying music, no parallax. The
-   only motion is NuxtUI's own: focus, hover and the menu sliding in (R9). It stops under
+   only motion is NuxtUI's own (focus, hover and the menu sliding in, R9) and the `reel` layout's
+   photos, which a couple chooses, drift slowly and pause at a tap. All of it stops under
    `prefers-reduced-motion`.
 
 ---
@@ -46,10 +47,10 @@ printed back as hex, and the rest are keys.
 | Choice | Options | Where it is drawn |
 | --- | --- | --- |
 | `palette` | `brick`, `ink-blue`, or four hex colors | `wedding.css` for the named two, `lookCss()` for the rest |
-| `type` | `bookish` `stationery` `italic` `marquee` `poster` `plain` | `wedding.css` › Type |
+| `type` | `bookish` `stationery` `italic` `marquee` `poster` `plain` `handwritten` | `wedding.css` › Type |
 | `ornament` | `none` `rules` `sprig` `deco` `scallop` `stars` `waves` | `components/Wedding/Ornament.vue` |
 | `frame` | `mat` `plain` `arch` `print` | `wedding.css` › Photo frames |
-| `layout` | `formal` `relaxed` `spare` `lush` | `components/Wedding/Hero.vue` and `wedding.css` › Layout |
+| `layout` | `formal` `relaxed` `spare` `lush` `reel` | `components/Wedding/Hero.vue`, `Reel.vue` and `wedding.css` › Layout |
 
 Five well-made choices beat twenty knobs. Corners come with the type, card tints with the trim,
 and spacing with the layout, so there is no radius, opacity or padding to get wrong. Before adding
@@ -77,9 +78,11 @@ Dark paper is allowed. Those pages set `color-scheme: dark` and print dark on wh
 
 ### Type
 
-Six voices cut from four families (Cormorant Garamond, Jost, Fraunces, Figtree). Each family adds
-about 12 KB of `@font-face` rules to every page of every wedding, so a new one has to earn its
-place over another cut of these.
+Seven voices cut from five families (Cormorant Garamond, Jost, Fraunces, Figtree, Homemade Apple).
+Each family adds about 12 KB of `@font-face` rules to every page of every wedding, so a new one has
+to earn its place over another cut of these. Homemade Apple earned it: no cut of the others reads as
+handwriting, and couples ask for a script. It is Font Diner's, under the Apache License 2.0, and
+`@nuxt/fonts` self-hosts it from Google Fonts like the rest.
 
 | Voice | Display | Body | Radius |
 | --- | --- | --- | --- |
@@ -89,21 +92,59 @@ place over another cut of these.
 | `marquee` | Jost 400, capitals, tracked 0.14em | Jost | 0 |
 | `poster` | Fraunces 700, tracked −0.03em | Figtree | 0.75rem |
 | `plain` | Figtree 500, tracked −0.035em | Figtree | 0.25rem |
+| `handwritten` | Homemade Apple 400, leading 1.6 | Figtree | 0.5rem |
 
-The last four set their own display sizes. In every voice the couple's longest name caps the size of
+The last five set their own display sizes. In every voice the couple's longest name caps the size of
 the names, so "Christopher" fits a phone, and section headings do the same for a venue's name.
+
+`handwritten` is a display face only: the names, `h1`–`h3`, `.wedding-display` and the wordmark.
+Labels, dates, addresses, buttons and body copy stay in Figtree, because a script set small or in
+capitals stops being readable. Homemade Apple has one weight, no italic and very tall loops (1.3em
+above the baseline, 0.85em below), so the voice turns off faux bold and italic (`font-synthesis`),
+writes the "and" in the same hand rather than slanting it, sets headings at a 1.6 leading and the
+names at 1.45 (1.3 in `spare`), and sets every display size a step smaller, since its lowercase is
+as tall as most faces' capitals. In the header it is fitted to the room the buttons leave, like
+`marquee`, so the two-line clip never cuts a loop.
+
+### Layout
+
+Every layout says the same things in the same order at the top of the home page: names,
+invitation line, date and place, countdown, reply. `formal` centres them like an invitation,
+`relaxed` sets them beside the first photo, `spare` hangs them from the left, `lush` sets them on a
+field of the accent, and `reel` puts them on a panel of paper with the couple's photos drifting
+behind it.
+
+`reel` rules:
+
+- **Which photos:** those marked `reel: true`, or every home page photo when none is. Marked
+  photos (a photo booth strip, say) are kept off the venue plates while the layout is `reel`, so
+  the reel is where they are shown properly and its first pass carries their alt text; unmarked
+  ones are still plates below, which carry it, and the reel is hidden from screen readers.
+  Repeats are always hidden. With no photo at all the top is drawn as `formal`.
+- **Readable over any photo:** every word sits on the panel, which is the paper itself, opaque, so
+  the palette's measured pairs hold whatever the photos are. No scrim, no text on a photo.
+- **Motion:** CSS only. One pass is the photos repeated to at least ten tiles, drawn twice, and
+  the track slides by half its width, left to right, 7 s a tile, so the loop has no seam and no
+  script runs it. A visible "Pause photos" button stops it (WCAG 2.2.2). Under
+  `prefers-reduced-motion` it is a still row and the button is gone; in print the photos are.
+- **Shape:** each tile is a 4:5 box sized before its photo arrives (no layout shift); the photo is
+  cropped to it with `object-fit: cover`, never stretched, so tall booth strips and small squares
+  both fill it. The look's frame dresses the tiles: `print` lays them out as tilted prints.
+- Below the top the page is `formal`.
 
 ### Presets
 
-Two finished looks, exported as `PRESET_LOOKS`.
+Three finished looks, exported as `PRESET_LOOKS`.
 
 - **`catalogue`**: `brick`, `bookish`, no ornament, `mat`, `formal`. Drawn for a neo-Georgian museum
   in red brick with marble trim, facing a formal garden. Reads like a museum's own exhibition
   catalogue: ivory stock, black label type, brick-red rules, nearly square corners like a mat
   board. Jost is in the Futura family, contemporary with the building.
 - **`letterpress`**: `ink-blue`, `stationery`, no ornament, `mat`, `formal`. For a wedding whose
-  venue isn't chosen yet, or doesn't suggest a palette: cream card stock, ink blue, sage. The
-  sample wedding uses it.
+  venue isn't chosen yet, or doesn't suggest a palette: cream card stock, ink blue, sage.
+- **`keepsake`**: `ink-blue`, `handwritten`, no ornament, `print`, `reel`. The names written by
+  hand on a card, with the couple's photos drifting past behind it as tilted prints, like a photo
+  booth strip laid out on a table. The sample wedding uses it.
 
 Their palettes are hand-tuned OKLCH ramps rather than derived ones:
 
@@ -246,6 +287,8 @@ of it:
   (`useStepFocus()`), and `NuxtRouteAnnouncer` in the layout reads out each page's title.
 - No page scrolls sideways at 320px, whatever the couple's names or venue: their names and
   the venue are set smaller to fit (`wedding-names`, `wedding-fit`), and any other long word breaks.
+- Nothing moves on its own except the `reel` layout's photos, which pause at a tap and never
+  move under `prefers-reduced-motion`.
 - A guest never sees a raw error. `guestErrorMessage()` passes on a sentence the API wrote for
   them and replaces everything else.
 - After submitting, the page reads every answer back so mistakes are caught before the day
@@ -274,6 +317,8 @@ of it:
   template serves the masters as they are until you switch `image.provider` to `cloudflare` in
   `nuxt.config.ts`. The first plate is
   lazy-loaded like the rest, since it sits below the fold.
+- **Reel photos** (`reel`) drift behind the names in the `reel` layout (Looks › Layout). Lazy,
+  sized and cropped to a 4:5 tile; any shape works.
 - **Place photos** (`guideOnly`) illustrate a place on the Nearby or Travel page: a square
   thumbnail, cropped to its center, beside the place's name. The same sources and credit rules apply, with captions
   and credits listed once at the foot of the page instead of under each thumbnail.

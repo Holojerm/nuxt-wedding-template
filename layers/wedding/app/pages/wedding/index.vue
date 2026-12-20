@@ -6,8 +6,8 @@ definePageMeta({ layout: 'wedding', colorMode: 'light' })
 
 const wedding = useWedding()
 const url = useWeddingUrl()
-// The layouts that show the first photo at the top leave the rest to this page.
-const photos = computed(() => homePhotos(wedding).slice(heroPhoto(wedding) ? 1 : 0))
+// The layouts that show the first photo at the top, or the reel's, leave the rest to this page.
+const photos = computed(() => platePhotos(wedding))
 // One wide plate, then pairs. With the first photo already up there, an even
 // number is all pairs: a wide one would leave a gap at the end.
 const wide = computed(() =>
@@ -18,7 +18,7 @@ const paired = computed(() => (wide.value ? photos.value.slice(1) : photos.value
 useSeo({
   title: wedding.title,
   titleMode: 'exact',
-  description: `${wedding.title} are getting married at the ${wedding.venue.name}.`,
+  description: `${wedding.title} are getting married ${atVenue(wedding.venue.name)}.`,
   noindex: true,
 })
 

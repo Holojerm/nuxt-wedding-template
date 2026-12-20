@@ -23,10 +23,17 @@ export interface CustomPalette {
 /** A hand-tuned palette by name, or the couple's own four colors. */
 export type WeddingPalette = 'brick' | 'ink-blue' | CustomPalette
 
-export type WeddingType = 'bookish' | 'stationery' | 'italic' | 'marquee' | 'poster' | 'plain'
+export type WeddingType =
+  | 'bookish'
+  | 'stationery'
+  | 'italic'
+  | 'marquee'
+  | 'poster'
+  | 'plain'
+  | 'handwritten'
 export type WeddingOrnament = 'none' | 'rules' | 'sprig' | 'deco' | 'scallop' | 'stars' | 'waves'
 export type WeddingFrame = 'mat' | 'plain' | 'arch' | 'print'
-export type WeddingLayout = 'formal' | 'relaxed' | 'spare' | 'lush'
+export type WeddingLayout = 'formal' | 'relaxed' | 'spare' | 'lush' | 'reel'
 
 export interface WeddingLook {
   /** What the couple calls it. Never drawn on the site. */
@@ -56,13 +63,15 @@ export const LOOK_CHOICES = {
     stationery:
       'A soft, warm serif over a friendly sans. Like a letterpress card. Gently rounded corners.',
     italic:
-      'The fine old-style serif set in flowing italics. The most romantic of the six, and as close to handwriting as stays easy to read.',
+      'The fine old-style serif set in flowing italics. Romantic, and easier to read than the handwritten script.',
     marquee:
       'Widely spaced geometric capitals. Art deco, city hall, black tie, or modernist. Sharp corners.',
     poster:
       'A heavy, soft, rounded serif set tight and large. Warm, playful, a little 1970s. Round corners.',
     plain:
       'One clean sans for everything, in sentence case. Modern and calm, like a gallery or an architect.',
+    handwritten:
+      'The names and headings in a loose, handwritten script, as if written with a felt-tip pen, over a friendly sans for everything else. Personal and casual. Rounded corners.',
   },
   ornament: {
     none: 'No ornament: space and hairlines only.',
@@ -85,6 +94,7 @@ export const LOOK_CHOICES = {
       'Names at the left joined by an ampersand, with the first photo beside them, rounded cards, labels in ordinary sentence case.',
     spare: 'Very large names at the left, wide empty space, no tinted boxes: lines only.',
     lush: 'The top and the foot of the page are filled with the accent color and the first photo overlaps the edge. Centered, framed cards.',
+    reel: 'The couple’s photos (the ones marked for it, or else every home page photo) drift slowly left to right in an endless row behind the names, which sit centered on a panel of paper. A button pauses them, and they stand still for anyone whose phone asks for less motion. Without photos it is the formal layout.',
   },
 } as const satisfies {
   palette: Record<Extract<WeddingPalette, string>, string>
@@ -94,7 +104,7 @@ export const LOOK_CHOICES = {
   layout: Record<WeddingLayout, string>
 }
 
-/** Two finished looks to start from. DESIGN.md › Looks describes them. */
+/** Three finished looks to start from. DESIGN.md › Looks describes them. */
 export const PRESET_LOOKS = {
   catalogue: {
     palette: 'brick',
@@ -109,6 +119,13 @@ export const PRESET_LOOKS = {
     ornament: 'none',
     frame: 'mat',
     layout: 'formal',
+  },
+  keepsake: {
+    palette: 'ink-blue',
+    type: 'handwritten',
+    ornament: 'none',
+    frame: 'print',
+    layout: 'reel',
   },
 } as const satisfies Record<string, WeddingLook>
 

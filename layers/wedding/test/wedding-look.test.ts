@@ -193,6 +193,16 @@ describe('the rest of a look', () => {
     expect(colorName(hex)).toBe(name)
   })
 
+  it('names and describes every choice', () => {
+    for (const preset of Object.values(PRESET_LOOKS)) {
+      expect(lookProblems(preset)).toEqual([])
+      const words = describeLook(preset).join(' ')
+      expect(words).toContain(LOOK_CHOICES.type[preset.type])
+      expect(words).toContain(LOOK_CHOICES.layout[preset.layout])
+    }
+    expect(describeLook(PRESET_LOOKS.keepsake).join(' ')).toMatch(/handwritten script.*endless row/)
+  })
+
   it('holds for every wedding this repo serves', () => {
     for (const wedding of Object.values(weddings)) {
       expect(lookProblems(wedding.look)).toEqual([])

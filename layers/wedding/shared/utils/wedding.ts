@@ -36,6 +36,29 @@ export function heroPhoto(wedding: WeddingConfig): WeddingPhoto | null {
   return (leads && homePhotos(wedding)[0]) || null
 }
 
+/**
+ * The photos the `reel` layout scrolls behind the names: those marked `reel`, or every home page
+ * photo when none is. Empty for any other layout, and then the reel is drawn as `formal`.
+ */
+export function reelPhotos(wedding: Pick<WeddingConfig, 'photos' | 'look'>): WeddingPhoto[] {
+  if (wedding.look.layout !== 'reel') return []
+  const home = homePhotos(wedding)
+  const marked = home.filter((photo) => photo.reel)
+  return marked.length ? marked : home
+}
+
+/** The home page photos set as plates under "The venue": none twice, and none only for the reel. */
+export function platePhotos(wedding: WeddingConfig): WeddingPhoto[] {
+  const reel = wedding.look.layout === 'reel'
+  return homePhotos(wedding)
+    .filter((photo) => !(reel && photo.reel))
+    .slice(heroPhoto(wedding) ? 1 : 0)
+}
+
+/** "at the Phipps Conservatory", but "at The Frick" rather than "at the The Frick". */
+export const atVenue = (name: string): string =>
+  /^the\s/i.test(name.trim()) ? `at ${name.trim()}` : `at the ${name.trim()}`
+
 /** Events a household may see and answer: every public one, plus any it was invited to by id. */
 export function eventsForHousehold(
   wedding: WeddingConfig,
