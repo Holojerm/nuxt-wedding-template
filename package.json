@@ -14,7 +14,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate:remote": "wrangler d1 migrations apply nuxt-wedding-template-db --remote",
     "ci": "bun run typecheck && bun run test && bun run build",
-    "deploy": "bun run ci && bun run db:migrate:remote && wrangler --cwd .output deploy"
+    "deploy": "bun run ci && bun run deploy:ci",
+    "deploy:ci": "bun run db:migrate:remote && wrangler --cwd .output deploy"
   },
   "dependencies": {
     "@nuxt/image": "^2.2.1",

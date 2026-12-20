@@ -21,12 +21,17 @@ to Cloudflare. This repo is the layer's source of truth.
 bun run dev           # then open http://localhost:3000/?wedding=mayatheo
 bun run test          # engine tests, in workerd against a real D1
 bun run ci            # typecheck + test + build: the gate, which runs on every pull request
-bun run deploy        # ci, then remote D1 migrations, then wrangler deploy
+bun run deploy        # by hand: ci, then deploy:ci (remote D1 migrations, then wrangler deploy)
 bun run map <slug>    # after changing a position in a wedding's guide: redraws its Nearby map
 bun run db:generate   # after a schema change
 ```
 
-Use bun, not npm. Deploys are manual (`bun run deploy`); merging to `main` doesn't deploy.
+Use bun, not npm. Merging to `main` deploys the demo: Cloudflare Workers Builds (the owner's
+personal account, Worker `nuxt-wedding-template`) runs `bun run build`, then `bun run deploy:ci`,
+on `main` only, without re-running the gate the merge queue already passed. Its check on the
+merged commit is `Workers Builds: nuxt-wedding-template`. No other branch builds there, so
+nothing from a pull request or a fork runs with Cloudflare credentials. `bun run deploy` still
+deploys by hand.
 
 ## Pull requests
 
@@ -36,4 +41,4 @@ Use bun, not npm. Deploys are manual (`bun run deploy`); merging to `main` doesn
 - A pull request from anyone else runs the gate once the owner approves the run, and merges only
   when the owner queues it.
 - The repository is public: the workflow stays on GitHub-hosted runners, with a read-only token
-  and no secrets.
+  and no secrets. The deploy credentials live only in Workers Builds, which builds `main` alone.
