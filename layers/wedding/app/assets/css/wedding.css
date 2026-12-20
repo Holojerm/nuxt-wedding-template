@@ -121,6 +121,31 @@
   font-size: 112.5%;
 }
 
+/* DESIGN.md › Layout: the header is sticky, so a link to part of a page, or Tab
+ * moving back up it, must not stop underneath it. A margin on the targets and
+ * not scroll-padding on the root, which also covers the header's own buttons:
+ * closing the menu puts focus back on one, and the browser would scroll the
+ * page up to bring it "into view". Zeroed here because a host app may set it. */
+:root[data-wedding-theme] {
+  scroll-padding-top: 0;
+}
+:root[data-wedding-theme] main,
+:root[data-wedding-theme]
+  :is(main, footer)
+  :is([id], [tabindex], a, button, input, textarea, select, summary) {
+  scroll-margin-top: calc(var(--ui-header-height) + 0.5rem);
+}
+
+/* DESIGN.md › Accessibility: the menu sliding in is the only movement there is. */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-wedding-theme] :is(*, *::before, *::after) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Explicit font-family declarations so @nuxt/fonts finds and self-hosts all
  * four families; it does not read them out of custom properties. */
 :root[data-wedding-theme='catalogue'] body {

@@ -27,7 +27,8 @@ Change a value here first, then in the CSS.
 4. **The venue is the motif.** Each theme borrows from its real venue, lightly. Labels and
    numbering, not illustrations (R11, R12).
 5. **Quiet by default.** No ads, no countdown animations, no autoplaying music, no parallax. The
-   only motion is NuxtUI's own focus and hover transitions (R9).
+   only motion is NuxtUI's own: focus, hover and the menu sliding in (R9). It stops under
+   `prefers-reduced-motion`.
 
 ---
 
@@ -130,6 +131,13 @@ verify. There is no color-mode toggle.
   home hero.
 - Mobile first. The header collapses to the title, an RSVP button and a menu button below `md`.
   **RSVP is always visible in the header at every width.**
+- The header is sticky, so the menu and RSVP stay one tap away on a long page. Only the header:
+  the draft ribbon above it, and anything a host app adds around it, scrolls away, because a phone
+  has no room for a second fixed bar. It is opaque paper with the rule beneath, never translucent.
+- Its height is fixed at `--ui-header-height` (4rem, so 72px), which `wedding.css` also uses to
+  keep a jump target clear of it. Names over 16 characters are set one step smaller and may take
+  two lines; the header never grows.
+- The current page is marked in the nav by a `primary` underline as well as darker text.
 
 ---
 
@@ -178,6 +186,9 @@ of it:
 - Every RSVP question is a `role="group"` labeled by the question text.
 - Validation runs on submit and reports the *first* unanswered question by name ("Please choose
   a meal for Sam Lee at Dinner & dancing"), not a field-by-field red wash.
+- The skip link moves focus into `main`, not only the scroll position.
+- A guest never sees a raw error. `guestErrorMessage()` passes on a sentence the API wrote for
+  them and replaces everything else.
 - After submitting, the page reads every answer back so mistakes are caught before the day
   (R7's review step).
 
