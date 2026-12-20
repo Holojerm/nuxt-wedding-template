@@ -69,6 +69,10 @@ That gives you `https://<name>.<your-subdomain>.workers.dev`. For your own domai
 `[[routes]]` block in `wrangler.toml`. To turn on email, see
 [README › Email](layers/wedding/README.md#email).
 
+To deploy on every push to `main` instead, connect your repository to the Worker in Cloudflare
+(Workers & Pages › your Worker › Settings › Builds) with build command `bun run build` and deploy
+command `bun run deploy:ci`, and limit it to the `main` branch. The demo deploys that way.
+
 ## License
 
 MIT. The sample photographs are from Wikimedia Commons, mostly by Dllu under CC BY-SA 4.0; each
