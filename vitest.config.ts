@@ -19,5 +19,7 @@ export default defineConfig({
   test: {
     include: ['layers/*/test/**/*.test.ts'],
     setupFiles: ['./test/setup.ts'],
+    // Vitest empties stylesheets by default, `?raw` ones too; wedding-type.test.ts reads this one.
+    css: { include: [/wedding\.css/] },
   },
 })
