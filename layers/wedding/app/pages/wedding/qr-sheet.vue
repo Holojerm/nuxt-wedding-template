@@ -81,7 +81,9 @@ const print = () => window.print()
         :key="card"
         class="flex break-inside-avoid flex-col items-center gap-2 border border-dashed border-default p-4 text-center"
       >
-        <p class="wedding-display text-xl text-highlighted">{{ wedding.title }}</p>
+        <p class="wedding-display text-xl text-highlighted">
+          <WeddingNames :wedding="wedding" />
+        </p>
         <p class="text-xs uppercase tracking-widest text-muted">Write us a letter</p>
         <div class="w-32">
           <WeddingQrCode :value="wedding.letters.url" label="Write us a letter" />
@@ -100,7 +102,9 @@ const print = () => window.print()
         :key="h.id"
         class="flex break-inside-avoid flex-col items-center gap-2 border border-dashed border-default p-4 text-center"
       >
-        <p class="wedding-display text-xl text-highlighted">{{ wedding.title }}</p>
+        <p class="wedding-display text-xl text-highlighted">
+          <WeddingNames :wedding="wedding" />
+        </p>
         <p class="text-xs uppercase tracking-widest text-muted">
           {{ kind === 'address' ? 'Send us your address' : 'Kindly reply' }}
         </p>
