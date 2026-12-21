@@ -23,8 +23,6 @@ const layout = computed(() => {
 const photo = computed(() => heroPhoto(props.wedding))
 // The reel's photos appear nowhere else when they are marked for it (`platePhotos`).
 const reelOnly = computed(() => reel.value.some((p) => p.reel))
-// The script's ampersand reads as a small "e", so a written name says "and".
-const amp = computed(() => (props.wedding.look.type === 'handwritten' ? 'and' : '&'))
 const longest = computed(() =>
   longestWord(`${props.wedding.couple.first} ${props.wedding.couple.second}`),
 )
@@ -71,7 +69,7 @@ const CENTERED = new Set(['formal', 'lush', 'reel'])
             :style="{ '--wedding-longest': longest }"
           >
             {{ wedding.couple.first }}
-            <span class="wedding-and italic text-primary">{{ amp }}</span>
+            <span class="wedding-and italic text-primary">&amp;</span>
             {{ wedding.couple.second }}
           </h1>
           <h1

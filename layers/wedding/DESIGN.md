@@ -78,10 +78,10 @@ Dark paper is allowed. Those pages set `color-scheme: dark` and print dark on wh
 
 ### Type
 
-Seven voices cut from five families (Cormorant Garamond, Jost, Fraunces, Figtree, Homemade Apple).
+Seven voices cut from five families (Cormorant Garamond, Jost, Fraunces, Figtree, Pinyon Script).
 Each family adds about 12 KB of `@font-face` rules to every page of every wedding, so a new one has
-to earn its place over another cut of these. Homemade Apple earned it: no cut of the others reads as
-handwriting, and couples ask for a script. It is Font Diner's, under the Apache License 2.0, and
+to earn its place over another cut of these. Pinyon Script earned it: no cut of the others reads as
+a script, and couples ask for one. It is Nicole Fally's, under the SIL Open Font License 1.1, and
 `@nuxt/fonts` self-hosts it from Google Fonts like the rest.
 
 | Voice | Display | Body | Radius |
@@ -92,19 +92,23 @@ handwriting, and couples ask for a script. It is Font Diner's, under the Apache 
 | `marquee` | Jost 400, capitals, tracked 0.14em | Jost | 0 |
 | `poster` | Fraunces 700, tracked −0.03em | Figtree | 0.75rem |
 | `plain` | Figtree 500, tracked −0.035em | Figtree | 0.25rem |
-| `handwritten` | Homemade Apple 400, leading 1.6 | Figtree | 0.5rem |
+| `handwritten` | Pinyon Script 400, leading 1.3 | Figtree | 0.5rem |
 
 The last five set their own display sizes. In every voice the couple's longest name caps the size of
 the names, so "Christopher" fits a phone, and section headings do the same for a venue's name.
 
 `handwritten` is a display face only: the names, `h1`–`h3`, `.wedding-display` and the wordmark.
 Labels, dates, addresses, buttons and body copy stay in Figtree, because a script set small or in
-capitals stops being readable. Homemade Apple has one weight, no italic and very tall loops (1.3em
-above the baseline, 0.85em below), so the voice turns off faux bold and italic (`font-synthesis`),
-writes the "and" in the same hand rather than slanting it, sets headings at a 1.6 leading and the
-names at 1.45 (1.3 in `spare`), and sets every display size a step smaller, since its lowercase is
-as tall as most faces' capitals. In the header it is fitted to the room the buttons leave, like
-`marquee`, so the two-line clip never cuts a loop.
+capitals stops being readable. Pinyon is a formal English roundhand: one weight, no italic (it is
+slanted already), hairline thin strokes, a lowercase a third of its size, capitals and ascenders
+0.86em above the baseline and tails 0.38em below. So the voice turns off faux bold and italic
+(`font-synthesis`), sets every display size larger than the other voices' (`text-2xl` is
+1.875rem), headings at a 1.3 leading and the names at 1.2 (1.15 in `spare`). The "&" between the
+names is the script's own, in the same ink as the names rather than the accent, as on an
+engraved card. In the header it sets a 1.4 leading inside the two-line clip with room for the J's
+swash, is at most 1.375rem where the title may take two lines, and never under 1.25rem, where the
+hairlines break up. Over the `reel` band the photos are darkened by 60% rather than 50%, for the
+hairlines. The value keeps its name, `handwritten`, as sites store it.
 
 ### Layout
 
@@ -124,8 +128,8 @@ with the invitation line written across it.
   side at the band's height with nothing between or around them, and are cut off at both edges
   of the screen as they pass. The look's frame dresses the plates below, never the band.
 - **The line:** the `tagline`, in the display face, white, centred straight on the photos. No
-  panel or box: the whole band is darkened evenly by 50% black, so white over the brightest photo
-  is still 3.9:1, past the 3:1 large type needs, and a soft shadow lifts it further. It is set as
+  panel or box: the whole band is darkened evenly by 50% black (60% under the `handwritten`
+  script's hairlines), so white over the brightest photo is still 3.9:1, past the 3:1 large type needs, and a soft shadow lifts it further. It is set as
   large as two lines of it allow, between `text-2xl` (`text-3xl` from 40rem) and `text-6xl`
   (`text-8xl`), balanced over the lines it takes; a long line wraps and gets smaller. The couple
   edits it in place like any stored text.
@@ -161,8 +165,8 @@ Three finished looks, exported as `PRESET_LOOKS`.
 - **`letterpress`**: `ink-blue`, `stationery`, no ornament, `mat`, `formal`. For a wedding whose
   venue isn't chosen yet, or doesn't suggest a palette: cream card stock, ink blue, sage.
 - **`keepsake`**: `ink-blue`, `handwritten`, no ornament, `print`, `reel`. A band of the couple's
-  photos drifting past like a photo booth strip, with the invitation written across it by hand,
-  the names written beneath, and the venue photos below as slightly tilted prints. The sample
+  photos drifting past like a photo booth strip, with the invitation written across it in a
+  formal script, the names in the same hand beneath, and the venue photos below as slightly tilted prints. The sample
   wedding uses it.
 
 Their palettes are hand-tuned OKLCH ramps rather than derived ones:
