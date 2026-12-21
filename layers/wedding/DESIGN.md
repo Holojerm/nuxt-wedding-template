@@ -106,8 +106,8 @@ slanted already), hairline thin strokes, a lowercase a third of its size, capita
 1.875rem), headings at a 1.3 leading and the names at 1.2 (1.15 in `spare`). The "&" between the
 names is the script's own, in the same ink as the names rather than the accent, as on an
 engraved card. In the header it sets a 1.4 leading inside the two-line clip with room for the J's
-swash, is at most 1.375rem where the title may take two lines, and never under 1.25rem, where the
-hairlines break up. Over the `reel` band the photos are darkened by 60% rather than 50%, for the
+swash. Two lines fit only up to 1.375rem, so no title is larger than that until 64rem, where it has
+a line to itself; none is under 1.25rem, where the hairlines break up. Over the `reel` band the photos are darkened by 60% rather than 50%, for the
 hairlines. The value keeps its name, `handwritten`, as sites store it.
 
 ### Layout
