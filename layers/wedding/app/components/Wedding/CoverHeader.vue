@@ -32,7 +32,7 @@ const url = useWeddingUrl()
           v-for="link in links"
           :key="link.to"
           :to="link.to"
-          class="min-touch inline-flex items-center justify-center rounded-sm py-1 text-sm uppercase tracking-widest text-highlighted decoration-primary underline-offset-8 hover:underline focus-visible:ring-2 focus-visible:ring-primary aria-[current=page]:underline"
+          class="min-touch inline-flex items-center justify-center rounded-sm py-1 text-sm whitespace-nowrap uppercase tracking-widest text-highlighted decoration-primary underline-offset-8 hover:underline focus-visible:ring-2 focus-visible:ring-primary aria-[current=page]:underline"
         >
           {{ link.label }}
         </NuxtLink>

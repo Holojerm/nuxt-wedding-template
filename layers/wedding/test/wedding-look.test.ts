@@ -213,7 +213,7 @@ describe('the rest of a look', () => {
   it('says what the cover does with the home page, the tabs and the schedule', () => {
     const words = describeLook({ ...PRESET_LOOKS.keepsake, type: 'engraved', layout: 'cover' }).join(' ')
     expect(words).toMatch(/Type: .*classic script.*Libre Baskerville.*spaced capitals/)
-    expect(words).toMatch(/Layout: .*tabs in a row underneath.*only a cover.*Details tab/)
+    expect(words).toMatch(/Layout: .*tabs in a row underneath.*only a cover.*Wedding Details tab/)
   })
 
   it('holds for every wedding this repo serves', () => {

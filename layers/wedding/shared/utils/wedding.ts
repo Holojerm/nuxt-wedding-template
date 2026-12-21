@@ -2,7 +2,7 @@
 // test/wedding.test.ts can call them directly.
 
 import { weddings } from '../../weddings'
-import { opensTab, type PhotoTab } from './wedding-photo-tabs'
+import { opensTab, tabPhoto, type PhotoTab } from './wedding-photo-tabs'
 import type { MailingAddress, WeddingConfig, WeddingEvent, WeddingPhoto } from './wedding-types'
 
 export const WEDDING_DEV_COOKIE = 'wedding_dev'
@@ -98,7 +98,7 @@ export function reelPass(photos: WeddingPhoto[]): {
   return { tiles, span, moving }
 }
 
-/** The photographs set as plates under "The venue", on the home page or on Details: none twice, and none only for the reel. */
+/** The photographs set as plates under "The venue": none twice, and none only for the reel. */
 export function platePhotos(wedding: WeddingConfig): WeddingPhoto[] {
   const reel = hasReel(wedding)
   return photographs(wedding)
@@ -106,13 +106,30 @@ export function platePhotos(wedding: WeddingConfig): WeddingPhoto[] {
     .slice(heroPhoto(wedding) ? 1 : 0)
 }
 
-/** The page that holds the schedule: `cover` has one Details page for it and the venue. */
+/**
+ * The page that holds the schedule: `cover` has one Details page for it and the venue, whose tab says
+ * whose details they are, for a guest who lands on the site cold.
+ */
 export const schedulePage = (
   wedding: Pick<WeddingConfig, 'look'>,
 ): { label: string; path: '/details' | '/schedule' } =>
   wedding.look.layout === 'cover'
-    ? { label: 'Details', path: '/details' }
+    ? { label: 'Wedding Details', path: '/details' }
     : { label: 'Schedule', path: '/schedule' }
+
+/**
+ * The picture at the top of a tab: the one given it. The `cover` layout's Details page opens on the
+ * venue, so with none it takes one the other layouts set under "The venue": a drawing, else a plate.
+ */
+export function openingPhoto(wedding: WeddingConfig, tab: PhotoTab): WeddingPhoto | undefined {
+  const given = tabPhoto(wedding, tab)
+  if (given || tab !== 'details' || wedding.look.layout !== 'cover') return given
+  return drawingPhotos(wedding)[0] ?? platePhotos(wedding)[0]
+}
+
+/** Whether sections are numbered like a catalogue's plates ("No. 02"). The `cover` is an invitation. */
+export const numbersSections = (wedding: Pick<WeddingConfig, 'look'>): boolean =>
+  wedding.look.layout !== 'cover'
 
 /** The tabs this wedding's site has that a picture can open, by the names guests see. */
 export const photoTabs = (
