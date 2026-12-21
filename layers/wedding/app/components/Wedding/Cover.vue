@@ -14,7 +14,7 @@ const reel = computed(() => reelPhotos(props.wedding))
 <template>
   <section class="flex flex-col">
     <h1 class="sr-only text-5xl text-highlighted print:not-sr-only print:text-center">
-      <WeddingNames :wedding="wedding" />
+      {{ wedding.title }}
     </h1>
 
     <!-- The photos stand nowhere else on this page, so the band carries their alt text. -->

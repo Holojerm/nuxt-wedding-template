@@ -16,26 +16,24 @@ describe('the type voices', () => {
     )
     expect([...new Set(families)].sort()).toEqual([
       'Cormorant Garamond',
-      'EB Garamond',
       'Figtree',
       'Fraunces',
       'Jost',
       'Libre Baskerville',
-      'Pinyon Script',
+      'Wedding Ampersand',
     ])
   })
 
-  it('use EB Garamond for the script’s "&" and nothing else', () => {
-    const users = rules.filter(({ body }) => body.includes('EB Garamond'))
-    expect(users.map(({ selector }) => selector)).toEqual([
-      ":root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved']) .wedding-ampersand",
-    ])
-    expect(rules.filter(({ selector }) => selector.includes('wedding-ampersand'))).toEqual(users)
-  })
+  // The module loads the first family of a `font-family` and no other, so Pinyon
+  // Script, which stands behind the "&", has to be asked for in nuxt.config.ts.
+  it('put the script’s own "&" before Pinyon Script, and load both', () => {
+    const stacks = [...css.matchAll(/(?:font-family|--font-display): ([^;]*Pinyon[^;]*);/g)]
+    expect(stacks.length).toBeGreaterThan(0)
+    for (const [, stack] of stacks) expect(stack).toMatch(/^'Wedding Ampersand', 'Pinyon Script',/)
 
-  it('ship one character of it', () => {
-    const family = config.slice(config.indexOf("name: 'EB Garamond'"))
-    expect(family).toMatch(/weights: \[400\],\s+styles: \['normal'\]/)
-    expect(family).toContain("glyphs: ['&']")
+    const [ampersand, script] = config.split("name: 'Wedding Ampersand'")[1]!.split("name: 'Pinyon Script'")
+    expect(ampersand).toContain('ampersand.woff2')
+    expect(ampersand).toContain("unicodeRange: ['U+26']")
+    expect(script).toMatch(/^[^}]*global: true/)
   })
 })

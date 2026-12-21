@@ -19,7 +19,7 @@ const url = useWeddingUrl()
           '--wedding-longest': longestWord(wedding.title),
         }"
       >
-        <WeddingNames :wedding="wedding" />
+        {{ wedding.title }}
       </NuxtLink>
     </div>
 
