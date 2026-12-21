@@ -2,6 +2,7 @@
 // Pure, so a page, a test and a host that stores photos share one rule.
 // DESIGN.md › Imagery › Tab pictures.
 
+import { inHomeRow } from './wedding-photo-row'
 import type { WeddingConfig, WeddingPhoto } from './wedding-types'
 
 /**
@@ -12,15 +13,18 @@ export const PHOTO_TABS = ['details', 'travel', 'nearby', 'registry', 'faq'] as 
 
 export type PhotoTab = (typeof PHOTO_TABS)[number]
 
-type Photos = Pick<WeddingConfig, 'photos' | 'guide'>
+type Photos = Pick<WeddingConfig, 'photos' | 'guide' | 'look'>
 
 /**
  * The picture that opens a tab. The first one given it, should a config name two; none on Nearby
- * when the wedding has no guide, as the page does not exist.
+ * when the wedding has no guide, as the page does not exist, and never one that stands in the
+ * home page's row.
  */
 export function tabPhoto(wedding: Photos, tab: PhotoTab): WeddingPhoto | undefined {
   if (tab === 'nearby' && !wedding.guide) return undefined
-  return wedding.photos.find((photo) => photo.tab === tab && !photo.guideOnly)
+  return wedding.photos.find(
+    (photo) => photo.tab === tab && !photo.guideOnly && !inHomeRow(wedding, photo),
+  )
 }
 
 /** Whether a photo opens a tab, and so is shown nowhere else. */
@@ -28,17 +32,20 @@ export const opensTab = (wedding: Photos, photo: WeddingPhoto): boolean =>
   photo.tab !== undefined && tabPhoto(wedding, photo.tab)?.src === photo.src
 
 /**
- * The photos with one given a tab, or with `null` put back on the home page. A tab holds one
- * picture, so the one that had it goes back to the home page.
+ * The photos with one given a tab, or with `null` put back in its usual place, and out of the home
+ * page's row either way. A tab holds one picture, so the one that had it goes back to the home page.
  */
-export function withPhotoTab<T extends { src: string; tab?: PhotoTab }>(
+export function withPhotoTab<T extends Pick<WeddingPhoto, 'src' | 'tab' | 'homeRow'>>(
   photos: readonly T[],
   src: string,
   tab: PhotoTab | null,
 ): T[] {
   return photos.map((photo) => {
-    if (photo.src === src && tab) return { ...photo, tab }
-    if (photo.src !== src && (!tab || photo.tab !== tab)) return photo
+    if (photo.src === src) {
+      const { tab: _tab, homeRow: _row, ...rest } = photo
+      return (tab ? { ...rest, tab } : rest) as T
+    }
+    if (!tab || photo.tab !== tab) return photo
     const { tab: _left, ...home } = photo
     return home as T
   })

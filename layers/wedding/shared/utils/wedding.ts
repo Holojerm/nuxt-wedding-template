@@ -2,6 +2,7 @@
 // test/wedding.test.ts can call them directly.
 
 import { weddings } from '../../weddings'
+import { inHomeRow } from './wedding-photo-row'
 import { opensTab, tabPhoto, type PhotoTab } from './wedding-photo-tabs'
 import type { MailingAddress, WeddingConfig, WeddingEvent, WeddingPhoto } from './wedding-types'
 
@@ -38,18 +39,19 @@ export function heroPhoto(wedding: WeddingConfig): WeddingPhoto | null {
 }
 
 /** The home page photos that are photographs: every one but a drawing. */
-function photographs(wedding: Pick<WeddingConfig, 'photos' | 'guide'>): WeddingPhoto[] {
+function photographs(wedding: Pick<WeddingConfig, 'photos' | 'guide' | 'look'>): WeddingPhoto[] {
   return homePhotos(wedding).filter((photo) => !photo.drawing)
 }
 
 /** The drawings set on the paper under "The venue", in the look's ink. DESIGN.md › Imagery. */
-export function drawingPhotos(wedding: Pick<WeddingConfig, 'photos' | 'guide'>): WeddingPhoto[] {
+export function drawingPhotos(wedding: Pick<WeddingConfig, 'photos' | 'guide' | 'look'>): WeddingPhoto[] {
   return homePhotos(wedding).filter((photo) => photo.drawing)
 }
 
 /**
  * The link preview's picture: the one the couple chose, else the first photograph, else a drawing.
- * One that opens a tab counts, so giving a picture a tab never changes the preview.
+ * One that opens a tab or stands in the home page's row counts, so moving a picture there never
+ * changes the preview.
  */
 export function sharePhotoSrc(wedding: Pick<WeddingConfig, 'photos' | 'shareImage'>): string | undefined {
   const photos = wedding.photos.filter((photo) => !photo.guideOnly)
@@ -154,9 +156,14 @@ export function eventsForHousehold(
   return wedding.events.filter((e) => e.isPublic || invitedEventIds.includes(e.id))
 }
 
-/** The photos the home page and "The venue" show: every one that is not a place's and opens no tab. */
-export function homePhotos(wedding: Pick<WeddingConfig, 'photos' | 'guide'>): WeddingPhoto[] {
-  return wedding.photos.filter((photo) => !photo.guideOnly && !opensTab(wedding, photo))
+/**
+ * The photos the home page and "The venue" show: every one that is not a place's, opens no tab and
+ * does not stand in the `cover` home page's row.
+ */
+export function homePhotos(wedding: Pick<WeddingConfig, 'photos' | 'guide' | 'look'>): WeddingPhoto[] {
+  return wedding.photos.filter(
+    (photo) => !photo.guideOnly && !opensTab(wedding, photo) && !inHomeRow(wedding, photo),
+  )
 }
 
 /** The photo a Nearby place or a place to stay names by its `src`. */

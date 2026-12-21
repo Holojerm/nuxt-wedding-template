@@ -56,7 +56,7 @@ middle); six is plenty. One photo fills the band and stands still. With no photo
 `formal`.
 
 With `layout: 'cover'` the names sit above the tabs on every page, and the home page is only that
-band, the date and an RSVP button. The venue, the schedule and the story (leave `story: []` for none)
+band, the date (or the row below) and an RSVP button. The venue, the schedule and the story (leave `story: []` for none)
 move to a page called Wedding Details (`/details`), and `/schedule` redirects there. That page reads like the invitation and shows
 one picture, large, above the venue's name: the photo with `tab: 'details'`, else the first drawing,
 else the first venue plate. Other plates are not shown in this layout, so give them a tab of their
@@ -75,6 +75,15 @@ schedule, whichever name the layout gives it. A tab has one picture: `bun run te
 the same one. A host that stores photos can check them with `photoTabProblems()`, move one with
 `withPhotoTab()` (the picture that had the tab goes back to the home page), and list the tabs a site
 has, by the names guests see, with `photoTabs()`.
+
+With `layout: 'cover'`, `homeRow: 'what'`, `'when'` or `'where'` stands a picture over that word in a
+row under the band, in place of the date. One picture is enough for the row to appear, with all three
+words. The two lines under each word are made from `title`, `date`, the public `events`, `venue.name`
+and `city` (write it "Hudson, New York"), so there is nothing to type. A picture in the row is shown
+nowhere else and cannot also have a `tab`; the other layouts ignore `homeRow`. Any shape works. Give
+line work `drawing: true`, or its dark lines vanish on dark paper. A host that stores photos has
+`photoRowProblems()` to check them and `withPhotoInHomeRow()` to move one, which takes it out of the
+reel and off its tab; `withPhotoTab()` takes it out of the row.
 
 ## Admin access
 
