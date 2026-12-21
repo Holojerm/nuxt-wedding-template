@@ -53,10 +53,10 @@ const VENUE_MARK =
         <WeddingOrnament class="mb-5" />
         <WeddingLabel :text="wedding.city" />
         <h1 class="mt-3 text-6xl text-highlighted">Travel</h1>
+        <WeddingTabPhoto tab="travel" class="mt-8" />
         <p v-if="travel.intro" class="mt-4 text-lg text-toned">
           <WeddingStoredText field="travel.intro" :text="travel.intro" linked />
         </p>
-        <WeddingTabPhoto tab="travel" class="mt-8" />
         <nav v-if="sections.length > 1" aria-label="On this page" class="mt-6">
           <ul class="flex flex-wrap gap-2">
             <li v-for="section in sections" :key="section.id">

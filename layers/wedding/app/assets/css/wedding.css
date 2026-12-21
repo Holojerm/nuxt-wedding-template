@@ -485,7 +485,7 @@
 
 /* ── Tab pictures ─────────────────────────────────────────────────────────── */
 /* The picture that opens a tab, centred and never taller than about a quarter of the
- * screen, so it shares a phone's first one with the page's title and intro. The height sets the width, by
+ * screen, so the page's words start on a phone's first one, or just below it. The height sets the width, by
  * the photo's own shape: nothing is cropped, and the space is held before it loads. */
 .wedding-tab-photo {
   --wedding-photo-tall: clamp(10rem, 28svh, 18rem);
