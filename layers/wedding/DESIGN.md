@@ -194,7 +194,7 @@ with the invitation line written across it.
   the contact line and the site's links, as its names and date would repeat the page. The band's
   photos are chosen as for `reel`. With none, the line is written in the ink on the paper, under the
   look's ornament.
-- **Details** (`/details`) takes the Schedule tab's place and holds what the home page left out, set
+- **Details** (`/details`; its tab and document title say "Wedding Details") takes the Schedule tab's place and holds what the home page left out, set
   down the centre line like the invitation. It opens straight on the venue: no page title, label or
   jump links. In order:
   1. Today, on the days of the wedding only.
@@ -435,7 +435,7 @@ of it:
     the two columns stay even.
   - It is shown there and nowhere else: not on the home page, not under "The venue", and not in the
     reel, whatever else it is marked. The link preview does not change.
-  - "Details" is the page with the schedule, so it is Schedule in every layout but `cover`, and a
+  - `details` is the page with the schedule, so it is Schedule in every layout but `cover`, and a
     picture stays put when the couple change their look.
   - No picture is lost to a mistake: if the tab does not exist (Nearby with no guide) or another
     picture already opens it, it stays on the home page.

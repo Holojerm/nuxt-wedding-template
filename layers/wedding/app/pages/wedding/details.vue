@@ -10,7 +10,7 @@ const wedding = useWedding()
 const now = useWeddingNow()
 
 useSeo({
-  title: `Details · ${wedding.title}`,
+  title: `${schedulePage(wedding).label} · ${wedding.title}`,
   titleMode: 'exact',
   description: `The venue and the schedule for ${wedding.title}.`,
   noindex: true,

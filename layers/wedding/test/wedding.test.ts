@@ -219,7 +219,7 @@ describe('the photos on the home page', () => {
   })
 
   it('puts the schedule on Details with the cover, and on its own page otherwise', () => {
-    expect(schedulePage(looking('cover'))).toEqual({ label: 'Details', path: '/details' })
+    expect(schedulePage(looking('cover'))).toEqual({ label: 'Wedding Details', path: '/details' })
     for (const layout of ['formal', 'relaxed', 'spare', 'lush', 'reel'] as const) {
       expect(schedulePage(looking(layout)).path, layout).toBe('/schedule')
     }
@@ -314,7 +314,7 @@ describe('a picture that opens a tab', () => {
   it('names the tabs as the site does, and keeps Details through a change of layout', () => {
     const labels = (w: WeddingConfig) => photoTabs(w).map((t) => t.label)
     expect(photoTabs(site([])).map((t) => t.tab)).toEqual([...PHOTO_TABS])
-    expect(labels(site([]))).toEqual(['Details', 'Travel', 'Nearby', 'Registry', 'FAQ'])
+    expect(labels(site([]))).toEqual(['Wedding Details', 'Travel', 'Nearby', 'Registry', 'FAQ'])
     expect(labels(site([], 'formal'))[0]).toBe('Schedule')
     expect(labels({ ...site([]), guide: undefined })).not.toContain('Nearby')
   })

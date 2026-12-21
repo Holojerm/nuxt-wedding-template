@@ -106,12 +106,15 @@ export function platePhotos(wedding: WeddingConfig): WeddingPhoto[] {
     .slice(heroPhoto(wedding) ? 1 : 0)
 }
 
-/** The page that holds the schedule: `cover` has one Details page for it and the venue. */
+/**
+ * The page that holds the schedule: `cover` has one Details page for it and the venue, whose tab says
+ * whose details they are, for a guest who lands on the site cold.
+ */
 export const schedulePage = (
   wedding: Pick<WeddingConfig, 'look'>,
 ): { label: string; path: '/details' | '/schedule' } =>
   wedding.look.layout === 'cover'
-    ? { label: 'Details', path: '/details' }
+    ? { label: 'Wedding Details', path: '/details' }
     : { label: 'Schedule', path: '/schedule' }
 
 /**
