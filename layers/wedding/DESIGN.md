@@ -78,11 +78,14 @@ Dark paper is allowed. Those pages set `color-scheme: dark` and print dark on wh
 
 ### Type
 
-Seven voices cut from five families (Cormorant Garamond, Jost, Fraunces, Figtree, Pinyon Script).
+Seven voices cut from five families (Cormorant Garamond, Jost, Fraunces, Figtree, Pinyon Script),
+and one character of a sixth, EB Garamond's "&".
 Each family adds about 12 KB of `@font-face` rules to every page of every wedding, so a new one has
 to earn its place over another cut of these. Pinyon Script earned it: no cut of the others reads as
 a script, and couples ask for one. It is Nicole Fally's, under the SIL Open Font License 1.1, and
-`@nuxt/fonts` self-hosts it from Google Fonts like the rest.
+`@nuxt/fonts` self-hosts it from Google Fonts like the rest. EB Garamond (Georg Duffner and Octavio
+Pardo, the same licence) earned its place by its size: `nuxt.config.ts` asks for the "&" alone, so it
+adds 1.3 KB of rules and a file under 1 KB, fetched only where that "&" is drawn.
 
 | Voice | Display | Body | Radius |
 | --- | --- | --- | --- |
@@ -92,7 +95,7 @@ a script, and couples ask for one. It is Nicole Fally's, under the SIL Open Font
 | `marquee` | Jost 400, capitals, tracked 0.14em | Jost | 0 |
 | `poster` | Fraunces 700, tracked −0.03em | Figtree | 0.75rem |
 | `plain` | Figtree 500, tracked −0.035em | Figtree | 0.25rem |
-| `handwritten` | Pinyon Script 400, leading 1.3 | Figtree | 0.5rem |
+| `handwritten` | Pinyon Script 400, leading 1.3; "&" in EB Garamond 400 | Figtree | 0.5rem |
 
 The last five set their own display sizes. In every voice the couple's longest name caps the size of
 the names, so "Christopher" fits a phone, and section headings do the same for a venue's name.
@@ -103,12 +106,19 @@ capitals stops being readable. Pinyon is a formal English roundhand: one weight,
 slanted already), hairline thin strokes, a lowercase a third of its size, capitals and ascenders
 0.86em above the baseline and tails 0.38em below. So the voice turns off faux bold and italic
 (`font-synthesis`), sets every display size larger than the other voices' (`text-2xl` is
-1.875rem), headings at a 1.3 leading and the names at 1.2 (1.15 in `spare`). The "&" between the
-names is the script's own, in the same ink as the names rather than the accent, as on an
-engraved card. In the header it sets a 1.4 leading inside the two-line clip with room for the J's
-swash. Two lines fit only up to 1.375rem, so no title is larger than that until 64rem, where it has
-a line to itself; none is under 1.25rem, where the hairlines break up. Over the `reel` band the photos are darkened by 60% rather than 50%, for the
-hairlines. The value keeps its name, `handwritten`, as sites store it.
+1.875rem), headings at a 1.3 leading and the names at 1.2 (1.15 in `spare`). In the header it sets a
+1.4 leading inside the two-line clip with room for the J's swash. Two lines fit only up to 1.375rem,
+so no title is larger than that until 64rem, where it has a line to itself; none is under 1.25rem,
+where the hairlines break up. Over the `reel` band the photos are darkened by 60% rather than 50%,
+for the hairlines. The value keeps its name, `handwritten`, as sites store it.
+
+The "&" that joins the names is not Pinyon's, which reads as a cross with a loop, but EB Garamond's
+upright roman, the classic shape. It is 0.66em, about the height of the script's lowercase, leaned
+22° to its slant about its own baseline so it stays level and centred between two ordinary word
+spaces, and in the same ink as the names rather than the accent, as on an engraved card. The face's
+own italic "&" is a different, flourished shape. It is drawn wherever the names are joined in the
+script: the hero, the header, the footer and the QR sheet (`WeddingNames`). An "&" anywhere else
+("Dinner & dancing") stays Pinyon's, and so does the word "and" of the layouts that spell it out.
 
 ### Layout
 
