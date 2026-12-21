@@ -401,8 +401,9 @@ of it:
   reel, and the link preview takes one only when there is no photograph. It is for line work: a
   colour painting would come out washed toward the ink.
 - **Tab pictures** (`tab`): a home page picture that opens Details, Travel, Nearby, Registry or FAQ
-  instead, one a tab. It comes after the page's title and opening words (on Details, which has none,
-  after the links to its sections), so on a phone the words and the picture share the first screen.
+  instead, one a tab. It comes right under the page's title, before the intro, which can run to a
+  dozen lines on a phone (on Details, under the links to its sections). Its height is capped so
+  the words start on a phone's first screen, or just below it under the tall `cover` header.
   It is never cropped, at most 28% of the screen tall (10 to 18rem), and centred with its caption
   beneath, or hung from the left in `spare`. A photograph wears the look's frame, with no plate
   number; a `drawing` is set on the paper in the ink, as above. On Travel the venue card then goes

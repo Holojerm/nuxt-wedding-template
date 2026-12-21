@@ -44,10 +44,10 @@ const count = (n: number) => `${n} ${n === 1 ? 'place' : 'places'}`
         <WeddingOrnament class="mb-5" />
         <WeddingLabel :text="wedding.city" />
         <h1 class="mt-3 text-6xl text-highlighted">Nearby</h1>
+        <WeddingTabPhoto tab="nearby" class="mt-8" />
         <p v-if="guide.intro" class="mt-4 max-w-2xl text-lg text-toned">
           <WeddingStoredText field="guide.intro" :text="guide.intro" />
         </p>
-        <WeddingTabPhoto tab="nearby" class="mt-8" />
         <nav v-if="sections.length > 1" aria-label="On this page" class="mt-6">
           <ul class="flex flex-wrap gap-2">
             <li v-for="section in sections" :key="section.id">
