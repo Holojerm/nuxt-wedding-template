@@ -32,7 +32,7 @@ rule there is scoped to a `data-wedding-*` attribute on `<html>`, which only
    numbering, not illustrations (R11, R12).
 6. **Quiet by default.** No ads, no countdown animations, no autoplaying music, no parallax. The
    only motion is NuxtUI's own (focus, hover and the menu sliding in, R9) and the `reel` layout's
-   photos, which a couple chooses, drift slowly and pause at a tap. All of it stops under
+   band of photos, which a couple chooses, drifts slowly and pauses at a tap. All of it stops under
    `prefers-reduced-motion`.
 
 ---
@@ -108,28 +108,45 @@ as tall as most faces' capitals. In the header it is fitted to the room the butt
 
 ### Layout
 
-Every layout says the same things in the same order at the top of the home page: names,
-invitation line, date and place, countdown, reply. `formal` centres them like an invitation,
-`relaxed` sets them beside the first photo, `spare` hangs them from the left, `lush` sets them on a
-field of the accent, and `reel` puts them on a panel of paper with the couple's photos drifting
-behind it.
+Every layout says the same things at the top of the home page: names, invitation line, date and
+place, countdown, reply. They come in that order in every layout but `reel`, which says the
+invitation line first, on its photos, and the rest in that order beneath; in all of them the date,
+place and reply follow the names, so a guest always finds them in the same place. `formal` centres
+them like an invitation, `relaxed` sets them beside the first photo, `spare` hangs them from the
+left, `lush` sets them on a field of the accent, and `reel` opens on a band of the couple's photos
+with the invitation line written across it.
 
 `reel` rules:
 
+- **The band:** one row of photos from edge to edge, under the header, `clamp(17rem, 52svh,
+  38rem)` tall (about half the first screen on a phone or a computer). The photos stand side by
+  side at the band's height with nothing between or around them, and are cut off at both edges
+  of the screen as they pass. The look's frame dresses the plates below, never the band.
+- **The line:** the `tagline`, in the display face, white, centred straight on the photos. No
+  panel or box: the whole band is darkened evenly by 50% black, so white over the brightest photo
+  is still 3.9:1, past the 3:1 large type needs, and a soft shadow lifts it further. It is set as
+  large as two lines of it allow, between `text-2xl` (`text-3xl` from 40rem) and `text-6xl`
+  (`text-8xl`), balanced over the lines it takes; a long line wraps and gets smaller. The couple
+  edits it in place like any stored text.
+- **Beneath:** the names (the `h1`, one line where they fit, at `text-5xl`, `text-6xl` from
+  40rem), date and place, countdown and reply, centred and compact, so the band and the RSVP
+  button share the first screen. No ornament or label.
 - **Which photos:** those marked `reel: true`, or every home page photo when none is. Marked
   photos (a photo booth strip, say) are kept off the venue plates while the layout is `reel`, so
-  the reel is where they are shown properly and its first pass carries their alt text; unmarked
-  ones are still plates below, which carry it, and the reel is hidden from screen readers.
-  Repeats are always hidden. With no photo at all the top is drawn as `formal`.
-- **Readable over any photo:** every word sits on the panel, which is the paper itself, opaque, so
-  the palette's measured pairs hold whatever the photos are. No scrim, no text on a photo.
-- **Motion:** CSS only. One pass is the photos repeated to at least ten tiles, drawn twice, and
-  the track slides by half its width, left to right, 7 s a tile, so the loop has no seam and no
-  script runs it. A visible "Pause photos" button stops it (WCAG 2.2.2). Under
-  `prefers-reduced-motion` it is a still row and the button is gone; in print the photos are.
-- **Shape:** each tile is a 4:5 box sized before its photo arrives (no layout shift); the photo is
-  cropped to it with `object-fit: cover`, never stretched, so tall booth strips and small squares
-  both fill it. The look's frame dresses the tiles: `print` lays them out as tilted prints.
+  the band is where they are shown properly and its first pass carries their alt text; unmarked
+  ones are still plates below, which carry it, and the band is hidden from screen readers.
+  Repeats are always hidden. One photo fills the band and stands still. With no photo at all the
+  top is drawn as `formal`.
+- **Motion:** CSS only. One pass is the photos repeated to at least twelve tiles, each at least a
+  tenth of the window wide, so a pass is wider than any window; it is drawn twice, and the track
+  slides by half its width, left to right, a band height every 9 s (about 50px a second), so the
+  loop has no seam and no script runs it. A small pause button in the band's lower right corner
+  stops it (WCAG 2.2.2). Under `prefers-reduced-motion` it is a still row and the button is gone.
+  In print the photos and the darkening are gone and the line is printed as words.
+- **Shape:** each tile keeps its photo's own shape, held between 3:4 and 3:2, and is sized before
+  the photo arrives (no layout shift); the photo is cropped to it with `object-fit: cover`, never
+  stretched, so a tall booth strip shows its middle. The first four load at once, as the band is
+  the first thing on the page; the rest are lazy.
 - Below the top the page is `formal`.
 
 ### Presets
@@ -142,9 +159,10 @@ Three finished looks, exported as `PRESET_LOOKS`.
   board. Jost is in the Futura family, contemporary with the building.
 - **`letterpress`**: `ink-blue`, `stationery`, no ornament, `mat`, `formal`. For a wedding whose
   venue isn't chosen yet, or doesn't suggest a palette: cream card stock, ink blue, sage.
-- **`keepsake`**: `ink-blue`, `handwritten`, no ornament, `print`, `reel`. The names written by
-  hand on a card, with the couple's photos drifting past behind it as tilted prints, like a photo
-  booth strip laid out on a table. The sample wedding uses it.
+- **`keepsake`**: `ink-blue`, `handwritten`, no ornament, `print`, `reel`. A band of the couple's
+  photos drifting past like a photo booth strip, with the invitation written across it by hand,
+  the names written beneath, and the venue photos below as slightly tilted prints. The sample
+  wedding uses it.
 
 Their palettes are hand-tuned OKLCH ramps rather than derived ones:
 
@@ -287,8 +305,8 @@ of it:
   (`useStepFocus()`), and `NuxtRouteAnnouncer` in the layout reads out each page's title.
 - No page scrolls sideways at 320px, whatever the couple's names or venue: their names and
   the venue are set smaller to fit (`wedding-names`, `wedding-fit`), and any other long word breaks.
-- Nothing moves on its own except the `reel` layout's photos, which pause at a tap and never
-  move under `prefers-reduced-motion`.
+- Nothing moves on its own except the `reel` layout's band of photos, which pauses at a tap and never
+  moves under `prefers-reduced-motion`.
 - A guest never sees a raw error. `guestErrorMessage()` passes on a sentence the API wrote for
   them and replaces everything else.
 - After submitting, the page reads every answer back so mistakes are caught before the day
@@ -317,8 +335,8 @@ of it:
   template serves the masters as they are until you switch `image.provider` to `cloudflare` in
   `nuxt.config.ts`. The first plate is
   lazy-loaded like the rest, since it sits below the fold.
-- **Reel photos** (`reel`) drift behind the names in the `reel` layout (Looks › Layout). Lazy,
-  sized and cropped to a 4:5 tile; any shape works.
+- **Reel photos** (`reel`) drift across the band at the top in the `reel` layout (Looks ›
+  Layout), at the band's height and cropped to a shape between 3:4 and 3:2; any shape works.
 - **Place photos** (`guideOnly`) illustrate a place on the Nearby or Travel page: a square
   thumbnail, cropped to its center, beside the place's name. The same sources and credit rules apply, with captions
   and credits listed once at the foot of the page instead of under each thumbnail.

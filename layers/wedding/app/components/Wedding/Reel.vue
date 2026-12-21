@@ -1,67 +1,74 @@
 <script setup lang="ts">
 import type { WeddingPhoto } from '../../../shared/utils/wedding-types'
 
-// The `reel` layout's photos, in two rows drifting left to right behind the
-// names. DESIGN.md › Looks › Layout. The photos are repeated until one copy is
-// wider than any screen, then drawn twice, so sliding the track by exactly one
-// copy (wedding.css, `wedding-reel`) joins up seamlessly. It moves by CSS alone;
-// the button only pauses it (WCAG 2.2.2), and it stands still under reduced motion.
+// The `reel` layout's band: one edge-to-edge row of photos drifting left to
+// right, with the slot (the invitation line) laid straight on them. DESIGN.md ›
+// Looks › Layout. The photos are repeated until one copy outruns any screen, then
+// drawn twice, so sliding the row by exactly one copy (wedding.css,
+// `wedding-reel`) joins up seamlessly. It moves by CSS alone; the button only
+// pauses it (WCAG 2.2.2), and it stands still under reduced motion. One photo
+// stands still across the whole band.
 //
 // `described`: the photos appear nowhere else on the page, so the first copy
 // carries their alt text. Otherwise the plates below do, and the row is hidden
 // from screen readers. Repeats are always hidden.
 const props = defineProps<{ photos: WeddingPhoto[]; described: boolean }>()
 
-/** Tiles in one copy: at least this many, so the rows outrun a wide screen. */
-const MIN_TILES = 12
-// Even, so a copy fills whole columns of two and the second copy lines up with the first.
-const copies = computed(() => {
-  const n = Math.ceil(MIN_TILES / props.photos.length)
-  return (n * props.photos.length) % 2 ? n + 1 : n
-})
-const copy = computed(() => Array.from({ length: copies.value }, () => props.photos).flat())
-const tiles = computed(() => [...copy.value, ...copy.value])
+// Each tile's shape is known before its photo loads, so nothing shifts.
+const pass = computed(() => reelPass(props.photos))
+const moving = computed(() => pass.value.moving)
+const tiles = computed(() =>
+  moving.value ? [...pass.value.tiles, ...pass.value.tiles] : pass.value.tiles,
+)
 const told = (i: number) => props.described && i < props.photos.length
 
 const paused = ref(false)
 </script>
 
 <template>
-  <div class="wedding-reel-photos absolute inset-0" :data-paused="paused || undefined">
+  <div
+    class="wedding-reel relative isolate overflow-hidden"
+    :data-paused="paused || undefined"
+    :data-still="moving ? undefined : true"
+  >
     <ul
-      class="wedding-reel-track h-full w-max"
-      :style="{ '--wedding-reel-tiles': copy.length }"
+      class="wedding-reel-track"
+      :style="{ '--wedding-reel-span': pass.span }"
       :aria-hidden="described ? undefined : 'true'"
       :aria-label="described ? 'Photos' : undefined"
     >
       <li
-        v-for="(photo, i) in tiles"
+        v-for="({ photo, shape }, i) in tiles"
         :key="i"
         class="wedding-reel-tile"
+        :style="moving ? { aspectRatio: shape } : undefined"
         :aria-hidden="told(i) ? undefined : 'true'"
       >
         <NuxtImg
           :src="photo.src"
           :width="photo.width"
           :height="photo.height"
-          sizes="lg:60vw xl:45vw xxl:30vw 3xl:480px"
+          :sizes="moving ? 'lg:50vw xl:40vw xxl:30vw 3xl:640px' : '100vw'"
           format="auto"
           :alt="told(i) ? photo.alt : ''"
-          loading="lazy"
+          :loading="i < 4 ? 'eager' : 'lazy'"
           decoding="async"
           class="size-full object-cover"
         />
       </li>
     </ul>
+    <div class="wedding-reel-line">
+      <slot />
+    </div>
+    <UButton
+      v-if="moving"
+      class="wedding-reel-pause min-touch absolute right-3 bottom-3 z-20 justify-center sm:right-5 sm:bottom-5"
+      color="neutral"
+      variant="outline"
+      size="sm"
+      :icon="paused ? 'i-lucide-play' : 'i-lucide-pause'"
+      :aria-label="paused ? 'Play photos' : 'Pause photos'"
+      @click="paused = !paused"
+    />
   </div>
-  <UButton
-    class="wedding-reel-pause min-touch absolute top-3 right-3 z-20 shadow-sm sm:top-6 sm:right-6"
-    color="neutral"
-    variant="outline"
-    size="lg"
-    :icon="paused ? 'i-lucide-play' : 'i-lucide-pause'"
-    @click="paused = !paused"
-  >
-    {{ paused ? 'Play photos' : 'Pause photos' }}
-  </UButton>
 </template>

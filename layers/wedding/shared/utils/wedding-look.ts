@@ -94,7 +94,7 @@ export const LOOK_CHOICES = {
       'Names at the left joined by an ampersand, with the first photo beside them, rounded cards, labels in ordinary sentence case.',
     spare: 'Very large names at the left, wide empty space, no tinted boxes: lines only.',
     lush: 'The top and the foot of the page are filled with the accent color and the first photo overlaps the edge. Centered, framed cards.',
-    reel: 'The couple’s photos (the ones marked for it, or else every home page photo) drift slowly left to right in an endless row behind the names, which sit centered on a panel of paper. A button pauses them, and they stand still for anyone whose phone asks for less motion. Without photos it is the formal layout.',
+    reel: 'A band of the couple’s photos (the ones marked for it, or else every home page photo) across the top of the home page, edge to edge and about half the screen tall, drifting slowly left to right in an endless row. The invitation line is written large in white straight across them, and the names, date and RSVP sit centered beneath. A button pauses the photos, and they stand still for anyone whose phone asks for less motion; a single photo fills the band and stays still. Without photos it is the formal layout.',
   },
 } as const satisfies {
   palette: Record<Extract<WeddingPalette, string>, string>
