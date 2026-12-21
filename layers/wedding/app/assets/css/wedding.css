@@ -859,6 +859,99 @@
   font-size: var(--text-lg);
   letter-spacing: 0.16em;
 }
+/* What, When and Where, under the band: centred columns, one above the other on a phone.
+ * A picture's height limit sets its width, by its own shape (HomeRow.vue), so nothing is
+ * cropped and the space is held before it loads. */
+.wedding-home-row {
+  --wedding-picture-tall: 10rem;
+  display: grid;
+  justify-items: center;
+  gap: 3rem;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 3rem 1.5rem 0;
+  text-align: center;
+}
+.wedding-home-row-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+.wedding-home-row-picture {
+  width: min(100%, calc(var(--wedding-picture-share) * var(--wedding-picture-tall)));
+  margin-bottom: 0.5rem;
+}
+.wedding-home-row-word {
+  font-size: var(--text-5xl);
+  line-height: 1.25;
+}
+.wedding-home-row-label {
+  margin-top: 0.375rem;
+  font-size: var(--text-sm);
+  letter-spacing: 0.16em;
+  text-wrap: balance;
+}
+.wedding-home-row-line {
+  margin-top: 0.25rem;
+  font-size: var(--text-lg);
+  text-wrap: balance;
+}
+.wedding-home-row-credit {
+  margin-top: 0.5rem;
+}
+/* Side by side, and on paper whatever its width: the pictures stand on one line, and so
+ * do the words under them, however tall each picture is. Where there is no subgrid the
+ * first row takes the slack, which lines up all but a label that wraps. */
+@media (width >= 48rem), print {
+  .wedding-home-row {
+    --wedding-picture-tall: 13rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+    gap: 0 2rem;
+  }
+  .wedding-home-row-column {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: 1fr auto auto auto auto;
+    grid-template-rows: subgrid;
+    place-items: start center;
+  }
+  .wedding-home-row-picture {
+    grid-row: 1;
+    align-self: end;
+  }
+  .wedding-home-row-word {
+    grid-row: 2;
+  }
+  .wedding-home-row-label {
+    grid-row: 3;
+  }
+  .wedding-home-row-line {
+    grid-row: 4;
+  }
+  .wedding-home-row-credit {
+    grid-row: 5;
+  }
+}
+@media print {
+  .wedding-home-row {
+    --wedding-picture-tall: 8rem;
+    break-inside: avoid;
+  }
+}
+/* Baskerville's capitals are broad, as in the tabs, and beside the script its "&" takes
+ * the script's shape, sized for running text. */
+:root[data-wedding-type='engraved'] .wedding-home-row-label {
+  font-size: 0.8125rem;
+}
+:root[data-wedding-type='engraved'] .wedding-body-and {
+  font-family: 'Wedding Ampersand', 'Libre Baskerville', ui-serif, Georgia, serif;
+  font-size: 1.2em;
+  line-height: 1;
+  /* Its lean reaches into the space after it. */
+  margin-inline-end: 0.1em;
+}
 /* Details is one centred column with no boxes, so a card in it is words on the paper. */
 .wedding-invitation .wedding-card {
   align-items: center;
