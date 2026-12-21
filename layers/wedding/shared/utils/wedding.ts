@@ -51,12 +51,17 @@ export function sharePhotoSrc(wedding: Pick<WeddingConfig, 'photos' | 'shareImag
   return wedding.shareImage ?? (photographs(wedding)[0] ?? drawingPhotos(wedding)[0])?.src
 }
 
+/** Whether the look opens the home page on the band of photos. */
+const hasReel = (wedding: Pick<WeddingConfig, 'look'>): boolean =>
+  wedding.look.layout === 'reel' || wedding.look.layout === 'cover'
+
 /**
- * The photos the `reel` layout scrolls across its band: those marked `reel`, or every home page
- * photograph when none is. Never a drawing. Empty for any other layout, and then the reel is drawn as `formal`.
+ * The photos the `reel` and `cover` layouts scroll across their band: those marked `reel`, or every
+ * home page photograph when none is. Never a drawing. Empty for any other layout. With none to show,
+ * `reel` is drawn as `formal`, and `cover` writes its line on the paper.
  */
 export function reelPhotos(wedding: Pick<WeddingConfig, 'photos' | 'look'>): WeddingPhoto[] {
-  if (wedding.look.layout !== 'reel') return []
+  if (!hasReel(wedding)) return []
   const home = photographs(wedding)
   const marked = home.filter((photo) => photo.reel)
   return marked.length ? marked : home
@@ -88,13 +93,21 @@ export function reelPass(photos: WeddingPhoto[]): {
   return { tiles, span, moving }
 }
 
-/** The home page photographs set as plates under "The venue": none twice, and none only for the reel. */
+/** The photographs set as plates under "The venue", on the home page or on Details: none twice, and none only for the reel. */
 export function platePhotos(wedding: WeddingConfig): WeddingPhoto[] {
-  const reel = wedding.look.layout === 'reel'
+  const reel = hasReel(wedding)
   return photographs(wedding)
     .filter((photo) => !(reel && photo.reel))
     .slice(heroPhoto(wedding) ? 1 : 0)
 }
+
+/** The page that holds the schedule: `cover` has one Details page for it and the venue. */
+export const schedulePage = (
+  wedding: Pick<WeddingConfig, 'look'>,
+): { label: string; path: '/details' | '/schedule' } =>
+  wedding.look.layout === 'cover'
+    ? { label: 'Details', path: '/details' }
+    : { label: 'Schedule', path: '/schedule' }
 
 /** "at the Phipps Conservatory", but "at The Frick" rather than "at the The Frick". */
 export const atVenue = (name: string): string =>

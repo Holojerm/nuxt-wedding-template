@@ -18,6 +18,8 @@ const reel = computed(() => reelPhotos(props.wedding))
 // A reel with nothing to show is drawn as the invitation it otherwise sits on.
 const layout = computed(() => {
   const chosen = props.wedding.look.layout
+  // `cover` has a top of its own (Cover.vue) and never comes here.
+  if (chosen === 'cover') return 'formal'
   return chosen === 'reel' && !reel.value.length ? 'formal' : chosen
 })
 const photo = computed(() => heroPhoto(props.wedding))

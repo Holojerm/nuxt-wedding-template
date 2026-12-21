@@ -20,7 +20,7 @@ rule there is scoped to a `data-wedding-*` attribute on `<html>`, which only
 1. **Logistics first, romance second.** Every page answers a guest's question: when, where, what
    to wear, how to reply, where to sleep. Decoration never sits between a guest and those answers
    (R8).
-2. **Editorial, not template.** A strong serif display face, a plain sans for details, generous
+2. **Editorial, not template.** A strong serif display face, a plain face for details, generous
    white space, one voice. No script fonts, no stock florals, no confetti (R10). A look may carry
    one ornament, drawn by the engine in one color.
 3. **Built for the oldest guest on the smallest phone.** 18px body, 44px+ targets, big two-choice
@@ -31,9 +31,9 @@ rule there is scoped to a `data-wedding-*` attribute on `<html>`, which only
 5. **The venue is the motif.** Each preset borrows from its real venue, lightly. Labels and
    numbering, not illustrations (R11, R12).
 6. **Quiet by default.** No ads, no countdown animations, no autoplaying music, no parallax. The
-   only motion is NuxtUI's own (focus, hover and the menu sliding in, R9) and the `reel` layout's
-   band of photos, which a couple chooses, drifts slowly and pauses at a tap. All of it stops under
-   `prefers-reduced-motion`.
+   only motion is NuxtUI's own (focus, hover and the menu sliding in, R9) and the `reel` and `cover`
+   layouts' band of photos, which a couple chooses, drifts slowly and pauses at a tap. All of it
+   stops under `prefers-reduced-motion`.
 
 ---
 
@@ -47,10 +47,10 @@ printed back as hex, and the rest are keys.
 | Choice | Options | Where it is drawn |
 | --- | --- | --- |
 | `palette` | `brick`, `ink-blue`, or four hex colors | `wedding.css` for the named two, `lookCss()` for the rest |
-| `type` | `bookish` `stationery` `italic` `marquee` `poster` `plain` `handwritten` | `wedding.css` › Type |
+| `type` | `bookish` `stationery` `italic` `marquee` `poster` `plain` `handwritten` `engraved` | `wedding.css` › Type |
 | `ornament` | `none` `rules` `sprig` `deco` `scallop` `stars` `waves` | `components/Wedding/Ornament.vue` |
 | `frame` | `mat` `plain` `arch` `print` | `wedding.css` › Photo frames |
-| `layout` | `formal` `relaxed` `spare` `lush` `reel` | `components/Wedding/Hero.vue`, `Reel.vue` and `wedding.css` › Layout |
+| `layout` | `formal` `relaxed` `spare` `lush` `reel` `cover` | `components/Wedding/Hero.vue`, `Reel.vue`, `Cover.vue`, `CoverHeader.vue` and `wedding.css` › Layout |
 
 Five well-made choices beat twenty knobs. Corners come with the type, card tints with the trim,
 and spacing with the layout, so there is no radius, opacity or padding to get wrong. Before adding
@@ -78,8 +78,8 @@ Dark paper is allowed. Those pages set `color-scheme: dark` and print dark on wh
 
 ### Type
 
-Seven voices cut from five families (Cormorant Garamond, Jost, Fraunces, Figtree, Pinyon Script),
-and one character of a sixth, EB Garamond's "&".
+Eight voices cut from six families (Cormorant Garamond, Jost, Fraunces, Figtree, Pinyon Script,
+Libre Baskerville), and one character of a seventh, EB Garamond's "&".
 Each family adds about 12 KB of `@font-face` rules to every page of every wedding, so a new one has
 to earn its place over another cut of these. Pinyon Script earned it: no cut of the others reads as
 a script, and couples ask for one. It is Nicole Fally's, under the SIL Open Font License 1.1, and
@@ -96,8 +96,9 @@ adds 1.3 KB of rules and a file under 1 KB, fetched only where that "&" is drawn
 | `poster` | Fraunces 700, tracked −0.03em | Figtree | 0.75rem |
 | `plain` | Figtree 500, tracked −0.035em | Figtree | 0.25rem |
 | `handwritten` | Pinyon Script 400, leading 1.3; "&" in EB Garamond 400 | Figtree | 0.5rem |
+| `engraved` | as `handwritten` | Libre Baskerville | 0.5rem |
 
-The last five set their own display sizes. In every voice the couple's longest name caps the size of
+The last six set their own display sizes. In every voice the couple's longest name caps the size of
 the names, so "Christopher" fits a phone, and section headings do the same for a venue's name.
 
 `handwritten` is a display face only: the names, `h1`–`h3`, `.wedding-display` and the wordmark.
@@ -112,6 +113,15 @@ so no title is larger than that until 64rem, where it has a line to itself; none
 where the hairlines break up. Over the `reel` band the photos are darkened by 60% rather than 50%,
 for the hairlines. The value keeps its name, `handwritten`, as sites store it.
 
+`engraved` is the same script with Libre Baskerville for everything else: a printed invitation, where
+`handwritten` with its plain sans is a note. A couple asked for the face by name, for their tabs in
+small, spaced capitals, and that is why it is here; Cormorant Garamond's capitals are too thin at that
+size and Fraunces is too soft. It sets the labels, dates, buttons and running text as well as the
+tabs, because the script, a serif and a sans on one page read as three systems. Its letters are broad,
+so in the `cover` layout's tabs they are 0.8125rem, tracked 0.12em. In the phone's menu, which is
+those tabs, it takes the place of the script. It is the Libre Baskerville Project's, under the SIL
+Open Font License 1.1.
+
 The "&" that joins the names is not Pinyon's, which reads as a cross with a loop, but EB Garamond's
 upright roman, the classic shape. It is 0.66em, about the height of the script's lowercase, leaned
 22° to its slant about its own baseline so it stays level and centred between two ordinary word
@@ -122,7 +132,7 @@ script: the hero, the header, the footer and the QR sheet (`WeddingNames`). An "
 
 ### Layout
 
-Every layout says the same things at the top of the home page: names, invitation line, date and
+Every layout but `cover` says the same things at the top of the home page: names, invitation line, date and
 place, countdown, reply. They come in that order in every layout but `reel`, which says the
 invitation line first, on its photos, and the rest in that order beneath; in all of them the date,
 place and reply follow the names, so a guest always finds them in the same place. `formal` centres
@@ -151,6 +161,7 @@ with the invitation line written across it.
   photos (a photo booth strip, say) are kept off the venue plates while the layout is `reel`, so
   the band is where they are shown properly and its first pass carries their alt text; unmarked
   ones are still plates below, which carry it, and the band is hidden from screen readers.
+  On the `cover` the plates are on another page, so the band always carries the alt text.
   Repeats are always hidden. One photo fills the band and stands still. With no photo at all the
   top is drawn as `formal`.
 - **Motion:** CSS only. One pass is the photos repeated to at least twelve tiles, each at least a
@@ -164,6 +175,27 @@ with the invitation line written across it.
   stretched, so a tall booth strip shows its middle. The first four load at once, as the band is
   the first thing on the page; the rest are lazy.
 - Below the top the page is `formal`.
+
+`cover` changes three things together, for a couple who want a front door and not a summary:
+
+- **Header:** the names centred on a row of their own, a hairline, and the tabs centred beneath. The
+  names are one step under a page title (`text-4xl`, `text-5xl` from 40rem), on one line wherever
+  that keeps them at 1.5rem or more, else balanced over the lines they need; nothing is clipped. Only
+  the tabs stick (`--ui-header-height` is 3.5rem), so the names scroll away. Below `md` the tabs are
+  a Menu button and RSVP, centred, as six tabs do not fit a phone and a row that scrolls would hide
+  RSVP.
+- **Home page:** the reel's band with the invitation line (47% of the screen rather than 52%, for the
+  taller header), then the date and one RSVP button, or "RSVPs have closed · Email us" after the
+  deadline. Nothing else: no venue, countdown, calendar button, deadline nudge or Today. The names
+  are in the header just above, so the `<h1>` is only for screen readers and for print. The footer is
+  the contact line and the site's links, as its names and date would repeat the page. The band's
+  photos are chosen as for `reel`. With none, the line is written in the ink on the paper, under the
+  look's ornament.
+- **Details** (`/details`) takes the Schedule tab's place and holds what the home page left out: Today
+  on the wedding weekend, the venue with its address, links, drawing and plates, the schedule, the
+  letters card, and last the story, if there is one. A couple with no story gets no empty section.
+  Links at its top jump to each. `/schedule` redirects to it, and in every other layout `/details`
+  redirects to `/schedule`, so no shared link breaks when a couple changes their look either way.
 
 ### Presets
 
@@ -189,7 +221,7 @@ Their palettes are hand-tuned OKLCH ramps rather than derived ones:
 
 ### Examples
 
-Five more, to show the range. Each is one `look` on the sample wedding.
+Six more, to show the range. Each is one `look` on the sample wedding.
 
 | | Palette (paper, ink, accent, trim) | Type | Ornament | Frame | Layout |
 | --- | --- | --- | --- | --- | --- |
@@ -198,6 +230,7 @@ Five more, to show the range. Each is one `look` on the sample wedding.
 | [Seaside](../../docs/looks/seaside.jpg) | `#fdf6ec` `#23333d` `#b5432a` `#6fb0ad` | poster | waves | print | relaxed |
 | [City hall](../../docs/looks/cityhall.jpg) | `#f3f3f1` `#111212` `#1f3fd0` `#8a8d91` | plain | none | plain | spare |
 | [Sunny](../../docs/looks/sunny.jpg) | `#f9d9c9` `#4a1526` `#a11f3f` `#e8963f` | poster | scallop | arch | lush |
+| [Engraved](../../docs/looks/engraved.jpg) | `#f9f4e9` `#2c2621` `#9a4a1e` `#b98f45` | engraved | none | print | cover |
 
 ---
 
@@ -266,6 +299,7 @@ verify. There is no color-mode toggle.
 - Its height is fixed at `--ui-header-height` (4rem, so 72px), which `wedding.css` also uses to
   keep a jump target clear of it. Names over 16 characters are set one step smaller and may take
   two lines; the header never grows.
+  The `cover` layout's header is its own (Looks › Layout).
 - The current page is marked in the nav by a `primary` underline as well as darker text.
 
 ---
@@ -321,7 +355,7 @@ of it:
   (`useStepFocus()`), and `NuxtRouteAnnouncer` in the layout reads out each page's title.
 - No page scrolls sideways at 320px, whatever the couple's names or venue: their names and
   the venue are set smaller to fit (`wedding-names`, `wedding-fit`), and any other long word breaks.
-- Nothing moves on its own except the `reel` layout's band of photos, which pauses at a tap and never
+- Nothing moves on its own except the `reel` and `cover` layouts' band of photos, which pauses at a tap and never
   moves under `prefers-reduced-motion`.
 - A guest never sees a raw error. `guestErrorMessage()` passes on a sentence the API wrote for
   them and replaces everything else.
@@ -351,7 +385,7 @@ of it:
   template serves the masters as they are until you switch `image.provider` to `cloudflare` in
   `nuxt.config.ts`. The first plate is
   lazy-loaded like the rest, since it sits below the fold.
-- **Reel photos** (`reel`) drift across the band at the top in the `reel` layout (Looks ›
+- **Reel photos** (`reel`) drift across the band at the top in the `reel` and `cover` layouts (Looks ›
   Layout), at the band's height and cropped to a shape between 3:4 and 3:2; any shape works.
 - **Drawings** (`drawing`): a line drawing of the venue, dark lines on white or on a transparent
   background. It is set on the paper under the venue's heading, above the plates, the same in

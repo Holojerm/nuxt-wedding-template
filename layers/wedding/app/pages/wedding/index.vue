@@ -1,22 +1,15 @@
 <script setup lang="ts">
 // The landing page answers the four questions guests actually have — when,
 // where, what to wear, how to reply — before anything decorative.
-// research.md › Key takeaways 8.
+// research.md › Key takeaways 8. With the `cover` layout it is only a cover,
+// and the answers are one tap away on Details (details.vue).
 definePageMeta({ layout: 'wedding', colorMode: 'light' })
 
 const wedding = useWedding()
 const url = useWeddingUrl()
-// The layouts that show the first photo at the top, or the reel's, leave the rest to this page.
-const photos = computed(() => platePhotos(wedding))
-// One wide plate, then pairs. With the first photo already up there, an even
-// number is all pairs: a wide one would leave a gap at the end.
-const wide = computed(() =>
-  heroPhoto(wedding) && photos.value.length % 2 === 0 ? null : (photos.value[0] ?? null),
+const venueShown = computed(
+  () => platePhotos(wedding).length > 0 || drawingPhotos(wedding).length > 0,
 )
-const paired = computed(() => (wide.value ? photos.value.slice(1) : photos.value))
-// Set on the paper above the plates, the same in every layout.
-const drawings = computed(() => drawingPhotos(wedding))
-const venueShown = computed(() => photos.value.length > 0 || drawings.value.length > 0)
 
 useSeo({
   title: wedding.title,
@@ -48,7 +41,13 @@ const nudge =
 </script>
 
 <template>
-  <div>
+  <WeddingCover
+    v-if="wedding.look.layout === 'cover'"
+    :wedding="wedding"
+    :date-line="dateLine"
+    :closed="closed"
+  />
+  <div v-else>
     <WeddingToday :wedding="wedding" :now="now" />
 
     <WeddingHero :wedding="wedding" :date-line="dateLine" :closed="closed" :nudge="nudge" />
@@ -110,49 +109,9 @@ const nudge =
       </div>
     </section>
 
-    <section aria-labelledby="story" class="wedding-column mx-auto max-w-2xl px-4 py-20 sm:px-6">
-      <WeddingHeading id="story" :number="1" label="The story" title="How we got here" />
-      <div class="mt-6 flex flex-col gap-4 text-lg leading-relaxed text-default">
-        <p v-for="(paragraph, i) in wedding.story" :key="i">
-          <WeddingStoredText :field="`story[${i}]`" :text="paragraph" linked />
-        </p>
-      </div>
-    </section>
+    <WeddingStory :story="wedding.story" :number="1" class="py-20" />
 
-    <section
-      v-if="venueShown"
-      aria-labelledby="venue"
-      class="mx-auto max-w-(--ui-container) px-4 pb-20 sm:px-6"
-    >
-      <div class="wedding-column-head mx-auto max-w-2xl">
-        <WeddingHeading id="venue" :number="2" label="The venue" :title="wedding.venue.name" />
-        <p v-if="wedding.venue.url" class="mt-3 text-muted">
-          <WeddingOutsideLink :href="wedding.venue.url">About the venue</WeddingOutsideLink>
-        </p>
-      </div>
-      <WeddingDrawing
-        v-for="drawing in drawings"
-        :key="drawing.src"
-        :photo="drawing"
-        class="mt-10"
-      />
-      <div
-        v-if="photos.length"
-        class="wedding-plates flex flex-col gap-12"
-        :class="drawings.length ? 'mt-16' : 'mt-10'"
-      >
-        <WeddingPlate v-if="wide" :photo="wide" :number="1" />
-        <div v-if="paired.length" class="grid items-start gap-12 md:grid-cols-2">
-          <WeddingPlate
-            v-for="(photo, i) in paired"
-            :key="photo.src"
-            :photo="photo"
-            :number="i + (wide ? 2 : 1)"
-            sizes="lg:100vw xl:100vw xxl:50vw 3xl:560px"
-          />
-        </div>
-      </div>
-    </section>
+    <WeddingVenue v-if="venueShown" :wedding="wedding" :number="2" />
 
     <section aria-labelledby="weekend" class="wedding-column mx-auto max-w-2xl px-4 pb-24 sm:px-6">
       <WeddingHeading

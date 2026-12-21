@@ -6,6 +6,7 @@ definePageMeta({ layout: 'wedding', colorMode: 'light' })
 
 const wedding = useWedding()
 const url = useWeddingUrl()
+const schedule = schedulePage(wedding)
 
 const event = useRequestEvent()
 if (event) setResponseStatus(event, 404)
@@ -30,7 +31,9 @@ useSeo({
     </p>
     <div class="wedding-actions mt-10 flex flex-wrap gap-3">
       <UButton :to="url('/')" size="xl">Go to the home page</UButton>
-      <UButton :to="url('/schedule')" size="xl" color="neutral" variant="outline">Schedule</UButton>
+      <UButton :to="url(schedule.path)" size="xl" color="neutral" variant="outline">{{
+        schedule.label
+      }}</UButton>
     </div>
   </section>
 </template>
