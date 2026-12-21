@@ -315,34 +315,25 @@
   line-height: 1.2;
 }
 /* The header is 4rem tall and clips at two lines, and Pinyon needs a 1.4 leading
- * to keep its capitals' flourishes inside the clip: so a title is set at most
- * 1.375rem when it may take two lines (a long one, or on a phone), and a long
- * first name is fitted to the room the buttons leave rather than broken. Below
- * 1.25rem the hairlines break up, so it never goes smaller. */
+ * to keep its capitals' flourishes inside the clip, so two lines fit only up to
+ * 1.375rem. Any title may take two beside the buttons of a phone or the links of a
+ * tablet, whatever its length (an M is twice an l), so none is larger until 64rem.
+ * A long first name is fitted to the room rather than broken, and below 1.25rem
+ * the hairlines break up, so it never goes smaller. */
 :root[data-wedding-type='handwritten'] header .wedding-display {
-  font-size: max(
+  font-size: clamp(
     1.25rem,
-    min(var(--text-2xl), calc((100vw - 12rem) / (var(--wedding-longest) * var(--wedding-em))))
+    calc((100vw - 12rem) / (var(--wedding-longest) * var(--wedding-em))),
+    1.375rem
   );
   line-height: 1.4;
   /* Room inside the clip for the J's swash. */
   padding-inline-start: 0.15em;
 }
-:root[data-wedding-type='handwritten'] header .wedding-wordmark {
-  font-size: max(
-    1.25rem,
-    min(1.375rem, calc((100vw - 12rem) / (var(--wedding-longest) * var(--wedding-em))))
-  );
-}
-@media (width >= 48rem) {
+@media (width >= 64rem) {
   :root[data-wedding-type='handwritten'] header .wedding-display {
     font-size: var(--text-3xl);
   }
-  :root[data-wedding-type='handwritten'] header .wedding-wordmark {
-    font-size: 1.375rem;
-  }
-}
-@media (width >= 64rem) {
   :root[data-wedding-type='handwritten'] header .wedding-wordmark {
     font-size: var(--text-2xl);
   }
