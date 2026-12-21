@@ -188,12 +188,19 @@ with the invitation line written across it.
   a Menu button and RSVP, centred, as six tabs do not fit a phone and a row that scrolls would hide
   RSVP.
 - **Home page:** the reel's band with the invitation line (47% of the screen rather than 52%, for the
-  taller header), then the date, or What, When and Where (below) in its place, and one RSVP button, or
+  taller header), then the announcement, if there is one (below), then the date, or What, When and Where (below) in its place, and one RSVP button, or
   "RSVPs have closed · Email us" after the deadline. Nothing else: no venue, countdown, calendar button, deadline nudge or Today. The names
   are in the header just above, so the `<h1>` is only for screen readers and for print. The footer is
   the contact line and the site's links, as its names and date would repeat the page. The band's
   photos are chosen as for `reel`. With none, the line is written in the ink on the paper, under the
   look's ornament.
+- **The announcement:** `announcement`, an optional second line such as "Save the date!", centred
+  between the band (or the line on the paper) and the date or row, in the display face and the accent.
+  It is `text-4xl`, `text-6xl` from 40rem, and a long one shrinks as the invitation line does, to
+  `text-2xl` (`text-3xl`) at least. It stands 2.5rem under the band (3.25rem from 40rem), and what
+  follows keeps its own space. Without one there is nothing and no gap: it is never filled in for a
+  couple. It prints, and is edited in place like any stored text. Only this layout has it, as the
+  others already say more under the photos.
 - **What, When and Where** (`WeddingHomeRow`): three columns under the band, each a picture the couple
   gave it (Imagery › Row pictures), its word in the display face and the accent at `text-5xl`, a line in
   small spaced capitals and a line in the running face at `text-lg`. It shows as soon as one word has a

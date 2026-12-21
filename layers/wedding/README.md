@@ -62,6 +62,10 @@ one picture, large, above the venue's name: the photo with `tab: 'details'`, els
 else the first venue plate. Other plates are not shown in this layout, so give them a tab of their
 own or let them scroll in the band. With no photos the line is written on the paper.
 
+`announcement` is an optional second line for that home page: a few words such as "Save the date!",
+written under the band in the display face and the accent color. Leave it out and nothing is shown;
+the other layouts ignore it.
+
 A line drawing of the venue (dark lines on white or on a transparent background, a PNG for the
 latter) goes in `photos` with `drawing: true`. It is set without a frame under the venue's heading,
 above the plates (in `cover`, above the venue's name), and printed in the look's ink, so it sits on any paper, dark
@@ -189,10 +193,11 @@ event.context.weddingSignInUrl = '/login' // where /manage sends a couple who is
 
 ### Editing in place
 
-The text a couple most often rewords (the tagline, story, event names and descriptions, travel and
-registry intros, hotel and Nearby notes, questions and answers) is drawn by `WeddingStoredText`,
-which is told where it is kept: `tagline`, `story[0]`, `events[1].description`, `faq[2].a`,
-`guide.sections[0].items[3].note`, `travel.hotels[1].note`. By default it renders the words and nothing else. A host that
+The text a couple most often rewords (the tagline, announcement, story, event names and
+descriptions, travel and registry intros, hotel and Nearby notes, questions and answers) is drawn by
+`WeddingStoredText`, which is told where it is kept: `tagline`, `announcement`, `story[0]`,
+`events[1].description`, `faq[2].a`, `guide.sections[0].items[3].note`, `travel.hotels[1].note`. By
+default it renders the words and nothing else. A host that
 lets a couple fix text on the page provides a component to draw it with instead, from its own
 layout:
 
