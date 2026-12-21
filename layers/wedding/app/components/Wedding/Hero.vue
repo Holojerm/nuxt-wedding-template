@@ -2,8 +2,10 @@
 import type { WeddingConfig } from '../../../shared/utils/wedding-types'
 
 // The top of the home page, arranged by the look's layout. Every layout says the
-// same things in the same order — names, invitation line, date and place, reply —
-// so a look never moves the answers a guest came for. DESIGN.md › Looks › Layout.
+// same things — names, invitation line, date and place, reply — and keeps the
+// date, place and reply after the names, so a look never moves the answers a
+// guest came for. `reel` alone says its line first, on the photos above the
+// names. DESIGN.md › Looks › Layout.
 const props = defineProps<{
   wedding: WeddingConfig
   dateLine: string
@@ -32,38 +34,39 @@ const FRAME = {
   lush: 'flex flex-col items-center gap-6 py-20 text-center sm:py-28',
   spare: 'flex flex-col items-start gap-6 py-16 sm:py-32',
   relaxed: 'grid items-center gap-12 py-12 sm:py-20 md:grid-cols-2',
-  // Room above and below the panel, and at its sides on a wide screen, for the photos.
-  reel: 'relative z-10 flex justify-center pt-36 pb-20 sm:py-32',
+  // Beneath the band of photos, compact so the band and the reply share the first screen.
+  reel: 'flex flex-col items-center gap-4 py-10 text-center sm:gap-5 sm:py-14',
 } as const
 const CENTERED = new Set(['formal', 'lush', 'reel'])
 </script>
 
 <template>
   <div>
-    <section
-      :class="{
-        'wedding-field': layout === 'lush',
-        'wedding-reel relative isolate overflow-hidden bg-muted': layout === 'reel',
-      }"
-    >
+    <section :class="{ 'wedding-field': layout === 'lush' }">
+      <WeddingReel v-if="layout === 'reel'" :photos="reel" :described="reelOnly">
+        <p
+          class="wedding-reel-words wedding-display"
+          :style="{ '--wedding-line-chars': Math.max(wedding.tagline.length, 12) }"
+        >
+          <WeddingStoredText field="tagline" :text="wedding.tagline" />
+        </p>
+      </WeddingReel>
       <div
         class="mx-auto max-w-(--ui-container) px-4 sm:px-6"
         :class="[FRAME[layout], { 'pb-40 sm:pb-56': layout === 'lush' && photo }]"
       >
         <div
           :class="
-            layout === 'relaxed'
-              ? 'wedding-names-box flex flex-col items-start gap-6'
-              : layout === 'reel'
-                ? 'wedding-reel-panel wedding-names-box flex w-full max-w-2xl flex-col items-center gap-6 bg-default px-5 py-12 text-center sm:px-12 sm:py-16'
-                : 'contents'
+            layout === 'relaxed' ? 'wedding-names-box flex flex-col items-start gap-6' : 'contents'
           "
         >
-          <WeddingOrnament size="lg" />
-          <WeddingLabel :text="`${wedding.city} · ${wedding.date?.slice(0, 4) ?? ''}`" />
+          <template v-if="layout !== 'reel'">
+            <WeddingOrnament size="lg" />
+            <WeddingLabel :text="`${wedding.city} · ${wedding.date?.slice(0, 4) ?? ''}`" />
+          </template>
 
           <h1
-            v-if="layout === 'relaxed'"
+            v-if="layout === 'relaxed' || layout === 'reel'"
             class="wedding-names text-6xl leading-none text-highlighted"
             :style="{ '--wedding-longest': longest }"
           >
@@ -92,7 +95,7 @@ const CENTERED = new Set(['formal', 'lush', 'reel'])
             {{ wedding.couple.second }}
           </h1>
 
-          <p class="w-full max-w-xl text-lg text-toned">
+          <p v-if="layout !== 'reel'" class="w-full max-w-xl text-lg text-toned">
             <WeddingStoredText field="tagline" :text="wedding.tagline" />
           </p>
           <p class="wedding-caps text-sm uppercase tracking-widest text-highlighted">
@@ -143,7 +146,6 @@ const CENTERED = new Set(['formal', 'lush', 'reel'])
           sizes="lg:100vw xl:100vw xxl:50vw 3xl:560px"
         />
       </div>
-      <WeddingReel v-if="layout === 'reel'" :photos="reel" :described="reelOnly" />
     </section>
 
     <div

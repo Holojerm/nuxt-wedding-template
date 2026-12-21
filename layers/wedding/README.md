@@ -47,10 +47,13 @@ look: {
 option does: [`DESIGN.md › Looks`](DESIGN.md#looks). A host that stores looks should call
 `lookProblems()` before saving one, and can use `describeLook()` to put it in words.
 
-With `layout: 'reel'` the home page photos drift behind the names. To choose which, give those
-photos `reel: true`: they then scroll in the reel and are left out of the venue plates. With none
-marked, every home page photo scrolls and stays a plate too. Any shape works (a tall photo booth
-strip is cropped to its middle); six is plenty. With no photos the page looks `formal`.
+With `layout: 'reel'` the home page opens on a band of photos drifting left to right, with the
+`tagline` written large across them and the names beneath, so write the tagline as a short line
+to say over photos ("we're getting married"). To choose which photos, give them `reel: true`: they
+then scroll in the band and are left out of the venue plates. With none marked, every home page
+photo scrolls and stays a plate too. Any shape works (a tall photo booth strip is cropped to its
+middle); six is plenty. One photo fills the band and stands still. With no photos the page looks
+`formal`.
 
 ## Admin access
 
