@@ -36,4 +36,14 @@ describe('the type voices', () => {
     expect(ampersand).toContain("unicodeRange: ['U+26']")
     expect(script).toMatch(/^[^}]*global: true/)
   })
+
+  // Otherwise a long announcement on the cover would stay at full size on a phone.
+  it('size the cover’s announcement by its length wherever they size the invitation line', () => {
+    const sized = rules.filter(({ body }) => body.includes('--wedding-line-chars'))
+    expect(sized.length).toBeGreaterThan(0)
+    for (const { selector } of sized) {
+      expect(selector).toContain('.wedding-reel-words')
+      expect(selector).toContain('.wedding-cover-announcement')
+    }
+  })
 })
