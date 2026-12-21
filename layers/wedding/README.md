@@ -81,13 +81,20 @@ the same one. A host that stores photos can check them with `photoTabProblems()`
 has, by the names guests see, with `photoTabs()`.
 
 With `layout: 'cover'`, `homeRow: 'what'`, `'when'` or `'where'` stands a picture over that word in a
-row under the band, in place of the date. One picture is enough for the row to appear, with all three
+row under the band, in place of the date, or on Wedding Details (below). One picture is enough for the row to appear, with all three
 words. The two lines under each word are made from `title`, `date`, the public `events`, `venue.name`
 and `city` (write it "Hudson, New York"), so there is nothing to type. A picture in the row is shown
 nowhere else and cannot also have a `tab`; the other layouts ignore `homeRow`. Any shape works. Give
 line work `drawing: true`, or its dark lines vanish on dark paper. A host that stores photos has
 `photoRowProblems()` to check them and `withPhotoInHomeRow()` to move one, which takes it out of the
 reel and off its tab; `withPhotoTab()` takes it out of the row.
+
+`rowPage: 'details'`, beside `photos`, moves that row from the home page to the top of Wedding Details
+(leave it out, or `'home'`, for the home page). The home page then shows the date again, and Wedding
+Details opens on the row, a line with the address and "About the venue", and the title "Schedule". The
+picture with `tab: 'details'` and the venue's name above the schedule are not shown while the row is
+there; nothing is removed from the config, so taking the setting out brings them back. It does nothing
+until a photo has `homeRow`. `rowPage()` says which page has the row, if there is one.
 
 ## Admin access
 

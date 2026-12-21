@@ -50,7 +50,7 @@ export function drawingPhotos(wedding: Pick<WeddingConfig, 'photos' | 'guide' | 
 
 /**
  * The link preview's picture: the one the couple chose, else the first photograph, else a drawing.
- * One that opens a tab or stands in the home page's row counts, so moving a picture there never
+ * One that opens a tab or stands in the row counts, so moving a picture there never
  * changes the preview.
  */
 export function sharePhotoSrc(wedding: Pick<WeddingConfig, 'photos' | 'shareImage'>): string | undefined {
@@ -158,7 +158,7 @@ export function eventsForHousehold(
 
 /**
  * The photos the home page and "The venue" show: every one that is not a place's, opens no tab and
- * does not stand in the `cover` home page's row.
+ * does not stand in the `cover` layout's row, whichever page that is on.
  */
 export function homePhotos(wedding: Pick<WeddingConfig, 'photos' | 'guide' | 'look'>): WeddingPhoto[] {
   return wedding.photos.filter(

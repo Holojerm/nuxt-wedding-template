@@ -1,4 +1,5 @@
-// A picture in the `cover` home page's What, When and Where row (`WeddingPhoto.homeRow`).
+// A picture in the `cover` layout's What, When and Where row (`WeddingPhoto.homeRow`), and the page
+// that row is on (`WeddingConfig.rowPage`).
 // Pure, and beside wedding-photo-tabs.ts, so a page, a test and a host that stores photos
 // share one rule. The words of the row are in wedding-home-row.ts.
 // DESIGN.md › Imagery › Row pictures.
@@ -10,12 +11,23 @@ export const HOME_ROW_SLOTS = ['what', 'when', 'where'] as const
 
 export type HomeRowSlot = (typeof HOME_ROW_SLOTS)[number]
 
+/** The pages the row can be on. It is on one at a time, so this is one setting and not three marks. */
+export const ROW_PAGES = ['home', 'details'] as const
+
+export type RowPage = (typeof ROW_PAGES)[number]
+
 type Photos = Pick<WeddingConfig, 'photos' | 'look'>
 
 /** The picture in a slot, the first should a config name two. None in a layout without the row. */
 export function homeRowPhoto(wedding: Photos, slot: HomeRowSlot): WeddingPhoto | undefined {
   if (wedding.look.layout !== 'cover') return undefined
   return wedding.photos.find((photo) => photo.homeRow === slot && !photo.guideOnly)
+}
+
+/** The page the row is on, or undefined where there is none: no picture in it, or another layout. */
+export function rowPage(wedding: Photos & Pick<WeddingConfig, 'rowPage'>): RowPage | undefined {
+  if (!HOME_ROW_SLOTS.some((slot) => homeRowPhoto(wedding, slot))) return undefined
+  return wedding.rowPage ?? 'home'
 }
 
 /** Whether a photo stands in the row, and so is shown nowhere else. */

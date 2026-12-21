@@ -201,7 +201,7 @@ with the invitation line written across it.
   follows keeps its own space. Without one there is nothing and no gap: it is never filled in for a
   couple. It prints, and is edited in place like any stored text. Only this layout has it, as the
   others already say more under the photos.
-- **What, When and Where** (`WeddingHomeRow`): three columns under the band, each a picture the couple
+- **What, When and Where** (`WeddingHomeRow`): three columns under the band, or at the top of Details, each a picture the couple
   gave it (Imagery › Row pictures), its word in the display face and the accent at `text-5xl`, a line in
   small spaced capitals and a line in the running face at `text-lg`. It shows as soon as one word has a
   picture; the others keep their word and lines, which reads as a caption either side rather than a gap.
@@ -213,6 +213,10 @@ with the invitation line written across it.
   - **From 48rem** the columns stand side by side, the pictures on one line and the words level under
     them. Below it they are stacked and centred, the pictures at most 10rem tall, a little over one
     phone screen in all. It prints side by side, with smaller pictures.
+  - **It is on one page at a time**, the home page unless the couple move it to Details (`rowPage: 'details'`;
+    Details, below). It is one setting for the row and not a mark on each picture, so its three can never be
+    split between two pages. The home page then has its date line back, as with no row. The setting makes
+    no row by itself: that still takes a picture over one word.
   - In `engraved` its "&"s take the script's shape, at 1.2 times the size of the words around them;
     Baskerville's own is a second kind of "&" beside the names'.
 - **Details** (`/details`; its tab and document title say "Wedding Details") takes the Schedule tab's place and holds what the home page left out, set
@@ -232,6 +236,16 @@ with the invitation line written across it.
      listed here? It will be on your RSVP." It is on every site, because shown only where there are
      private events it would tell the guests who are not invited to them.
   7. The divider and the story, if there is one, then the letters card, both centred too.
+
+  **With What, When and Where on it**, the page opens on that row, as wide as on the home page, in place of
+  2 to 4: Where already names the venue, and a second picture of it would say it twice. Then:
+  - One quiet line, `text-sm` and muted: the address as a map link and "About the venue", if the couple gave
+    them, side by side where they fit. Guests still need the way there.
+  - "Schedule" as a visible `<h2>` in the display face and the ink, `text-4xl`, and 1.1 times `text-5xl` from
+    48rem, so it stands a little over the row's words. The rest is as in 5 to 7.
+  - The `<h1>` is "Wedding Details", only for screen readers, as no name on the page heads all of it.
+  - A picture given the page (`tab: 'details'`) is kept but shown nowhere until the row leaves: it does not
+    turn up on the home page or in the reel.
 
   `/schedule` redirects to it, and in every other layout `/details` redirects to `/schedule`, so no
   shared link breaks when a couple changes their look either way.
@@ -456,12 +470,15 @@ of it:
     the two columns stay even.
   - It is shown there and nowhere else: not on the home page, not under "The venue", and not in the
     reel, whatever else it is marked. The link preview does not change.
+  - While What, When and Where lead `cover`'s Details, the picture given that page is not shown (Looks ›
+    Layout).
   - `details` is the page with the schedule, so it is Schedule in every layout but `cover`, and a
     picture stays put when the couple change their look.
   - No picture is lost to a mistake: if the tab does not exist (Nearby with no guide) or another
     picture already opens it, it stays on the home page.
   - It prints, up to 12rem tall, as the venue's pictures do.
-- **Row pictures** (`homeRow`): a picture over What, When or Where on the `cover` home page, one a word.
+- **Row pictures** (`homeRow`): a picture over What, When or Where in the `cover` layout, one a word, on
+  whichever page the row is.
   - Never cropped, and no frame, tilt or shadow in any look. At most 13rem tall, 10rem on a phone, and a
     wide one lower, so a portrait, a square and a landscape cover about as much paper; all three stand
     on the same line.

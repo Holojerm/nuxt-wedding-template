@@ -4,13 +4,19 @@ import type { WeddingConfig } from '../../../shared/utils/wedding-types'
 // The public events of the `cover` layout's Details page, each day named once.
 // The line at the end is on every site, private events or not: shown only where
 // there are some, it would tell the guests who are not invited to them.
-const props = defineProps<{ wedding: WeddingConfig }>()
+// `titled` prints the heading, which is otherwise only for screen readers.
+const props = defineProps<{ wedding: WeddingConfig; titled?: boolean }>()
 const days = computed(() => scheduleDays(props.wedding))
 </script>
 
 <template>
   <section aria-labelledby="weekend">
-    <h2 id="weekend" class="sr-only">Schedule</h2>
+    <h2
+      id="weekend"
+      :class="titled ? 'wedding-schedule-title mb-8 text-highlighted' : 'sr-only'"
+    >
+      Schedule
+    </h2>
     <div class="flex flex-col gap-14">
       <div
         v-for="day in days"

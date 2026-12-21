@@ -873,9 +873,9 @@
   font-size: var(--text-lg);
   letter-spacing: 0.16em;
 }
-/* What, When and Where, under the band: centred columns, one above the other on a phone.
- * A picture's height limit sets its width, by its own shape (HomeRow.vue), so nothing is
- * cropped and the space is held before it loads. */
+/* What, When and Where, under the band or at the top of Details: centred columns, one above
+ * the other on a phone. A picture's height limit sets its width, by its own shape
+ * (HomeRow.vue), so nothing is cropped and the space is held before it loads. */
 .wedding-home-row {
   --wedding-picture-tall: 10rem;
   display: grid;
@@ -965,6 +965,16 @@
   line-height: 1;
   /* Its lean reaches into the space after it. */
   margin-inline-end: 0.1em;
+}
+/* "Schedule" under What, When and Where on Details. Those are the page's opening, so from
+ * where they stand side by side it is a little larger than they are, as it heads the rest. */
+.wedding-schedule-title {
+  font-size: var(--text-4xl);
+}
+@media (width >= 48rem), print {
+  .wedding-schedule-title {
+    font-size: calc(var(--text-5xl) * 1.1);
+  }
 }
 /* Details is one centred column with no boxes, so a card in it is words on the paper. */
 .wedding-invitation .wedding-card {

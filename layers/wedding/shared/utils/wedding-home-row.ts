@@ -1,9 +1,9 @@
-// The words of the `cover` home page's What, When and Where row, made from the wedding's facts so
+// The words of the `cover` layout's What, When and Where row, made from the wedding's facts so
 // a couple types nothing for it. Public events only, like wedding-schedule.ts: a guest must not
 // learn here that there is an event they are not at. DESIGN.md › Looks › Layout.
 
 import { formatPlainDate } from './wedding'
-import { HOME_ROW_SLOTS, homeRowPhoto, type HomeRowSlot } from './wedding-photo-row'
+import { HOME_ROW_SLOTS, homeRowPhoto, rowPage, type HomeRowSlot, type RowPage } from './wedding-photo-row'
 import { scheduleDays, scheduleLabel } from './wedding-schedule'
 import type { WeddingConfig, WeddingPhoto } from './wedding-types'
 
@@ -63,17 +63,16 @@ function when(wedding: Pick<WeddingConfig, 'date' | 'events' | 'timeZone'>): { l
   return { label: list.length > MAX_LABEL ? label : list, line }
 }
 
-/** The three columns, as soon as one has a picture. Empty without one, and in every other layout. */
-export function homeRowColumns(wedding: WeddingConfig): HomeRowColumn[] {
+/**
+ * The three columns on the page the row is on, as soon as one has a picture. Empty without one, on
+ * the other page, and in every other layout.
+ */
+export function homeRowColumns(wedding: WeddingConfig, page: RowPage): HomeRowColumn[] {
+  if (rowPage(wedding) !== page) return []
   const words: Record<HomeRowSlot, Pick<HomeRowColumn, 'word' | 'label' | 'line'>> = {
     what: { word: 'What', label: 'The wedding of', line: wedding.title },
     when: { word: 'When', ...when(wedding) },
     where: { word: 'Where', label: wedding.venue.name, line: wedding.city },
   }
-  const columns = HOME_ROW_SLOTS.map((slot) => ({
-    slot,
-    ...words[slot],
-    photo: homeRowPhoto(wedding, slot),
-  }))
-  return columns.some(({ photo }) => photo) ? columns : []
+  return HOME_ROW_SLOTS.map((slot) => ({ slot, ...words[slot], photo: homeRowPhoto(wedding, slot) }))
 }
