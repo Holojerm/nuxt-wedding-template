@@ -27,17 +27,19 @@ export function venueMapsLink({ venue, city }: Pick<WeddingConfig, 'venue' | 'ci
   return bare.test(venue.mapsUrl) ? mapsLink(venue, city) : venue.mapsUrl
 }
 
+/** A place's name in the pieces it is written in ("Elm Hall, Ballroom"), each with its comparison key. */
+export const placeParts = (place: string): { text: string; key: string }[] =>
+  place
+    .split(/[,;:()·–—/]|\s-\s/)
+    .map((part) => ({ text: part.trim(), key: normalizeName(part).replace(/^the /, '') }))
+    .filter(({ key }) => key)
+
 /** True when the event is at the wedding's venue, in a room of it or not ("Elm Hall, Ballroom"). */
 export function isAtVenue(
   event: Pick<WeddingEvent, 'venue'>,
   venue: Pick<WeddingConfig['venue'], 'name'>,
 ): boolean {
-  const key = (place: string) =>
-    `|${place
-      .split(/[,;:()·–—/]|\s-\s/)
-      .map((part) => normalizeName(part).replace(/^the /, ''))
-      .filter(Boolean)
-      .join('|')}|`
+  const key = (place: string) => `|${placeParts(place).map((part) => part.key).join('|')}|`
   const name = key(venue.name)
   return name !== '||' && key(event.venue).includes(name)
 }

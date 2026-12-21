@@ -13,6 +13,8 @@ import {
   longestWord,
   looksLikeEmail,
   normalizeName,
+  numbersSections,
+  openingPhoto,
   rsvpDaysLeft,
   schedulePage,
   parseGuestImport,
@@ -208,7 +210,7 @@ describe('the photos on the home page', () => {
     expect(pass.tiles).toHaveLength(1)
   })
 
-  it('scrolls the same photos on the cover, and leaves the same plates to Details', () => {
+  it('scrolls the same photos on the cover as in the reel', () => {
     for (const photos of [[...venue, ...booth], venue, [], [booth[0]!]]) {
       expect(reelPhotos(looking('cover', photos))).toEqual(reelPhotos(looking('reel', photos)))
       expect(platePhotos(looking('cover', photos))).toEqual(platePhotos(looking('reel', photos)))
@@ -221,6 +223,13 @@ describe('the photos on the home page', () => {
     for (const layout of ['formal', 'relaxed', 'spare', 'lush', 'reel'] as const) {
       expect(schedulePage(looking(layout)).path, layout).toBe('/schedule')
     }
+  })
+
+  it('numbers the sections in every layout but the cover', () => {
+    for (const layout of ['formal', 'relaxed', 'spare', 'lush', 'reel'] as const) {
+      expect(numbersSections(looking(layout)), layout).toBe(true)
+    }
+    expect(numbersSections(looking('cover'))).toBe(false)
   })
 
   it('treats a marked photo as any other in the other layouts', () => {
@@ -285,6 +294,21 @@ describe('a picture that opens a tab', () => {
       const shown = [...platePhotos(w), ...drawingPhotos(w), ...reelPhotos(w), heroPhoto(w)]
       expect(new Set(shown.flatMap((p) => p?.src ?? [])), layout).toEqual(new Set(['/home.jpg']))
     }
+  })
+
+  it('opens the cover’s Details with the picture given it, else a drawing, else a plate', () => {
+    const given = photo('/given.jpg', { tab: 'details' })
+    const inn = photo('/inn.png', { drawing: true })
+    const booth = photo('/booth.jpg', { reel: true })
+    const plate = photo('/plate.jpg')
+    const opens = (photos: WeddingPhoto[]) => openingPhoto(site(photos), 'details')?.src
+    expect(opens([plate, inn, given])).toBe('/given.jpg')
+    expect(opens([plate, inn])).toBe('/inn.png')
+    expect(opens([booth, plate])).toBe('/plate.jpg')
+    expect(opens([booth])).toBeUndefined()
+    // Only there: the other tabs, and the other layouts, open with what they were given.
+    expect(openingPhoto(site([plate, inn]), 'travel')).toBeUndefined()
+    expect(openingPhoto(site([plate, inn], 'formal'), 'details')).toBeUndefined()
   })
 
   it('names the tabs as the site does, and keeps Details through a change of layout', () => {

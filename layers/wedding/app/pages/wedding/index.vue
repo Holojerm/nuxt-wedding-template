@@ -117,7 +117,7 @@ const nudge =
       <WeddingHeading
         id="weekend"
         :number="venueShown ? 3 : 2"
-        label="The weekend"
+        :label="scheduleLabel(wedding)"
         title="Schedule"
       />
       <div class="mt-8 flex flex-col gap-6">

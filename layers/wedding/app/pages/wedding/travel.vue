@@ -26,8 +26,11 @@ const map =
       }
     : null
 
-// A picture makes the first column long, so the venue card then goes under the map, not under it.
-const picture = Boolean(tabPhoto(wedding, 'travel'))
+// In the `cover` layout the title and its picture stand above the columns. In the others the picture
+// makes the first column long, so the venue card then goes under the map, not under it.
+const opening = Boolean(openingPhoto(wedding, 'travel'))
+const wide = opening && wedding.look.layout === 'cover'
+const picture = opening && !wide
 
 const count = (n: number) => `${n} ${n === 1 ? 'place' : 'places'}`
 // Stays come first, right under the map their pins point to.
@@ -44,17 +47,21 @@ const VENUE_MARK =
 </script>
 
 <template>
-  <div class="pt-10 sm:pt-16">
+  <div class="pt-10" :class="{ 'sm:pt-16': !wide }">
+    <WeddingTabHead
+      v-if="wide"
+      wide
+      tab="travel"
+      title="Travel"
+      class="mx-auto max-w-(--ui-container) px-4 pb-6 sm:px-6"
+    />
     <header
       class="mx-auto grid max-w-(--ui-container) gap-8 px-4 pb-10 sm:px-6"
       :class="{ 'lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12': map }"
     >
       <div class="max-w-2xl" :class="{ 'lg:row-span-2': map && picture }">
-        <WeddingOrnament class="mb-5" />
-        <WeddingLabel :text="wedding.city" />
-        <h1 class="mt-3 text-6xl text-highlighted">Travel</h1>
-        <WeddingTabPhoto tab="travel" class="mt-8" />
-        <p v-if="travel.intro" class="mt-4 text-lg text-toned">
+        <WeddingTabHead v-if="!wide" tab="travel" title="Travel" />
+        <p v-if="travel.intro" class="text-lg text-toned" :class="{ 'mt-4': !wide }">
           <WeddingStoredText field="travel.intro" :text="travel.intro" linked />
         </p>
         <nav v-if="sections.length > 1" aria-label="On this page" class="mt-6">
