@@ -483,6 +483,35 @@
   }
 }
 
+/* ── Tab pictures ─────────────────────────────────────────────────────────── */
+/* The picture that opens a tab, centred and never taller than about a quarter of the
+ * screen, so it shares a phone's first one with the page's title and intro. The height sets the width, by
+ * the photo's own shape: nothing is cropped, and the space is held before it loads. */
+.wedding-tab-photo {
+  --wedding-photo-tall: clamp(10rem, 28svh, 18rem);
+}
+:root .wedding-tab-photo :is(.wedding-frame, .wedding-drawing) {
+  width: min(100%, calc(var(--wedding-photo-shape) * var(--wedding-photo-tall)));
+  margin-inline: auto;
+}
+.wedding-tab-photo figcaption {
+  align-items: center;
+  text-align: center;
+}
+/* `spare` hangs everything from the left edge. */
+:root[data-wedding-layout='spare'] .wedding-tab-photo :is(.wedding-frame, .wedding-drawing) {
+  margin-inline: 0;
+}
+:root[data-wedding-layout='spare'] .wedding-tab-photo :is(figure, figcaption) {
+  align-items: flex-start;
+  text-align: start;
+}
+@media print {
+  .wedding-tab-photo {
+    --wedding-photo-tall: 12rem;
+  }
+}
+
 /* ── Layout ───────────────────────────────────────────────────────────────── */
 
 :root[data-wedding-layout] .wedding-names {

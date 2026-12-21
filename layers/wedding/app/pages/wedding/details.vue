@@ -40,6 +40,7 @@ const sections = computed(() => [
           </li>
         </ul>
       </nav>
+      <WeddingTabPhoto tab="details" class="mt-10" />
     </div>
 
     <WeddingVenue :wedding="wedding" :number="1" address />

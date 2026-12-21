@@ -17,6 +17,7 @@ useSeo({
     <p class="mt-4 text-lg text-toned">
       <WeddingStoredText field="registry.intro" :text="wedding.registry.intro" linked />
     </p>
+    <WeddingTabPhoto tab="registry" class="mt-10" />
     <ul v-if="wedding.registry.links.length" class="mt-10 flex flex-col gap-4">
       <li v-for="link in wedding.registry.links" :key="link.url">
         <UButton
