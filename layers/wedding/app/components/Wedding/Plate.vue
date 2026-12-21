@@ -24,7 +24,9 @@ const plate = computed(() =>
 <template>
   <figure class="flex flex-col gap-3">
     <div class="wedding-frame border border-default bg-elevated p-2 sm:p-3">
+      <!-- No onerror: on the server NuxtImg writes an inline one, which a strict CSP blocks. -->
       <NuxtImg
+        :onerror="null"
         :src="photo.src"
         :width="photo.width"
         :height="photo.height"

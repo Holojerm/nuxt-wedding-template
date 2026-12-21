@@ -72,8 +72,10 @@ onBeforeUnmount(() => observer?.disconnect())
         </p>
       </div>
       <!-- `width` is twice the size it is shown at; see Plate.vue for `format`. -->
+      <!-- No onerror: on the server NuxtImg writes an inline one, which a strict CSP blocks. -->
       <NuxtImg
         v-if="photo"
+        :onerror="null"
         :src="photo.src"
         width="288"
         height="288"
