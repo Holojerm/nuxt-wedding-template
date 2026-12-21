@@ -3,6 +3,7 @@
 // SPEC.md › Content model explains the split.
 
 import type { WeddingLook } from './wedding-look'
+import type { HomeRowSlot } from './wedding-photo-row'
 import type { PhotoTab } from './wedding-photo-tabs'
 
 export interface WeddingEvent {
@@ -72,6 +73,12 @@ export interface WeddingPhoto {
    * never joins the reel, whatever else it is marked. One picture a tab. Unset, the home page has it.
    */
   tab?: PhotoTab
+  /**
+   * Stands over this word of the What, When and Where row on the `cover` layout's home page, and is
+   * shown nowhere else. One picture a word, and not one that opens a tab. The row appears once one
+   * word has a picture. Every other layout ignores this and shows the picture in its usual place.
+   */
+  homeRow?: HomeRowSlot
 }
 
 /** Decimal degrees, WGS 84: what every map site shows for a place. */

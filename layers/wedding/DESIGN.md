@@ -188,12 +188,26 @@ with the invitation line written across it.
   a Menu button and RSVP, centred, as six tabs do not fit a phone and a row that scrolls would hide
   RSVP.
 - **Home page:** the reel's band with the invitation line (47% of the screen rather than 52%, for the
-  taller header), then the date and one RSVP button, or "RSVPs have closed · Email us" after the
-  deadline. Nothing else: no venue, countdown, calendar button, deadline nudge or Today. The names
+  taller header), then the date, or What, When and Where (below) in its place, and one RSVP button, or
+  "RSVPs have closed · Email us" after the deadline. Nothing else: no venue, countdown, calendar button, deadline nudge or Today. The names
   are in the header just above, so the `<h1>` is only for screen readers and for print. The footer is
   the contact line and the site's links, as its names and date would repeat the page. The band's
   photos are chosen as for `reel`. With none, the line is written in the ink on the paper, under the
   look's ornament.
+- **What, When and Where** (`WeddingHomeRow`): three columns under the band, each a picture the couple
+  gave it (Imagery › Row pictures), its word in the display face and the accent at `text-5xl`, a line in
+  small spaced capitals and a line in the running face at `text-lg`. It shows as soon as one word has a
+  picture; the others keep their word and lines, which reads as a caption either side rather than a gap.
+  - **The lines come from the site's facts**, so there is nothing to type or to fall out of date. What:
+    "The wedding of" and the names as the header has them. When: the day's public events ("Ceremony &
+    brunch") and the date; for several days "The weekend" or "The celebrations" (`scheduleLabel()`) and
+    "June 11–13, 2027"; and "The day" for one day of more than three events or 40 letters. Where: the
+    venue's name and `city` as it is written, never a town guessed from the address.
+  - **From 48rem** the columns stand side by side, the pictures on one line and the words level under
+    them. Below it they are stacked and centred, the pictures at most 10rem tall, a little over one
+    phone screen in all. It prints side by side, with smaller pictures.
+  - In `engraved` its "&"s take the script's shape, at 1.2 times the size of the words around them;
+    Baskerville's own is a second kind of "&" beside the names'.
 - **Details** (`/details`; its tab and document title say "Wedding Details") takes the Schedule tab's place and holds what the home page left out, set
   down the centre line like the invitation. It opens straight on the venue: no page title, label or
   jump links. In order:
@@ -440,6 +454,16 @@ of it:
   - No picture is lost to a mistake: if the tab does not exist (Nearby with no guide) or another
     picture already opens it, it stays on the home page.
   - It prints, up to 12rem tall, as the venue's pictures do.
+- **Row pictures** (`homeRow`): a picture over What, When or Where on the `cover` home page, one a word.
+  - Never cropped, and no frame, tilt or shadow in any look. At most 13rem tall, 10rem on a phone, and a
+    wide one lower, so a portrait, a square and a landscape cover about as much paper; all three stand
+    on the same line.
+  - A `drawing` is printed in the look's ink as above, so its dark lines turn light on dark paper. A
+    picture not marked as one keeps its own colours, on any paper: mark line work as a drawing.
+  - Its description is the alt text. Its caption is not printed, as the word and its lines are there; a
+    `credit` is, under the lines.
+  - It is shown there and nowhere else, like a tab picture, and cannot be both. The link preview does
+    not change. The other layouts have no row, so there the picture keeps its usual place.
 - **Place photos** (`guideOnly`) illustrate a place on the Nearby or Travel page: a square
   thumbnail, cropped to its center, beside the place's name. The same sources and credit rules apply, with captions
   and credits listed once at the foot of the page instead of under each thumbnail.
