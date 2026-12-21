@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { HomeRowColumn } from '../../../shared/utils/wedding-home-row'
 
-// The `cover` home page's What, When and Where: a picture the couple placed, a word in the
-// display face, and two lines made from the wedding's facts. DESIGN.md › Looks › Layout.
+// The `cover` layout's What, When and Where, on its home page or at the top of Wedding Details: a
+// picture the couple placed, a word in the display face, and two lines made from the wedding's
+// facts. DESIGN.md › Looks › Layout.
 defineProps<{ columns: HomeRowColumn[] }>()
 
 const wedding = useWedding()

@@ -15,6 +15,7 @@ import {
   HOME_ROW_SLOTS,
   homeRowPhoto,
   photoRowProblems,
+  rowPage,
   withPhotoInHomeRow,
 } from '../shared/utils/wedding-photo-row'
 import { tabPhoto, withPhotoTab } from '../shared/utils/wedding-photo-tabs'
@@ -64,7 +65,7 @@ describe('a picture in the home page’s row', () => {
     const plain = marked.map(({ homeRow: _row, ...rest }) => rest)
     for (const layout of OTHERS) {
       const [row, usual] = [site(marked, layout), site(plain, layout)]
-      expect(homeRowColumns(row), layout).toEqual([])
+      expect(homeRowColumns(row, 'home'), layout).toEqual([])
       expect(homeRowPhoto(row, 'when'), layout).toBeUndefined()
       for (const shown of [homePhotos, platePhotos, drawingPhotos, reelPhotos]) {
         expect(srcs(shown(row)), `${layout} ${shown.name}`).toEqual(srcs(shown(usual)))
@@ -77,7 +78,7 @@ describe('a picture in the home page’s row', () => {
     const two = site([heart, photo('/other.png', { homeRow: 'when' })])
     expect(homeRowPhoto(two, 'when')?.src).toBe('/heart.png')
     expect(srcs(homePhotos(two))).toEqual(['/other.png'])
-    expect(homeRowColumns(site([{ ...heart, guideOnly: true }]))).toEqual([])
+    expect(homeRowColumns(site([{ ...heart, guideOnly: true }]), 'home')).toEqual([])
   })
 
   it('takes a word from the picture that had it, and leaves its tab and the reel', () => {
@@ -119,6 +120,40 @@ describe('a picture in the home page’s row', () => {
   })
 })
 
+describe('the page the row is on', () => {
+  const inn = photo('/inn.jpg', { tab: 'details' })
+  const photos = [heart, inn, photo('/home.jpg')]
+  const pages = (w: WeddingConfig) => [homeRowColumns(w, 'home').length, homeRowColumns(w, 'details').length]
+
+  it('is the home page unless the couple say otherwise, and only ever one', () => {
+    expect(rowPage(site(photos))).toBe('home')
+    expect(pages(site(photos))).toEqual([3, 0])
+    expect(pages(site(photos, 'cover', { rowPage: 'home' }))).toEqual([3, 0])
+    const moved = site(photos, 'cover', { rowPage: 'details' })
+    expect(rowPage(moved)).toBe('details')
+    expect(pages(moved)).toEqual([0, 3])
+    expect(homeRowColumns(moved, 'details')).toEqual(homeRowColumns(site(photos), 'home'))
+  })
+
+  it('is no page without a picture over a word, or in another layout', () => {
+    const empty = site([inn], 'cover', { rowPage: 'details' })
+    expect(rowPage(empty)).toBeUndefined()
+    expect(pages(empty)).toEqual([0, 0])
+    for (const layout of OTHERS) {
+      expect(pages(site(photos, layout, { rowPage: 'details' })), layout).toEqual([0, 0])
+    }
+  })
+
+  it('does not send a picture back to the home page or the reel', () => {
+    const [on, off] = [site(photos, 'cover', { rowPage: 'details' }), site(photos)]
+    for (const w of [on, off]) {
+      expect(srcs(homePhotos(w))).toEqual(['/home.jpg'])
+      expect(srcs(reelPhotos(w))).toEqual(['/home.jpg'])
+      expect(openingPhoto(w, 'details')?.src).toBe('/inn.jpg')
+    }
+  })
+})
+
 describe('the words of the row', () => {
   const event = (name: string, startsAt: string, extra: Partial<WeddingEvent> = {}): WeddingEvent => ({
     id: name,
@@ -135,19 +170,23 @@ describe('the words of the row', () => {
   const drinks = event('Welcome drinks', '2027-06-11T19:00:00-04:00')
   const lines = (extra: Partial<WeddingConfig>) =>
     Object.fromEntries(
-      homeRowColumns(site([heart], 'cover', extra)).map(({ slot, label, line }) => [slot, [label, line]]),
+      homeRowColumns(site([heart], 'cover', extra), 'home').map(({ slot, label, line }) => [
+        slot,
+        [label, line],
+      ]),
     )
 
   it('come from the site’s facts, for all three once one has a picture', () => {
     const columns = homeRowColumns(
       site([heart], 'cover', { events: [brunch, ceremony], city: 'Hudson, New York' }),
+      'home',
     )
     expect(columns.map(({ word, label, line, photo: picture }) => [word, label, line, picture?.src])).toEqual([
       ['What', 'The wedding of', 'Maya & Theo', undefined],
       ['When', 'Ceremony & brunch', 'June 12, 2027', '/heart.png'],
       ['Where', 'Phipps Conservatory', 'Hudson, New York', undefined],
     ])
-    expect(homeRowColumns(site([photo('/a.jpg')]))).toEqual([])
+    expect(homeRowColumns(site([photo('/a.jpg')]), 'home')).toEqual([])
   })
 
   it('give several days a name and their first and last dates', () => {

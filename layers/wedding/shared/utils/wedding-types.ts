@@ -3,7 +3,7 @@
 // SPEC.md › Content model explains the split.
 
 import type { WeddingLook } from './wedding-look'
-import type { HomeRowSlot } from './wedding-photo-row'
+import type { HomeRowSlot, RowPage } from './wedding-photo-row'
 import type { PhotoTab } from './wedding-photo-tabs'
 
 export interface WeddingEvent {
@@ -74,9 +74,10 @@ export interface WeddingPhoto {
    */
   tab?: PhotoTab
   /**
-   * Stands over this word of the What, When and Where row on the `cover` layout's home page, and is
-   * shown nowhere else. One picture a word, and not one that opens a tab. The row appears once one
-   * word has a picture. Every other layout ignores this and shows the picture in its usual place.
+   * Stands over this word of the What, When and Where row of the `cover` layout, and is shown
+   * nowhere else. One picture a word, and not one that opens a tab. The row appears once one word
+   * has a picture, on the home page or where `rowPage` says. Every other layout ignores this and
+   * shows the picture in its usual place.
    */
   homeRow?: HomeRowSlot
 }
@@ -165,6 +166,12 @@ export interface WeddingConfig {
    * Left out or empty, nothing is shown; the other layouts ignore it.
    */
   announcement?: string
+  /**
+   * The page the `cover` layout's What, When and Where row is on: the home page unless this says
+   * `details`, where it leads the page in place of the picture and the venue's name. It moves the
+   * row and never makes one: that takes a photo with `homeRow`.
+   */
+  rowPage?: RowPage
   story: string[]
   events: WeddingEvent[]
   travel: { intro: string; hotels: WeddingHotel[]; gettingThere: string[] }

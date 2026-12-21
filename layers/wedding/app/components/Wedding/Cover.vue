@@ -4,13 +4,14 @@ import type { WeddingConfig } from '../../../shared/utils/wedding-types'
 // The whole home page in the `cover` layout: the invitation line across the
 // band of photos, the couple's announcement if they wrote one, the date and one
 // button. What, When and Where take the date's place once a picture stands over
-// one of them. The names are in the header right above it, so here they are only
-// for screen readers and for print, which has no header. DESIGN.md › Looks › Layout.
+// one of them, unless the couple keep that row on Wedding Details. The names are
+// in the header right above it, so here they are only for screen readers and for
+// print, which has no header. DESIGN.md › Looks › Layout.
 const props = defineProps<{ wedding: WeddingConfig; dateLine: string; closed: boolean }>()
 const url = useWeddingUrl()
 
 const reel = computed(() => reelPhotos(props.wedding))
-const row = computed(() => homeRowColumns(props.wedding))
+const row = computed(() => homeRowColumns(props.wedding, 'home'))
 </script>
 
 <template>
