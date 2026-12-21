@@ -55,6 +55,12 @@ photo scrolls and stays a plate too. Any shape works (a tall photo booth strip i
 middle); six is plenty. One photo fills the band and stands still. With no photos the page looks
 `formal`.
 
+A line drawing of the venue (dark lines on white or on a transparent background, a PNG for the
+latter) goes in `photos` with `drawing: true`. It is set without a frame under the venue's heading,
+above the plates, in every layout, and printed in the look's ink, so it sits on any paper, dark
+paper included. A drawing is never a plate, the photo at the top or in the reel, and the link
+preview uses it only when there is no photograph. See [`DESIGN.md › Imagery`](DESIGN.md#imagery).
+
 ## Admin access
 
 `/manage` is unlocked by a per-wedding token. Only its SHA-256 is committed. Create a token,

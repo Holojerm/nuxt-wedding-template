@@ -14,6 +14,9 @@ const wide = computed(() =>
   heroPhoto(wedding) && photos.value.length % 2 === 0 ? null : (photos.value[0] ?? null),
 )
 const paired = computed(() => (wide.value ? photos.value.slice(1) : photos.value))
+// Set on the paper above the plates, the same in every layout.
+const drawings = computed(() => drawingPhotos(wedding))
+const venueShown = computed(() => photos.value.length > 0 || drawings.value.length > 0)
 
 useSeo({
   title: wedding.title,
@@ -117,7 +120,7 @@ const nudge =
     </section>
 
     <section
-      v-if="photos.length"
+      v-if="venueShown"
       aria-labelledby="venue"
       class="mx-auto max-w-(--ui-container) px-4 pb-20 sm:px-6"
     >
@@ -127,7 +130,17 @@ const nudge =
           <WeddingOutsideLink :href="wedding.venue.url">About the venue</WeddingOutsideLink>
         </p>
       </div>
-      <div class="wedding-plates mt-10 flex flex-col gap-12">
+      <WeddingDrawing
+        v-for="drawing in drawings"
+        :key="drawing.src"
+        :photo="drawing"
+        class="mt-10"
+      />
+      <div
+        v-if="photos.length"
+        class="wedding-plates flex flex-col gap-12"
+        :class="drawings.length ? 'mt-16' : 'mt-10'"
+      >
         <WeddingPlate v-if="wide" :photo="wide" :number="1" />
         <div v-if="paired.length" class="grid items-start gap-12 md:grid-cols-2">
           <WeddingPlate
@@ -144,7 +157,7 @@ const nudge =
     <section aria-labelledby="weekend" class="wedding-column mx-auto max-w-2xl px-4 pb-24 sm:px-6">
       <WeddingHeading
         id="weekend"
-        :number="photos.length ? 3 : 2"
+        :number="venueShown ? 3 : 2"
         label="The weekend"
         title="Schedule"
       />

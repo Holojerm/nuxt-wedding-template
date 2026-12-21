@@ -33,16 +33,31 @@ export function normalizeName(name: string): string {
 /** The photo the look's layout sets at the top of the home page, if it sets one there. */
 export function heroPhoto(wedding: WeddingConfig): WeddingPhoto | null {
   const leads = wedding.look.layout === 'relaxed' || wedding.look.layout === 'lush'
-  return (leads && homePhotos(wedding)[0]) || null
+  return (leads && photographs(wedding)[0]) || null
+}
+
+/** The home page photos that are photographs: every one but a drawing. */
+function photographs(wedding: Pick<WeddingConfig, 'photos'>): WeddingPhoto[] {
+  return homePhotos(wedding).filter((photo) => !photo.drawing)
+}
+
+/** The drawings set on the paper under "The venue", in the look's ink. DESIGN.md › Imagery. */
+export function drawingPhotos(wedding: Pick<WeddingConfig, 'photos'>): WeddingPhoto[] {
+  return homePhotos(wedding).filter((photo) => photo.drawing)
+}
+
+/** The link preview's picture: the one the couple chose, else the first photograph, else a drawing. */
+export function sharePhotoSrc(wedding: Pick<WeddingConfig, 'photos' | 'shareImage'>): string | undefined {
+  return wedding.shareImage ?? (photographs(wedding)[0] ?? drawingPhotos(wedding)[0])?.src
 }
 
 /**
  * The photos the `reel` layout scrolls across its band: those marked `reel`, or every home page
- * photo when none is. Empty for any other layout, and then the reel is drawn as `formal`.
+ * photograph when none is. Never a drawing. Empty for any other layout, and then the reel is drawn as `formal`.
  */
 export function reelPhotos(wedding: Pick<WeddingConfig, 'photos' | 'look'>): WeddingPhoto[] {
   if (wedding.look.layout !== 'reel') return []
-  const home = homePhotos(wedding)
+  const home = photographs(wedding)
   const marked = home.filter((photo) => photo.reel)
   return marked.length ? marked : home
 }
@@ -73,10 +88,10 @@ export function reelPass(photos: WeddingPhoto[]): {
   return { tiles, span, moving }
 }
 
-/** The home page photos set as plates under "The venue": none twice, and none only for the reel. */
+/** The home page photographs set as plates under "The venue": none twice, and none only for the reel. */
 export function platePhotos(wedding: WeddingConfig): WeddingPhoto[] {
   const reel = wedding.look.layout === 'reel'
-  return homePhotos(wedding)
+  return photographs(wedding)
     .filter((photo) => !(reel && photo.reel))
     .slice(heroPhoto(wedding) ? 1 : 0)
 }

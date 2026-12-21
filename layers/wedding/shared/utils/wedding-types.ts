@@ -60,6 +60,12 @@ export interface WeddingPhoto {
    * plate lower on the home page. With no photo marked, the reel shows every home page photo and the plates stay.
    */
   reel?: boolean
+  /**
+   * A drawing (dark lines on white or on a transparent background), not a photograph: set
+   * unframed on the paper under "The venue", in the look's ink. Never a plate, the photo at the
+   * top or in the reel, whatever else it is marked.
+   */
+  drawing?: boolean
 }
 
 /** Decimal degrees, WGS 84: what every map site shows for a place. */
