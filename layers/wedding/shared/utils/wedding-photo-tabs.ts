@@ -18,7 +18,7 @@ type Photos = Pick<WeddingConfig, 'photos' | 'guide' | 'look'>
 /**
  * The picture that opens a tab. The first one given it, should a config name two; none on Nearby
  * when the wedding has no guide, as the page does not exist, and never one that stands in the
- * home page's row.
+ * What, When and Where row.
  */
 export function tabPhoto(wedding: Photos, tab: PhotoTab): WeddingPhoto | undefined {
   if (tab === 'nearby' && !wedding.guide) return undefined
@@ -32,8 +32,8 @@ export const opensTab = (wedding: Photos, photo: WeddingPhoto): boolean =>
   photo.tab !== undefined && tabPhoto(wedding, photo.tab)?.src === photo.src
 
 /**
- * The photos with one given a tab, or with `null` put back in its usual place, and out of the home
- * page's row either way. A tab holds one picture, so the one that had it goes back to the home page.
+ * The photos with one given a tab, or with `null` put back in its usual place, and out of the
+ * What, When and Where row either way. A tab holds one picture, so the one that had it goes back to the home page.
  */
 export function withPhotoTab<T extends Pick<WeddingPhoto, 'src' | 'tab' | 'homeRow'>>(
   photos: readonly T[],
