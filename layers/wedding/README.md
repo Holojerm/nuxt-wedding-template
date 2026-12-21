@@ -57,12 +57,14 @@ middle); six is plenty. One photo fills the band and stands still. With no photo
 
 With `layout: 'cover'` the names sit above the tabs on every page, and the home page is only that
 band, the date and an RSVP button. The venue, the schedule and the story (leave `story: []` for none)
-move to a Details page, and `/schedule` redirects there. With no photos the line is written on the
-paper.
+move to a page called Wedding Details (`/details`), and `/schedule` redirects there. That page reads like the invitation and shows
+one picture, large, above the venue's name: the photo with `tab: 'details'`, else the first drawing,
+else the first venue plate. Other plates are not shown in this layout, so give them a tab of their
+own or let them scroll in the band. With no photos the line is written on the paper.
 
 A line drawing of the venue (dark lines on white or on a transparent background, a PNG for the
 latter) goes in `photos` with `drawing: true`. It is set without a frame under the venue's heading,
-above the plates, in every layout, and printed in the look's ink, so it sits on any paper, dark
+above the plates (in `cover`, above the venue's name), and printed in the look's ink, so it sits on any paper, dark
 paper included. A drawing is never a plate, the photo at the top or in the reel, and the link
 preview uses it only when there is no photograph. See [`DESIGN.md › Imagery`](DESIGN.md#imagery).
 

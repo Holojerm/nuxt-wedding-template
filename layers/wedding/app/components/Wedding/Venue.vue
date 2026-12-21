@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import type { WeddingConfig } from '../../../shared/utils/wedding-types'
 
-// The venue with its drawings and photographs: on the home page, or on Details
-// in the `cover` layout, which also gives the address the home page's "At a
-// glance" carries in the others.
-const props = defineProps<{ wedding: WeddingConfig; number: number; address?: boolean }>()
+// The venue with its drawings and photographs, on the home page. The `cover`
+// layout's is InvitationVenue.vue, on Details.
+const props = defineProps<{ wedding: WeddingConfig; number: number }>()
 
 // The layouts that show the first photo at the top, or the reel's, leave the rest to this section.
 const photos = computed(() => platePhotos(props.wedding))
@@ -22,11 +21,6 @@ const drawings = computed(() => drawingPhotos(props.wedding))
   <section aria-labelledby="venue" class="mx-auto max-w-(--ui-container) px-4 pb-20 sm:px-6">
     <div class="wedding-column-head mx-auto max-w-2xl">
       <WeddingHeading id="venue" :number="number" label="The venue" :title="wedding.venue.name" />
-      <p v-if="address && wedding.venue.address" class="mt-4 text-lg">
-        <WeddingOutsideLink :href="venueMapsLink(wedding)">{{
-          wedding.venue.address
-        }}</WeddingOutsideLink>
-      </p>
       <p v-if="wedding.venue.url" class="mt-3 text-muted">
         <WeddingOutsideLink :href="wedding.venue.url">About the venue</WeddingOutsideLink>
       </p>
