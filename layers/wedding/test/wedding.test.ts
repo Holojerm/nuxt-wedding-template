@@ -11,7 +11,6 @@ import {
   guestErrorMessage,
   localDate,
   longestWord,
-  splitAmpersand,
   looksLikeEmail,
   normalizeName,
   rsvpDaysLeft,
@@ -138,18 +137,6 @@ describe('longestWord', () => {
     expect(longestWord('Anne-Sophie  Bartholomew')).toBe(11)
     expect(longestWord('Zoë')).toBe(3)
     expect(longestWord('')).toBe(1)
-  })
-})
-
-describe('splitAmpersand', () => {
-  it('finds the names either side of a joining "&"', () => {
-    expect(splitAmpersand('Maya & Theo')).toEqual(['Maya', 'Theo'])
-    expect(splitAmpersand(' Mary Anne  &  Theo ')).toEqual(['Mary Anne', 'Theo'])
-  })
-  it('leaves any other title whole', () => {
-    for (const title of ['Maya and Theo', 'M&T', 'Maya &', '& Theo', 'Maya & Theo & Pip', '']) {
-      expect(splitAmpersand(title)).toBeNull()
-    }
   })
 })
 

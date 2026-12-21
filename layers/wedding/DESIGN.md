@@ -79,13 +79,12 @@ Dark paper is allowed. Those pages set `color-scheme: dark` and print dark on wh
 ### Type
 
 Eight voices cut from six families (Cormorant Garamond, Jost, Fraunces, Figtree, Pinyon Script,
-Libre Baskerville), and one character of a seventh, EB Garamond's "&".
+Libre Baskerville), and a font of one character, the script's "&".
 Each family adds about 12 KB of `@font-face` rules to every page of every wedding, so a new one has
 to earn its place over another cut of these. Pinyon Script earned it: no cut of the others reads as
 a script, and couples ask for one. It is Nicole Fally's, under the SIL Open Font License 1.1, and
-`@nuxt/fonts` self-hosts it from Google Fonts like the rest. EB Garamond (Georg Duffner and Octavio
-Pardo, the same licence) earned its place by its size: `nuxt.config.ts` asks for the "&" alone, so it
-adds 1.3 KB of rules and a file under 1 KB, fetched only where that "&" is drawn.
+`@nuxt/fonts` self-hosts it from Google Fonts like the rest. The "&" costs a 1 KB
+file and one rule, and is fetched only where one is drawn.
 
 | Voice | Display | Body | Radius |
 | --- | --- | --- | --- |
@@ -95,7 +94,7 @@ adds 1.3 KB of rules and a file under 1 KB, fetched only where that "&" is drawn
 | `marquee` | Jost 400, capitals, tracked 0.14em | Jost | 0 |
 | `poster` | Fraunces 700, tracked −0.03em | Figtree | 0.75rem |
 | `plain` | Figtree 500, tracked −0.035em | Figtree | 0.25rem |
-| `handwritten` | Pinyon Script 400, leading 1.3; "&" in EB Garamond 400 | Figtree | 0.5rem |
+| `handwritten` | Pinyon Script 400, leading 1.3, with its own "&" | Figtree | 0.5rem |
 | `engraved` | as `handwritten` | Libre Baskerville | 0.5rem |
 
 The last six set their own display sizes. In every voice the couple's longest name caps the size of
@@ -122,13 +121,17 @@ so in the `cover` layout's tabs they are 0.8125rem, tracked 0.12em. In the phone
 those tabs, it takes the place of the script. It is the Libre Baskerville Project's, under the SIL
 Open Font License 1.1.
 
-The "&" that joins the names is not Pinyon's, which reads as a cross with a loop, but EB Garamond's
-upright roman, the classic shape. It is 0.66em, about the height of the script's lowercase, leaned
-22° to its slant about its own baseline so it stays level and centred between two ordinary word
-spaces, and in the same ink as the names rather than the accent, as on an engraved card. The face's
-own italic "&" is a different, flourished shape. It is drawn wherever the names are joined in the
-script: the hero, the header, the footer and the QR sheet (`WeddingNames`). An "&" anywhere else
-("Dinner & dancing") stays Pinyon's, and so does the word "and" of the layouts that spell it out.
+The script's "&" is not Pinyon's, which reads as a cross with a loop, but EB Garamond's upright roman,
+the classic shape (Georg Duffner and Octavio Pardo, also under the SIL Open Font License 1.1). It is
+0.66 of the script's size, about the height of its lowercase, and leaned 22° to its slant about the
+baseline, so it stays level between two ordinary word spaces. The face's own italic "&" is a
+different, flourished shape. Between the names it takes their ink rather than the accent, as on an
+engraved card; anywhere else it is the color of the words around it.
+
+Size and lean are drawn into the font, `app/assets/fonts/ampersand.woff2`, which stands before Pinyon
+in the script's `font-family`. So every "&" in the script is this one, a couple's own words included
+("Dinner & dancing", a venue's name, the invitation line), with no markup. The template's
+`scripts/ampersand.py` draws the file.
 
 ### Layout
 
