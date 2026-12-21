@@ -26,6 +26,9 @@ const map =
       }
     : null
 
+// A picture makes the first column long, so the venue card then goes under the map, not under it.
+const picture = Boolean(tabPhoto(wedding, 'travel'))
+
 const count = (n: number) => `${n} ${n === 1 ? 'place' : 'places'}`
 // Stays come first, right under the map their pins point to.
 const sections = [
@@ -44,15 +47,16 @@ const VENUE_MARK =
   <div class="pt-10 sm:pt-16">
     <header
       class="mx-auto grid max-w-(--ui-container) gap-8 px-4 pb-10 sm:px-6"
-      :class="{ 'lg:grid-cols-2 lg:gap-12': map }"
+      :class="{ 'lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12': map }"
     >
-      <div class="max-w-2xl">
+      <div class="max-w-2xl" :class="{ 'lg:row-span-2': map && picture }">
         <WeddingOrnament class="mb-5" />
         <WeddingLabel :text="wedding.city" />
         <h1 class="mt-3 text-6xl text-highlighted">Travel</h1>
         <p v-if="travel.intro" class="mt-4 text-lg text-toned">
           <WeddingStoredText field="travel.intro" :text="travel.intro" linked />
         </p>
+        <WeddingTabPhoto tab="travel" class="mt-8" />
         <nav v-if="sections.length > 1" aria-label="On this page" class="mt-6">
           <ul class="flex flex-wrap gap-2">
             <li v-for="section in sections" :key="section.id">
@@ -71,39 +75,46 @@ const VENUE_MARK =
             </li>
           </ul>
         </nav>
-
-        <div class="wedding-card mt-8 border-l-2 border-primary bg-elevated px-6 py-5">
-          <div class="flex items-center gap-2">
-            <!-- The venue's mark on the map, so the card and the heart read as one place. -->
-            <span v-if="map" :class="VENUE_MARK" aria-hidden="true">
-              <UIcon name="i-lucide-heart" class="size-3.5" />
-            </span>
-            <WeddingLabel text="The venue" />
-          </div>
-          <h2 class="mt-2 text-3xl text-highlighted">{{ wedding.venue.name }}</h2>
-          <p v-if="wedding.venue.address" class="mt-2">
-            <WeddingOutsideLink :href="venueMapsLink(wedding)">{{
-              wedding.venue.address
-            }}</WeddingOutsideLink>
-          </p>
-          <div class="mt-4 flex flex-wrap gap-3">
-            <UButton :to="venueMapsLink(wedding)" target="_blank" icon="i-lucide-map-pin">
-              Open in Maps
-            </UButton>
-            <UButton
-              v-if="wedding.venue.url"
-              :to="wedding.venue.url"
-              target="_blank"
-              color="neutral"
-              variant="outline"
-              trailing-icon="i-lucide-external-link"
-            >
-              About the venue
-            </UButton>
-          </div>
+      </div>
+      <div
+        class="wedding-card max-w-2xl self-start border-l-2 border-primary bg-elevated px-6 py-5"
+        :class="{ 'lg:col-start-2 lg:row-start-2': map && picture }"
+      >
+        <div class="flex items-center gap-2">
+          <!-- The venue's mark on the map, so the card and the heart read as one place. -->
+          <span v-if="map" :class="VENUE_MARK" aria-hidden="true">
+            <UIcon name="i-lucide-heart" class="size-3.5" />
+          </span>
+          <WeddingLabel text="The venue" />
+        </div>
+        <h2 class="mt-2 text-3xl text-highlighted">{{ wedding.venue.name }}</h2>
+        <p v-if="wedding.venue.address" class="mt-2">
+          <WeddingOutsideLink :href="venueMapsLink(wedding)">{{
+            wedding.venue.address
+          }}</WeddingOutsideLink>
+        </p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <UButton :to="venueMapsLink(wedding)" target="_blank" icon="i-lucide-map-pin">
+            Open in Maps
+          </UButton>
+          <UButton
+            v-if="wedding.venue.url"
+            :to="wedding.venue.url"
+            target="_blank"
+            color="neutral"
+            variant="outline"
+            trailing-icon="i-lucide-external-link"
+          >
+            About the venue
+          </UButton>
         </div>
       </div>
-      <WeddingPlaceMap v-if="map" v-bind="map" />
+      <WeddingPlaceMap
+        v-if="map"
+        v-bind="map"
+        class="lg:col-start-2 lg:row-start-1"
+        :class="{ 'lg:row-span-2': !picture }"
+      />
     </header>
 
     <section

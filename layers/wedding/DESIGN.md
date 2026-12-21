@@ -397,6 +397,20 @@ of it:
   white like the rest of the page. A drawing is never a plate, the photo at the top or in the
   reel, and the link preview takes one only when there is no photograph. It is for line work: a
   colour painting would come out washed toward the ink.
+- **Tab pictures** (`tab`): a home page picture that opens Details, Travel, Nearby, Registry or FAQ
+  instead, one a tab. It comes after the page's title and opening words (on Details, which has none,
+  after the links to its sections), so on a phone the words and the picture share the first screen.
+  It is never cropped, at most 28% of the screen tall (10 to 18rem), and centred with its caption
+  beneath, or hung from the left in `spare`. A photograph wears the look's frame, with no plate
+  number; a `drawing` is set on the paper in the ink, as above. On Travel the venue card then goes
+  under the map from `lg`, so the two columns stay even.
+  - It is shown there and nowhere else: not on the home page, not under "The venue", and not in the
+    reel, whatever else it is marked. The link preview does not change.
+  - "Details" is the page with the schedule, so it is Schedule in every layout but `cover`, and a
+    picture stays put when the couple change their look.
+  - No picture is lost to a mistake: if the tab does not exist (Nearby with no guide) or another
+    picture already opens it, it stays on the home page.
+  - It prints, up to 12rem tall, as the venue's pictures do.
 - **Place photos** (`guideOnly`) illustrate a place on the Nearby or Travel page: a square
   thumbnail, cropped to its center, beside the place's name. The same sources and credit rules apply, with captions
   and credits listed once at the foot of the page instead of under each thumbnail.
@@ -425,7 +439,8 @@ get there. It reads whole with no map, photos or `area`, as most couples start w
 
 - **Opening:** the title, the intro, links to the two sections, then the venue card (name, address,
   Open in Maps, About the venue). With a map, the card carries the venue's heart, and the map of
-  the venue and the places to stay sits beside it from `lg`.
+  the venue and the places to stay sits beside it from `lg`, or above it when a picture opens the
+  page (Imagery › Tab pictures).
 - **Where to stay** comes first, right under the map its pins point to: numbered place rows, with
   "Book a room" for the `url`.
 - **Getting there** stays words, one bordered line each, two columns from `md`. A station or an

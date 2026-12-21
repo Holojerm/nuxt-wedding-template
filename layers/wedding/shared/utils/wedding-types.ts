@@ -3,6 +3,7 @@
 // SPEC.md › Content model explains the split.
 
 import type { WeddingLook } from './wedding-look'
+import type { PhotoTab } from './wedding-photo-tabs'
 
 export interface WeddingEvent {
   /** Stable id stored with every RSVP. Never rename one after invitations go out. */
@@ -66,6 +67,11 @@ export interface WeddingPhoto {
    * top or in the reel, whatever else it is marked.
    */
   drawing?: boolean
+  /**
+   * Opens this tab, under its heading, instead of being on the home page or under "The venue"; it
+   * never joins the reel, whatever else it is marked. One picture a tab. Unset, the home page has it.
+   */
+  tab?: PhotoTab
 }
 
 /** Decimal degrees, WGS 84: what every map site shows for a place. */

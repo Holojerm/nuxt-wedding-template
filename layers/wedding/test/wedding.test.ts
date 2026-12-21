@@ -22,13 +22,20 @@ import {
   drawingPhotos,
   heroPhoto,
   homePhotos,
+  photoTabs,
   platePhotos,
   reelPass,
   reelPhotos,
   sharePhotoSrc,
   weddingForHost,
 } from '../shared/utils/wedding'
-import type { WeddingConfig } from '../shared/utils/wedding-types'
+import {
+  PHOTO_TABS,
+  photoTabProblems,
+  tabPhoto,
+  withPhotoTab,
+} from '../shared/utils/wedding-photo-tabs'
+import type { WeddingConfig, WeddingPhoto } from '../shared/utils/wedding-types'
 import {
   coupleNoticeMail,
   escapeMailHtml,
@@ -51,6 +58,7 @@ import {
   toInvitation,
 } from '../server/utils/wedding-store'
 import { icsDate, icsText } from '../server/utils/wedding-ics'
+import { weddings } from '../weddings'
 import { mayatheo } from '../weddings/mayatheo'
 
 const db = drizzle(env.DB, { schema })
@@ -255,6 +263,87 @@ describe('the photos on the home page', () => {
     expect(sharePhotoSrc(looking('formal', [inn]))).toBe('/inn.png')
     expect(sharePhotoSrc({ ...looking('formal', [inn, ...venue]), shareImage: '/inn.png' })).toBe('/inn.png')
     expect(sharePhotoSrc(looking('formal', []))).toBeUndefined()
+  })
+})
+
+describe('a picture that opens a tab', () => {
+  const photo = (src: string, extra: Partial<WeddingPhoto> = {}): WeddingPhoto => ({
+    src,
+    width: 1200,
+    height: 800,
+    alt: src,
+    caption: src,
+    ...extra,
+  })
+  const LAYOUTS = ['formal', 'relaxed', 'spare', 'lush', 'reel', 'cover'] as const
+  const site = (photos: WeddingPhoto[], layout: WeddingConfig['look']['layout'] = 'cover') => ({
+    ...wedding,
+    look: { ...wedding.look, layout },
+    photos,
+  })
+  const srcs = (photos: { src: string }[]) => photos.map((p) => p.src)
+
+  it('leaves the home page, the venue and the reel in every layout, whatever else it is marked', () => {
+    const photos = [
+      photo('/view.jpg', { tab: 'nearby', reel: true }),
+      photo('/inn.png', { tab: 'travel', drawing: true }),
+      photo('/home.jpg'),
+    ]
+    for (const layout of LAYOUTS) {
+      const w = site(photos, layout)
+      expect(tabPhoto(w, 'nearby')?.src, layout).toBe('/view.jpg')
+      expect(tabPhoto(w, 'travel')?.src, layout).toBe('/inn.png')
+      expect(tabPhoto(w, 'faq'), layout).toBeUndefined()
+      expect(srcs(homePhotos(w)), layout).toEqual(['/home.jpg'])
+      const shown = [...platePhotos(w), ...drawingPhotos(w), ...reelPhotos(w), heroPhoto(w)]
+      expect(new Set(shown.flatMap((p) => p?.src ?? [])), layout).toEqual(new Set(['/home.jpg']))
+    }
+  })
+
+  it('names the tabs as the site does, and keeps Details through a change of layout', () => {
+    const labels = (w: WeddingConfig) => photoTabs(w).map((t) => t.label)
+    expect(photoTabs(site([])).map((t) => t.tab)).toEqual([...PHOTO_TABS])
+    expect(labels(site([]))).toEqual(['Details', 'Travel', 'Nearby', 'Registry', 'FAQ'])
+    expect(labels(site([], 'formal'))[0]).toBe('Schedule')
+    expect(labels({ ...site([]), guide: undefined })).not.toContain('Nearby')
+  })
+
+  it('never loses a picture: a missing tab or a second one leaves it on the home page', () => {
+    const view = photo('/view.jpg', { tab: 'nearby' })
+    const noGuide = { ...site([view]), guide: undefined }
+    expect(tabPhoto(noGuide, 'nearby')).toBeUndefined()
+    expect(srcs(homePhotos(noGuide))).toEqual(['/view.jpg'])
+    const two = site([view, photo('/other.jpg', { tab: 'nearby' })])
+    expect(tabPhoto(two, 'nearby')?.src).toBe('/view.jpg')
+    expect(srcs(homePhotos(two))).toEqual(['/other.jpg'])
+  })
+
+  it('moves a tab to the photo it is given to, and puts the other back on the home page', () => {
+    const photos = [photo('/a.jpg', { tab: 'faq' }), photo('/b.jpg'), photo('/c.jpg', { tab: 'travel' })]
+    const moved = withPhotoTab(photos, '/b.jpg', 'faq')
+    expect(moved.map((p) => p.tab)).toEqual([undefined, 'faq', 'travel'])
+    expect(moved[0]).not.toHaveProperty('tab')
+    expect(withPhotoTab(moved, '/c.jpg', null).map((p) => p.tab)).toEqual([undefined, 'faq', undefined])
+    expect(withPhotoTab(photos, '/a.jpg', 'faq')).toEqual(photos)
+  })
+
+  it('says what is wrong with a config, and finds nothing wrong with this repo’s', () => {
+    for (const w of Object.values(weddings)) expect(photoTabProblems(w.photos), w.slug).toEqual([])
+    const wrong = [
+      photo('/a.jpg', { tab: 'faq' }),
+      photo('/b.jpg', { tab: 'faq' }),
+      photo('/c.jpg', { tab: 'travel', guideOnly: true }),
+      photo('/d.jpg', { tab: 'rsvp' as 'faq' }),
+    ]
+    const problems = photoTabProblems(wrong)
+    expect(problems.map((p) => p.split(':')[0])).toEqual(['/b.jpg', '/c.jpg', '/d.jpg'])
+  })
+
+  it('does not change the link preview', () => {
+    const photos = [photo('/inn.png', { drawing: true }), photo('/a.jpg'), photo('/b.jpg')]
+    const placed = photos.map((p, i) => ({ ...p, tab: PHOTO_TABS[i] }))
+    expect(sharePhotoSrc(site(placed))).toBe(sharePhotoSrc(site(photos)))
+    expect(sharePhotoSrc(site(placed))).toBe('/a.jpg')
   })
 })
 

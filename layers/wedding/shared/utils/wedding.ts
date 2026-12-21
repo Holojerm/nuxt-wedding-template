@@ -2,6 +2,7 @@
 // test/wedding.test.ts can call them directly.
 
 import { weddings } from '../../weddings'
+import { opensTab, type PhotoTab } from './wedding-photo-tabs'
 import type { MailingAddress, WeddingConfig, WeddingEvent, WeddingPhoto } from './wedding-types'
 
 export const WEDDING_DEV_COOKIE = 'wedding_dev'
@@ -37,18 +38,22 @@ export function heroPhoto(wedding: WeddingConfig): WeddingPhoto | null {
 }
 
 /** The home page photos that are photographs: every one but a drawing. */
-function photographs(wedding: Pick<WeddingConfig, 'photos'>): WeddingPhoto[] {
+function photographs(wedding: Pick<WeddingConfig, 'photos' | 'guide'>): WeddingPhoto[] {
   return homePhotos(wedding).filter((photo) => !photo.drawing)
 }
 
 /** The drawings set on the paper under "The venue", in the look's ink. DESIGN.md › Imagery. */
-export function drawingPhotos(wedding: Pick<WeddingConfig, 'photos'>): WeddingPhoto[] {
+export function drawingPhotos(wedding: Pick<WeddingConfig, 'photos' | 'guide'>): WeddingPhoto[] {
   return homePhotos(wedding).filter((photo) => photo.drawing)
 }
 
-/** The link preview's picture: the one the couple chose, else the first photograph, else a drawing. */
+/**
+ * The link preview's picture: the one the couple chose, else the first photograph, else a drawing.
+ * One that opens a tab counts, so giving a picture a tab never changes the preview.
+ */
 export function sharePhotoSrc(wedding: Pick<WeddingConfig, 'photos' | 'shareImage'>): string | undefined {
-  return wedding.shareImage ?? (photographs(wedding)[0] ?? drawingPhotos(wedding)[0])?.src
+  const photos = wedding.photos.filter((photo) => !photo.guideOnly)
+  return wedding.shareImage ?? (photos.find((photo) => !photo.drawing) ?? photos[0])?.src
 }
 
 /** Whether the look opens the home page on the band of photos. */
@@ -60,7 +65,7 @@ const hasReel = (wedding: Pick<WeddingConfig, 'look'>): boolean =>
  * home page photograph when none is. Never a drawing. Empty for any other layout. With none to show,
  * `reel` is drawn as `formal`, and `cover` writes its line on the paper.
  */
-export function reelPhotos(wedding: Pick<WeddingConfig, 'photos' | 'look'>): WeddingPhoto[] {
+export function reelPhotos(wedding: Pick<WeddingConfig, 'photos' | 'guide' | 'look'>): WeddingPhoto[] {
   if (!hasReel(wedding)) return []
   const home = photographs(wedding)
   const marked = home.filter((photo) => photo.reel)
@@ -109,6 +114,17 @@ export const schedulePage = (
     ? { label: 'Details', path: '/details' }
     : { label: 'Schedule', path: '/schedule' }
 
+/** The tabs this wedding's site has that a picture can open, by the names guests see. */
+export const photoTabs = (
+  wedding: Pick<WeddingConfig, 'look' | 'guide'>,
+): { tab: PhotoTab; label: string }[] => [
+  { tab: 'details', label: schedulePage(wedding).label },
+  { tab: 'travel', label: 'Travel' },
+  ...(wedding.guide ? [{ tab: 'nearby' as const, label: 'Nearby' }] : []),
+  { tab: 'registry', label: 'Registry' },
+  { tab: 'faq', label: 'FAQ' },
+]
+
 /** "at the Phipps Conservatory", but "at The Frick" rather than "at the The Frick". */
 export const atVenue = (name: string): string =>
   /^the\s/i.test(name.trim()) ? `at ${name.trim()}` : `at the ${name.trim()}`
@@ -121,9 +137,9 @@ export function eventsForHousehold(
   return wedding.events.filter((e) => e.isPublic || invitedEventIds.includes(e.id))
 }
 
-/** The photos the home page shows, and the link preview falls back to. */
-export function homePhotos(wedding: Pick<WeddingConfig, 'photos'>): WeddingPhoto[] {
-  return wedding.photos.filter((photo) => !photo.guideOnly)
+/** The photos the home page and "The venue" show: every one that is not a place's and opens no tab. */
+export function homePhotos(wedding: Pick<WeddingConfig, 'photos' | 'guide'>): WeddingPhoto[] {
+  return wedding.photos.filter((photo) => !photo.guideOnly && !opensTab(wedding, photo))
 }
 
 /** The photo a Nearby place or a place to stay names by its `src`. */
