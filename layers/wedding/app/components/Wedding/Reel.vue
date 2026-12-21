@@ -44,7 +44,9 @@ const paused = ref(false)
         :style="moving ? { aspectRatio: shape } : undefined"
         :aria-hidden="told(i) ? undefined : 'true'"
       >
+        <!-- No onerror: on the server NuxtImg writes an inline one, which a strict CSP blocks. -->
         <NuxtImg
+          :onerror="null"
           :src="photo.src"
           :width="photo.width"
           :height="photo.height"
