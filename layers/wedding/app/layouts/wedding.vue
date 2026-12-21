@@ -41,22 +41,20 @@ useSeoMeta(
   { tagPriority: 'high' },
 )
 
+// The `cover` layout has its own header, and a home page with nothing on it but the cover.
+const cover = computed(() => wedding.look.layout === 'cover')
+const route = useRoute()
+const home = url('/')
+const bare = computed(() => cover.value && (route.path === home || route.path === `${home}/`))
+
+const schedule = schedulePage(wedding)
 const links = [
-  { label: 'Schedule', to: '/schedule' },
+  { label: schedule.label, to: schedule.path },
   { label: 'Travel', to: '/travel' },
   ...(wedding.guide ? [{ label: 'Nearby', to: '/guide' }] : []),
   { label: 'Registry', to: '/registry' },
   { label: 'FAQ', to: '/faq' },
 ].map((link) => ({ ...link, to: url(link.to) }))
-
-const menuOpen = ref(false)
-const route = useRoute()
-watch(
-  () => route.fullPath,
-  () => {
-    menuOpen.value = false
-  },
-)
 
 // A long pair of names takes two lines of the fixed-height header, so it is set smaller.
 const longTitle = wedding.title.length > 16
@@ -84,7 +82,8 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
 
     <!-- Only the header sticks. Its height is --ui-header-height, which wedding.css
          also uses to keep jump targets clear of it; z-40 sits under overlays and the skip link. -->
-    <header class="sticky top-0 z-40 border-b border-muted bg-default print:hidden">
+    <WeddingCoverHeader v-if="cover" :wedding="wedding" :links="links" />
+    <header v-else class="sticky top-0 z-40 border-b border-muted bg-default print:hidden">
       <div
         class="mx-auto flex h-(--ui-header-height) max-w-(--ui-container) items-center justify-between gap-4 px-4 sm:px-6"
       >
@@ -111,7 +110,7 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
 
         <div class="flex shrink-0 items-center gap-2 md:hidden">
           <UButton :to="url('/rsvp')" size="md" class="min-touch justify-center px-4">RSVP</UButton>
-          <USlideover v-model:open="menuOpen" title="Menu" side="right">
+          <WeddingMenu :links="links">
             <UButton
               icon="i-lucide-menu"
               color="neutral"
@@ -120,23 +119,7 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
               class="min-touch"
               aria-label="Open menu"
             />
-            <template #body>
-              <nav aria-label="Wedding" class="flex flex-col gap-2">
-                <NuxtLink
-                  v-for="link in [
-                    { label: 'Home', to: url('/') },
-                    ...links,
-                    { label: 'RSVP', to: url('/rsvp') },
-                  ]"
-                  :key="link.to"
-                  :to="link.to"
-                  class="wedding-display rounded-sm py-2 text-3xl text-highlighted decoration-primary decoration-2 underline-offset-8 focus-visible:ring-2 focus-visible:ring-primary aria-[current=page]:underline"
-                >
-                  {{ link.label }}
-                </NuxtLink>
-              </nav>
-            </template>
-          </USlideover>
+          </WeddingMenu>
         </div>
       </div>
     </header>
@@ -156,13 +139,15 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
       <div
         class="mx-auto flex max-w-(--ui-container) flex-col items-center gap-2 px-4 py-12 text-center sm:px-6"
       >
-        <WeddingOrnament class="mb-4" />
-        <p class="wedding-display text-3xl text-highlighted">
-          <WeddingNames :wedding="wedding" />
-        </p>
-        <p class="wedding-caps text-sm uppercase tracking-widest text-muted">
-          {{ dateLine }} · {{ wedding.venue.name }}
-        </p>
+        <template v-if="!bare">
+          <WeddingOrnament class="mb-4" />
+          <p class="wedding-display text-3xl text-highlighted">
+            <WeddingNames :wedding="wedding" />
+          </p>
+          <p class="wedding-caps text-sm uppercase tracking-widest text-muted">
+            {{ dateLine }} · {{ wedding.venue.name }}
+          </p>
+        </template>
         <p class="text-sm text-muted">
           Questions?
           <a

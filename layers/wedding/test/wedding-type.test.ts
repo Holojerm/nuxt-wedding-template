@@ -20,6 +20,7 @@ describe('the type voices', () => {
       'Figtree',
       'Fraunces',
       'Jost',
+      'Libre Baskerville',
       'Pinyon Script',
     ])
   })
@@ -27,7 +28,7 @@ describe('the type voices', () => {
   it('use EB Garamond for the script’s "&" and nothing else', () => {
     const users = rules.filter(({ body }) => body.includes('EB Garamond'))
     expect(users.map(({ selector }) => selector)).toEqual([
-      ":root[data-wedding-type='handwritten'] .wedding-ampersand",
+      ":root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved']) .wedding-ampersand",
     ])
     expect(rules.filter(({ selector }) => selector.includes('wedding-ampersand'))).toEqual(users)
   })

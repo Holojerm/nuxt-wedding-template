@@ -15,6 +15,7 @@ import {
   looksLikeEmail,
   normalizeName,
   rsvpDaysLeft,
+  schedulePage,
   parseGuestImport,
   rsvpClosed,
   hashAdminToken,
@@ -212,6 +213,21 @@ describe('the photos on the home page', () => {
     expect(pass.tiles).toHaveLength(1)
   })
 
+  it('scrolls the same photos on the cover, and leaves the same plates to Details', () => {
+    for (const photos of [[...venue, ...booth], venue, [], [booth[0]!]]) {
+      expect(reelPhotos(looking('cover', photos))).toEqual(reelPhotos(looking('reel', photos)))
+      expect(platePhotos(looking('cover', photos))).toEqual(platePhotos(looking('reel', photos)))
+    }
+    expect(heroPhoto(looking('cover'))).toBeNull()
+  })
+
+  it('puts the schedule on Details with the cover, and on its own page otherwise', () => {
+    expect(schedulePage(looking('cover'))).toEqual({ label: 'Details', path: '/details' })
+    for (const layout of ['formal', 'relaxed', 'spare', 'lush', 'reel'] as const) {
+      expect(schedulePage(looking(layout)).path, layout).toBe('/schedule')
+    }
+  })
+
   it('treats a marked photo as any other in the other layouts', () => {
     expect(reelPhotos(looking('formal'))).toEqual([])
     expect(srcs(platePhotos(looking('formal')))).toEqual(srcs(homePhotos(looking('formal'))))
@@ -220,7 +236,7 @@ describe('the photos on the home page', () => {
 
   it('sets a drawing on the paper in every layout, and never as a plate, the top photo or the reel', () => {
     const inn = photo('/inn.png', { drawing: true, reel: true })
-    for (const layout of ['formal', 'relaxed', 'spare', 'lush', 'reel'] as const) {
+    for (const layout of ['formal', 'relaxed', 'spare', 'lush', 'reel', 'cover'] as const) {
       const site = looking(layout, [inn, ...venue, ...booth])
       expect(srcs(drawingPhotos(site)), layout).toEqual(['/inn.png'])
       expect(srcs(platePhotos(site)), layout).not.toContain('/inn.png')

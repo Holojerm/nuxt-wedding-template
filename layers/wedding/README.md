@@ -55,6 +55,11 @@ photo scrolls and stays a plate too. Any shape works (a tall photo booth strip i
 middle); six is plenty. One photo fills the band and stands still. With no photos the page looks
 `formal`.
 
+With `layout: 'cover'` the names sit above the tabs on every page, and the home page is only that
+band, the date and an RSVP button. The venue, the schedule and the story (leave `story: []` for none)
+move to a Details page, and `/schedule` redirects there. With no photos the line is written on the
+paper.
+
 A line drawing of the venue (dark lines on white or on a transparent background, a PNG for the
 latter) goes in `photos` with `drawing: true`. It is set without a frame under the venue's heading,
 above the plates, in every layout, and printed in the look's ink, so it sits on any paper, dark

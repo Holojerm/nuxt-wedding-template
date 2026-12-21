@@ -26,7 +26,7 @@ Cloudflare Workers' free tier. No ads, no upsells, no guest accounts.
 - Address collection for save-the-dates, printable address labels and QR cards.
 - Optional email: RSVP confirmations, a notice per reply, one-click reminders.
 - A look of your own from five choices (palette, type, ornament, photo frame, layout), checked for
-  contrast. [`DESIGN.md`](layers/wedding/DESIGN.md#looks) shows seven.
+  contrast. [`DESIGN.md`](layers/wedding/DESIGN.md#looks) shows nine.
 
 Stack: Nuxt 4, NuxtUI, D1 (SQLite) via Drizzle, KV for rate limiting. The whole product is one
 Nuxt layer, [`layers/wedding`](layers/wedding): [README](layers/wedding/README.md) ·
