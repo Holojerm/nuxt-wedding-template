@@ -17,11 +17,13 @@ import {
   parseGuestImport,
   rsvpClosed,
   hashAdminToken,
+  drawingPhotos,
   heroPhoto,
   homePhotos,
   platePhotos,
   reelPass,
   reelPhotos,
+  sharePhotoSrc,
   weddingForHost,
 } from '../shared/utils/wedding'
 import type { WeddingConfig } from '../shared/utils/wedding-types'
@@ -201,6 +203,29 @@ describe('the photos on the home page', () => {
     expect(reelPhotos(looking('formal'))).toEqual([])
     expect(srcs(platePhotos(looking('formal')))).toEqual(srcs(homePhotos(looking('formal'))))
     expect(srcs(platePhotos(looking('relaxed')))).toEqual(['/b.jpg', '/booth-1.jpg', '/booth-2.jpg'])
+  })
+
+  it('sets a drawing on the paper in every layout, and never as a plate, the top photo or the reel', () => {
+    const inn = photo('/inn.png', { drawing: true, reel: true })
+    for (const layout of ['formal', 'relaxed', 'spare', 'lush', 'reel'] as const) {
+      const site = looking(layout, [inn, ...venue, ...booth])
+      expect(srcs(drawingPhotos(site)), layout).toEqual(['/inn.png'])
+      expect(srcs(platePhotos(site)), layout).not.toContain('/inn.png')
+      expect(srcs(reelPhotos(site)), layout).not.toContain('/inn.png')
+      expect(heroPhoto(site)?.src, layout).not.toBe('/inn.png')
+    }
+    expect(heroPhoto(looking('lush', [inn, ...venue]))?.src).toBe('/a.jpg')
+    // Only a drawing: the reel has nothing to scroll, and is drawn as `formal`.
+    expect(reelPhotos(looking('reel', [inn]))).toEqual([])
+    expect(drawingPhotos(looking('formal', [{ ...inn, guideOnly: true }]))).toEqual([])
+  })
+
+  it('previews a link with the chosen picture, else a photograph before a drawing', () => {
+    const inn = photo('/inn.png', { drawing: true })
+    expect(sharePhotoSrc(looking('formal', [inn, ...venue]))).toBe('/a.jpg')
+    expect(sharePhotoSrc(looking('formal', [inn]))).toBe('/inn.png')
+    expect(sharePhotoSrc({ ...looking('formal', [inn, ...venue]), shareImage: '/inn.png' })).toBe('/inn.png')
+    expect(sharePhotoSrc(looking('formal', []))).toBeUndefined()
   })
 })
 

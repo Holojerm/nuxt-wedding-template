@@ -431,6 +431,43 @@
   rotate: 1deg;
 }
 
+/* ── Drawings ─────────────────────────────────────────────────────────────── */
+/*
+ * A drawing is printed in the ink on the paper, whatever its own background. Inside
+ * the box it is drawn on white (a transparent background turns white), the ink is
+ * laid over it with `lighten` so the dark lines take the ink and the white stays
+ * white, and the box is multiplied onto the page: white becomes the paper. On dark
+ * paper it is turned over (light lines on black, `darken` to the ink, `screen`ed
+ * on). No frame, border or shadow: a drawing is not a print.
+ */
+.wedding-drawing {
+  position: relative;
+  /* The neutral every drawing is put on before it takes the ink. design-check-ignore */
+  background: #fff;
+  mix-blend-mode: multiply;
+}
+.wedding-drawing::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ui-text-highlighted);
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+@media screen {
+  .wedding-drawing-dark {
+    /* design-check-ignore */
+    background: #000;
+    mix-blend-mode: screen;
+  }
+  .wedding-drawing-dark img {
+    filter: invert(1);
+  }
+  .wedding-drawing-dark::after {
+    mix-blend-mode: darken;
+  }
+}
+
 /* ── Layout ───────────────────────────────────────────────────────────────── */
 
 :root[data-wedding-layout] .wedding-names {

@@ -180,6 +180,15 @@ export const mayatheo: WeddingConfig = {
         note: 'scaled down',
       },
     },
+    // A line drawing on a transparent background: set on the paper in the look's ink.
+    {
+      src: '/weddings/mayatheo/glasshouse-drawing.png',
+      width: 1920,
+      height: 936,
+      alt: 'A line drawing of a glasshouse: a glass dome over an arched door, between two long glass wings',
+      caption: 'The glasshouse from Schenley Drive, as it is drawn on our invitations.',
+      drawing: true,
+    },
     // For the Nearby and Travel pages only.
     {
       src: '/weddings/mayatheo/schenley-park.jpg',

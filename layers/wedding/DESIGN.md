@@ -136,7 +136,8 @@ with the invitation line written across it.
 - **Beneath:** the names (the `h1`, one line where they fit, at `text-5xl`, `text-6xl` from
   40rem), date and place, countdown and reply, centred and compact, so the band and the RSVP
   button share the first screen. No ornament or label.
-- **Which photos:** those marked `reel: true`, or every home page photo when none is. Marked
+- **Which photos:** those marked `reel: true`, or every home page photo when none is, never a
+  drawing (Imagery). Marked
   photos (a photo booth strip, say) are kept off the venue plates while the layout is `reel`, so
   the band is where they are shown properly and its first pass carries their alt text; unmarked
   ones are still plates below, which carry it, and the band is hidden from screen readers.
@@ -342,6 +343,16 @@ of it:
   lazy-loaded like the rest, since it sits below the fold.
 - **Reel photos** (`reel`) drift across the band at the top in the `reel` layout (Looks ›
   Layout), at the band's height and cropped to a shape between 3:4 and 3:2; any shape works.
+- **Drawings** (`drawing`): a line drawing of the venue, dark lines on white or on a transparent
+  background. It is set on the paper under the venue's heading, above the plates, the same in
+  every layout: centred, up to `max-w-3xl` wide, with no border, tilt or shadow whatever the
+  frame, and its caption (if any) centred beneath. It is printed in the look's ink: drawn on white,
+  the ink laid over with `lighten` so only the lines take it, and the whole multiplied onto the
+  paper, so a white background vanishes and a transparent one shows the paper. On dark paper it
+  is inverted, `darken`ed to the ink and `screen`ed on, so its lines are light; it prints dark on
+  white like the rest of the page. A drawing is never a plate, the photo at the top or in the
+  reel, and the link preview takes one only when there is no photograph. It is for line work: a
+  colour painting would come out washed toward the ink.
 - **Place photos** (`guideOnly`) illustrate a place on the Nearby or Travel page: a square
   thumbnail, cropped to its center, beside the place's name. The same sources and credit rules apply, with captions
   and credits listed once at the foot of the page instead of under each thumbnail.
