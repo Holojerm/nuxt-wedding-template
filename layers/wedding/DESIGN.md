@@ -237,7 +237,7 @@ with the invitation line written across it.
      private events it would tell the guests who are not invited to them.
   7. The divider and the story, if there is one, then the letters card, both centred too.
 
-  **With What, When and Where on it**, the page opens on that row, as wide as on the home page, in place of
+  **With What, When and Where on it**, the page opens on that row, across the page up to 72rem, in place of
   2 to 4: Where already names the venue, and a second picture of it would say it twice. Then:
   - One quiet line, `text-sm` and muted: the address as a map link and "About the venue", if the couple gave
     them, side by side where they fit. Guests still need the way there.
