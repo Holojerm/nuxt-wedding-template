@@ -164,7 +164,7 @@ with the invitation line written across it.
   photos (a photo booth strip, say) are kept off the venue plates while the layout is `reel`, so
   the band is where they are shown properly and its first pass carries their alt text; unmarked
   ones are still plates below, which carry it, and the band is hidden from screen readers.
-  On the `cover` the plates are on another page, so the band always carries the alt text.
+  On the `cover` there are no plates, so the band always carries the alt text.
   Repeats are always hidden. One photo fills the band and stands still. With no photo at all the
   top is drawn as `formal`.
 - **Motion:** CSS only. One pass is the photos repeated to at least twelve tiles, each at least a
@@ -194,11 +194,27 @@ with the invitation line written across it.
   the contact line and the site's links, as its names and date would repeat the page. The band's
   photos are chosen as for `reel`. With none, the line is written in the ink on the paper, under the
   look's ornament.
-- **Details** (`/details`) takes the Schedule tab's place and holds what the home page left out: Today
-  on the wedding weekend, the venue with its address, links, drawing and plates, the schedule, the
-  letters card, and last the story, if there is one. A couple with no story gets no empty section.
-  Links at its top jump to each. `/schedule` redirects to it, and in every other layout `/details`
-  redirects to `/schedule`, so no shared link breaks when a couple changes their look either way.
+- **Details** (`/details`) takes the Schedule tab's place and holds what the home page left out, set
+  down the centre line like the invitation. It opens straight on the venue: no page title, label or
+  jump links. In order:
+  1. Today, on the days of the wedding only.
+  2. One picture, large: the one given the page (Imagery › Tab pictures), else the first drawing, else
+     the first plate. With none, the page opens on the venue's name. No other plate is shown here.
+  3. The venue's name (the `<h1>`), its address as a map link, and "About the venue".
+  4. The divider (Motifs).
+  5. The schedule: each day once, in small spaced capitals, then its events, each a start time in the
+     same capitals, its name in the display face at `text-4xl`, and its note in italics. No boxes, tints
+     or side rules. The place is left out when it is the venue above; a room of it is named alone, and a
+     place elsewhere is one small line that opens the maps app. Dress, if given, is a line like it. Its
+     heading, "Schedule", is only for screen readers.
+  6. RSVP and Add to calendar, in capitals like the tabs, then one quiet line: "Invited to something not
+     listed here? It will be on your RSVP." It is on every site, because shown only where there are
+     private events it would tell the guests who are not invited to them.
+  7. The divider and the story, if there is one, then the letters card, both centred too.
+
+  `/schedule` redirects to it, and in every other layout `/details` redirects to `/schedule`, so no
+  shared link breaks when a couple changes their look either way.
+- **No section numbers** on any page (`numbersSections()`). A label keeps its words ("6 places").
 
 ### Presets
 
@@ -312,12 +328,16 @@ verify. There is no color-mode toggle.
 Used sparingly. Each one has a job beyond decoration.
 
 - **Wall label** (`WeddingLabel`): a small uppercase eyebrow, optionally numbered like a
-  catalogue plate (`No. 02 — The weekend`). It marks sections and is decorative; the real
-  heading always follows it.
+  catalogue plate (`No. 02 — The weekend`), in every layout but `cover`. It marks sections and is
+  decorative; the real heading always follows it. The schedule's label comes from its public events'
+  dates (`scheduleLabel()`): "The day", "The weekend" for several days with a Saturday or Sunday
+  among them, and "The celebrations" for several without.
 - **Event placard** (`WeddingEventCard`): an event set out in a museum label's order —
   title, time, place, dress, note — on an elevated card (R12). `formal` gives it a 2px primary
   rule on the left, `relaxed` rounds it, `spare` leaves one line, `lush` frames it.
 - **Ornament** (`WeddingOrnament`): at the head of the home page, each section and the footer.
+- **Divider** (`WeddingDivider`): between the parts of the `cover` layout's Details page. It is the
+  look's ornament, or two hairlines and a small diamond in the trim where the look has none.
 - **Draft ribbon**: an inverted bar at the very top while the wedding's `placeholders` list is
   non-empty, so nobody mistakes placeholder copy for the real date.
 
@@ -392,7 +412,8 @@ of it:
   Layout), at the band's height and cropped to a shape between 3:4 and 3:2; any shape works.
 - **Drawings** (`drawing`): a line drawing of the venue, dark lines on white or on a transparent
   background. It is set on the paper under the venue's heading, above the plates, the same in
-  every layout: centred, up to `max-w-3xl` wide, with no border, tilt or shadow whatever the
+  every layout but `cover`, whose Details page opens on one picture (Looks › Layout): centred, up to
+  `max-w-3xl` wide, with no border, tilt or shadow whatever the
   frame, and its caption (if any) centred beneath. It is printed in the look's ink: drawn on white,
   the ink laid over with `lighten` so only the lines take it, and the whole multiplied onto the
   paper, so a white background vanishes and a transparent one shows the paper. On dark paper it
@@ -402,12 +423,16 @@ of it:
   colour painting would come out washed toward the ink.
 - **Tab pictures** (`tab`): a home page picture that opens Details, Travel, Nearby, Registry or FAQ
   instead, one a tab. It comes right under the page's title, before the intro, which can run to a
-  dozen lines on a phone (on Details, under the links to its sections). Its height is capped so
-  the words start on a phone's first screen, or just below it under the tall `cover` header.
-  It is never cropped, at most 28% of the screen tall (10 to 18rem), and centred with its caption
-  beneath, or hung from the left in `spare`. A photograph wears the look's frame, with no plate
-  number; a `drawing` is set on the paper in the ink, as above. On Travel the venue card then goes
-  under the map from `lg`, so the two columns stay even.
+  dozen lines on a phone (on the `cover` layout's Details, which has no title, it comes first). It is
+  never cropped, and is centred with its caption beneath, or hung from the left in `spare`. A
+  photograph wears the look's frame, with no plate number; a `drawing` is set on the paper in the
+  ink, as above.
+  - **In `cover` it is large**: 38rem wide, or the page less its margins on a phone, and at most 72% of
+    the screen tall (16 to 38rem). On Travel and Nearby the title and the picture stand above the two
+    columns, over the intro and the map, and from `lg` the title is centred over the picture.
+  - **In the other layouts it is small**: at most 28% of the screen tall (10 to 18rem), so the words
+    start on a phone's first screen. On Travel the venue card then goes under the map from `lg`, so
+    the two columns stay even.
   - It is shown there and nowhere else: not on the home page, not under "The venue", and not in the
     reel, whatever else it is marked. The link preview does not change.
   - "Details" is the page with the schedule, so it is Schedule in every layout but `cover`, and a
@@ -444,7 +469,7 @@ get there. It reads whole with no map, photos or `area`, as most couples start w
 - **Opening:** the title, the intro, links to the two sections, then the venue card (name, address,
   Open in Maps, About the venue). With a map, the card carries the venue's heart, and the map of
   the venue and the places to stay sits beside it from `lg`, or above it when a picture opens the
-  page (Imagery › Tab pictures).
+  page in a layout other than `cover` (Imagery › Tab pictures).
 - **Where to stay** comes first, right under the map its pins point to: numbered place rows, with
   "Book a room" for the `url`.
 - **Getting there** stays words, one bordered line each, two columns from `md`. A station or an

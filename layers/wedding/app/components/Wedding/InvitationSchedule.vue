@@ -1,0 +1,33 @@
+<script setup lang="ts">
+import type { WeddingConfig } from '../../../shared/utils/wedding-types'
+
+// The public events of the `cover` layout's Details page, each day named once.
+// The line at the end is on every site, private events or not: shown only where
+// there are some, it would tell the guests who are not invited to them.
+const props = defineProps<{ wedding: WeddingConfig }>()
+const days = computed(() => scheduleDays(props.wedding))
+</script>
+
+<template>
+  <section aria-labelledby="weekend">
+    <h2 id="weekend" class="sr-only">Schedule</h2>
+    <div class="flex flex-col gap-14">
+      <div
+        v-for="day in days"
+        :key="day.date"
+        role="group"
+        :aria-labelledby="`day-${day.date}`"
+        class="flex flex-col gap-9"
+      >
+        <p :id="`day-${day.date}`" class="text-sm uppercase tracking-[0.18em] text-secondary">
+          {{ day.label }}
+        </p>
+        <WeddingInvitationEvent v-for="event in day.events" :key="event.id" :event="event" />
+      </div>
+    </div>
+    <WeddingScheduleActions caps class="mt-12 justify-center" />
+    <p class="mt-8 text-sm text-balance text-muted">
+      Invited to something not listed here? It will be on your RSVP.
+    </p>
+  </section>
+</template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The couple's story: on the home page, or on Details in the `cover` layout.
+// The couple's story, on the home page. The `cover` layout's is InvitationStory.vue, on Details.
 defineProps<{ story: string[]; number: number }>()
 </script>
 
