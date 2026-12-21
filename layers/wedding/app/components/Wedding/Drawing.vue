@@ -13,7 +13,9 @@ const dark = computed(() => isDarkPaper(wedding.look.palette))
 <template>
   <figure class="mx-auto flex w-full max-w-3xl flex-col items-center gap-3">
     <div class="wedding-drawing" :class="{ 'wedding-drawing-dark': dark }">
+      <!-- No onerror: on the server NuxtImg writes an inline one, which a strict CSP blocks. -->
       <NuxtImg
+        :onerror="null"
         :src="photo.src"
         :width="photo.width"
         :height="photo.height"
