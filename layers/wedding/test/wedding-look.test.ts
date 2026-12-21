@@ -210,6 +210,12 @@ describe('the rest of a look', () => {
     expect(describeLook(PRESET_LOOKS.keepsake).join(' ')).toMatch(/classic script.*endless row/)
   })
 
+  it('says what the cover does with the home page, the tabs and the schedule', () => {
+    const words = describeLook({ ...PRESET_LOOKS.keepsake, type: 'engraved', layout: 'cover' }).join(' ')
+    expect(words).toMatch(/Type: .*classic script.*Libre Baskerville.*spaced capitals/)
+    expect(words).toMatch(/Layout: .*tabs in a row underneath.*only a cover.*Details tab/)
+  })
+
   it('holds for every wedding this repo serves', () => {
     for (const wedding of Object.values(weddings)) {
       expect(lookProblems(wedding.look)).toEqual([])

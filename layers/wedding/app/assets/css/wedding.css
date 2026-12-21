@@ -173,7 +173,7 @@
 }
 
 /* ── Type ─────────────────────────────────────────────────────────────────
- * Seven voices from five families. Each sets its faces, its corners and, where
+ * Eight voices from six families. Each sets its faces, its corners and, where
  * the letters run wide or small, its own display sizes. The families are
  * declared on `font-family` as well as in the variables because @nuxt/fonts
  * finds and self-hosts only what it reads there. */
@@ -235,8 +235,13 @@
 }
 
 :root[data-wedding-type='handwritten'] {
-  --font-display: 'Pinyon Script', 'Snell Roundhand', 'Segoe Script', cursive;
   --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+}
+:root[data-wedding-type='engraved'] {
+  --font-sans: 'Libre Baskerville', ui-serif, Georgia, serif;
+}
+:root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved']) {
+  --font-display: 'Pinyon Script', 'Snell Roundhand', 'Segoe Script', cursive;
   --ui-radius: 0.5rem;
   /* A roundhand's lowercase is a third of its size (Figtree's is half), and its
    * hairlines vanish when small, so every display size is set larger. */
@@ -262,6 +267,9 @@
   )
   body {
   font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+}
+:root[data-wedding-type='engraved'] body {
+  font-family: 'Libre Baskerville', ui-serif, Georgia, serif;
 }
 :root[data-wedding-type='bookish'] :is(h1, h2, h3, .wedding-display) {
   font-family: 'Cormorant Garamond', ui-serif, Georgia, serif;
@@ -300,7 +308,7 @@
   font-weight: 500;
   letter-spacing: -0.035em;
 }
-:root[data-wedding-type='handwritten'] :is(h1, h2, h3, .wedding-display) {
+:root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved']) :is(h1, h2, h3, .wedding-display) {
   font-family: 'Pinyon Script', 'Snell Roundhand', 'Segoe Script', cursive;
   font-weight: 400;
   font-style: normal;
@@ -311,7 +319,7 @@
    * below, so lines need a little room; the J's swash reaches back 0.26em. */
   line-height: 1.3;
 }
-:root[data-wedding-type='handwritten'] .wedding-names {
+:root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved']) .wedding-names {
   line-height: 1.2;
 }
 /* The header is 4rem tall and clips at two lines, and Pinyon needs a 1.4 leading
@@ -320,7 +328,7 @@
  * tablet, whatever its length (an M is twice an l), so none is larger until 64rem.
  * A long first name is fitted to the room rather than broken, and below 1.25rem
  * the hairlines break up, so it never goes smaller. */
-:root[data-wedding-type='handwritten'] header .wedding-display {
+:root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved']) header .wedding-display {
   font-size: clamp(
     1.25rem,
     calc((100vw - 12rem) / (var(--wedding-longest) * var(--wedding-em))),
@@ -331,10 +339,10 @@
   padding-inline-start: 0.15em;
 }
 @media (width >= 64rem) {
-  :root[data-wedding-type='handwritten'] header .wedding-display {
+  :root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved']) header .wedding-display {
     font-size: var(--text-3xl);
   }
-  :root[data-wedding-type='handwritten'] header .wedding-wordmark {
+  :root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved']) header .wedding-wordmark {
     font-size: var(--text-2xl);
   }
 }
@@ -348,14 +356,14 @@
   font-weight: 400;
 }
 /* Written in the same hand and the same ink as the names, as on an engraved card. */
-:root[data-wedding-type='handwritten'] .wedding-and {
+:root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved']) .wedding-and {
   font-style: normal;
   color: inherit;
 }
 /* Pinyon's own "&" reads as a cross with a loop, so the one between the names is
  * EB Garamond's upright roman, sized to the script's lowercase and leaned to its
  * slant (its italic "&" is another, flourished shape). DESIGN.md › Type. */
-:root[data-wedding-type='handwritten'] .wedding-ampersand {
+:root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved']) .wedding-ampersand {
   display: inline-block;
   font-family: 'EB Garamond', ui-serif, Georgia, serif;
   font-size: 0.66em;
@@ -540,7 +548,7 @@
   }
 }
 /* Set that tight, a script's capitals would run into the tails above. */
-:root[data-wedding-type='handwritten'][data-wedding-layout='spare'] .wedding-names {
+:root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved'])[data-wedding-layout='spare'] .wedding-names {
   line-height: 1.15;
 }
 :root[data-wedding-layout='spare'] .wedding-column {
@@ -674,7 +682,7 @@
 }
 /* The line is set as large as two lines of it allow, between the size of a
  * heading and the size of the names, and wraps evenly when it needs more. */
-.wedding-reel-words {
+:is(.wedding-reel-words, .wedding-cover-words) {
   --wedding-line-room: min(100cqi - 3rem, 64rem);
   max-width: var(--wedding-line-room);
   font-size: clamp(
@@ -686,6 +694,8 @@
   text-align: center;
   text-wrap: balance;
   overflow-wrap: anywhere;
+}
+.wedding-reel-words {
   /* Words on a photo, white whatever the palette. design-check-ignore */
   color: #fff;
   text-shadow:
@@ -693,7 +703,7 @@
     0 0 1.5rem rgb(0 0 0 / 0.5);
 }
 @media (width >= 40rem) {
-  .wedding-reel-words {
+  :is(.wedding-reel-words, .wedding-cover-words) {
     font-size: clamp(
       var(--text-3xl),
       calc(2 * (var(--wedding-line-room)) / (var(--wedding-line-chars) * var(--wedding-em, 0.56))),
@@ -701,12 +711,13 @@
     );
   }
 }
-:root[data-wedding-type='handwritten'] .wedding-reel-words {
+:root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved'])
+  :is(.wedding-reel-words, .wedding-cover-words) {
   line-height: 1.3;
 }
 /* A roundhand's hairlines are a fraction of a stroke's width, so the photos under
  * them are darkened further. */
-:root[data-wedding-type='handwritten'] .wedding-reel::after {
+:root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved']) .wedding-reel::after {
   background: rgb(0 0 0 / 0.6);
 }
 :root[data-wedding-layout='reel'] .wedding-names {
@@ -740,6 +751,84 @@
   .wedding-reel-words {
     color: inherit;
     text-shadow: none;
+  }
+}
+
+/* cover: the names over a row of tabs, and a home page that is the reel's band,
+ * the date and one button. Only the tabs stick, so the names scroll away and the
+ * bar a phone keeps is no taller than the other layouts'. */
+:root[data-wedding-layout='cover'] {
+  --ui-header-height: 3.5rem;
+}
+/* A little shorter than the reel's, as the header above it is taller: the band and
+ * the RSVP button still share the first screen. */
+@media screen {
+  :root[data-wedding-layout='cover'] .wedding-reel {
+    min-height: clamp(17rem, 47svh, 38rem);
+  }
+}
+/* On one line wherever that leaves it readable, else evenly over two. The room is
+ * its own row, so no button takes any of it; the longest name is never broken. */
+:root[data-wedding-layout='cover'] header .wedding-title {
+  --wedding-title-size: var(--text-4xl);
+  --wedding-title-room: (100vw - 2.5rem);
+  display: inline-block;
+  max-width: 100%;
+  padding-inline: 0.15em;
+  font-size: min(
+    max(
+      1.5rem,
+      min(
+        var(--wedding-title-size),
+        calc(var(--wedding-title-room) / (var(--wedding-title-chars) * var(--wedding-em, 0.56)))
+      )
+    ),
+    calc(var(--wedding-title-room) / (var(--wedding-longest) * var(--wedding-em, 0.56)))
+  );
+  line-height: 1.25;
+  text-wrap: balance;
+}
+@media (width >= 40rem) {
+  :root[data-wedding-layout='cover'] header .wedding-title {
+    --wedding-title-size: var(--text-5xl);
+  }
+}
+/* Baskerville's capitals are broad, so in the tabs they are set smaller and further apart. */
+:root[data-wedding-type='engraved'] .wedding-tabs :is(a, button) {
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+}
+/* On a phone the menu is the tabs, so it takes their lettering rather than the script's. */
+:root[data-wedding-type='engraved'] :is(.wedding-menu a, .wedding-menu-title) {
+  font-family: 'Libre Baskerville', ui-serif, Georgia, serif;
+  font-size: var(--text-lg);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+:root[data-wedding-type='engraved'] h2.wedding-menu-title {
+  font-size: var(--text-sm);
+}
+/* With no photos the line is written on the paper, in the ink. */
+.wedding-cover-paper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  min-height: clamp(17rem, 44svh, 32rem);
+  padding: 4rem 1.5rem 1rem;
+  container-type: inline-size;
+}
+.wedding-cover-words {
+  color: var(--ui-text-highlighted);
+}
+.wedding-cover-date {
+  font-size: var(--text-lg);
+  letter-spacing: 0.16em;
+}
+@media (width >= 48rem) {
+  :root[data-wedding-layout='cover'] .wedding-column-head {
+    padding-inline: 1.5rem;
   }
 }
 

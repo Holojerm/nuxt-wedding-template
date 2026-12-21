@@ -272,7 +272,7 @@ function answerFor(g: InvitationView['household']['guests'][number], eventId: st
         :url="wedding.letters.url"
         :opens-on="wedding.letters.opensOn"
       />
-      <UButton :to="url('/schedule')" size="xl" variant="link">See the schedule</UButton>
+      <UButton :to="url(schedulePage(wedding).path)" size="xl" variant="link">See the schedule</UButton>
     </div>
   </section>
 </template>

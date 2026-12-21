@@ -31,9 +31,13 @@ export type WeddingType =
   | 'poster'
   | 'plain'
   | 'handwritten'
+  | 'engraved'
+/** The voices whose names and headings are Pinyon Script. */
+export const isScript = (type: WeddingType): boolean =>
+  type === 'handwritten' || type === 'engraved'
 export type WeddingOrnament = 'none' | 'rules' | 'sprig' | 'deco' | 'scallop' | 'stars' | 'waves'
 export type WeddingFrame = 'mat' | 'plain' | 'arch' | 'print'
-export type WeddingLayout = 'formal' | 'relaxed' | 'spare' | 'lush' | 'reel'
+export type WeddingLayout = 'formal' | 'relaxed' | 'spare' | 'lush' | 'reel' | 'cover'
 
 export interface WeddingLook {
   /** What the couple calls it. Never drawn on the site. */
@@ -72,6 +76,8 @@ export const LOOK_CHOICES = {
       'One clean sans for everything, in sentence case. Modern and calm, like a gallery or an architect.',
     handwritten:
       'The names and headings in a smooth, classic script, a formal roundhand like an engraved invitation, over a friendly sans for everything else. Elegant and romantic. Rounded corners.',
+    engraved:
+      'The names and headings in the same classic script as handwritten, with everything else in Libre Baskerville, a traditional book serif, and the tabs, dates and small labels in its spaced capitals. Like a printed invitation, and the most traditional of the set. Rounded corners.',
   },
   ornament: {
     none: 'No ornament: space and hairlines only.',
@@ -95,6 +101,7 @@ export const LOOK_CHOICES = {
     spare: 'Very large names at the left, wide empty space, no tinted boxes: lines only.',
     lush: 'The top and the foot of the page are filled with the accent color and the first photo overlaps the edge. Centered, framed cards.',
     reel: 'A band of the couple’s photos (the ones marked for it, or else every home page photo) across the top of the home page, edge to edge and about half the screen tall, drifting slowly left to right in an endless row. The invitation line is written large in white straight across them, and the names, date and RSVP sit centered beneath. A button pauses the photos, and they stand still for anyone whose phone asks for less motion; a single photo fills the band and stays still. Without photos it is the formal layout.',
+    cover: 'The names centered at the top of every page with the tabs in a row underneath. The home page is only a cover: the reel arrangement’s band of drifting photos with the invitation line across it, then the date and one RSVP button. Without photos the line is written large on the paper instead. A Details tab takes the place of Schedule and holds the venue, its photos, the schedule and the story, if there is one. Links to the schedule page still work.',
   },
 } as const satisfies {
   palette: Record<Extract<WeddingPalette, string>, string>
