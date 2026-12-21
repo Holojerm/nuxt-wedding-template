@@ -4,7 +4,10 @@ import type { WeddingPhoto } from '../../../shared/utils/wedding-types'
 // A drawing set on the page's paper, unframed and in the look's ink, whatever
 // its own background (white or transparent) and whatever the paper.
 // DESIGN.md › Imagery. `sizes` follows WeddingPlate's rule: a screen on every entry.
-defineProps<{ photo: WeddingPhoto }>()
+withDefaults(defineProps<{ photo: WeddingPhoto; eager?: boolean; sizes?: string }>(), {
+  eager: false,
+  sizes: 'lg:100vw xl:100vw xxl:100vw 3xl:768px',
+})
 
 const wedding = useWedding()
 const dark = computed(() => isDarkPaper(wedding.look.palette))
@@ -19,10 +22,11 @@ const dark = computed(() => isDarkPaper(wedding.look.palette))
         :src="photo.src"
         :width="photo.width"
         :height="photo.height"
-        sizes="lg:100vw xl:100vw xxl:100vw 3xl:768px"
+        :sizes="sizes"
         format="auto"
         :alt="photo.alt"
-        loading="lazy"
+        :loading="eager ? 'eager' : 'lazy'"
+        :fetchpriority="eager ? 'high' : 'auto'"
         decoding="async"
         class="block h-auto w-full"
       />

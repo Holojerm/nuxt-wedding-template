@@ -66,6 +66,14 @@ above the plates, in every layout, and printed in the look's ink, so it sits on 
 paper included. A drawing is never a plate, the photo at the top or in the reel, and the link
 preview uses it only when there is no photograph. See [`DESIGN.md › Imagery`](DESIGN.md#imagery).
 
+To open a tab with one of the home page's pictures, give it `tab: 'details'`, `'travel'`, `'nearby'`,
+`'registry'` or `'faq'`. It then shows near the top of that page and nowhere else, never in the
+reel, framed as the look says or, with `drawing: true`, in the ink. `'details'` is the page with the
+schedule, whichever name the layout gives it. A tab has one picture: `bun run test` fails if two name
+the same one. A host that stores photos can check them with `photoTabProblems()`, move one with
+`withPhotoTab()` (the picture that had the tab goes back to the home page), and list the tabs a site
+has, by the names guests see, with `photoTabs()`.
+
 ## Admin access
 
 `/manage` is unlocked by a per-wedding token. Only its SHA-256 is committed. Create a token,
