@@ -71,7 +71,7 @@ const CENTERED = new Set(['formal', 'lush', 'reel'])
             :style="{ '--wedding-longest': longest }"
           >
             {{ wedding.couple.first }}
-            <span class="wedding-and wedding-ampersand italic text-primary">&amp;</span>
+            <span class="wedding-and italic text-primary">&amp;</span>
             {{ wedding.couple.second }}
           </h1>
           <h1

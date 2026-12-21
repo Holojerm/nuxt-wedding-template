@@ -93,7 +93,7 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
           :class="longTitle ? 'wedding-wordmark text-xl lg:text-2xl' : 'text-2xl'"
           :style="{ '--wedding-longest': longestWord(wedding.title) }"
         >
-          <WeddingNames :wedding="wedding" />
+          {{ wedding.title }}
         </NuxtLink>
 
         <nav aria-label="Wedding" class="hidden shrink-0 items-center gap-4 md:flex lg:gap-6">
@@ -142,7 +142,7 @@ const dateLine = computed(() => (wedding.date ? formatPlainDate(wedding.date) : 
         <template v-if="!bare">
           <WeddingOrnament class="mb-4" />
           <p class="wedding-display text-3xl text-highlighted">
-            <WeddingNames :wedding="wedding" />
+            {{ wedding.title }}
           </p>
           <p class="wedding-caps text-sm uppercase tracking-widest text-muted">
             {{ dateLine }} · {{ wedding.venue.name }}

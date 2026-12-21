@@ -32,9 +32,6 @@ export type WeddingType =
   | 'plain'
   | 'handwritten'
   | 'engraved'
-/** The voices whose names and headings are Pinyon Script. */
-export const isScript = (type: WeddingType): boolean =>
-  type === 'handwritten' || type === 'engraved'
 export type WeddingOrnament = 'none' | 'rules' | 'sprig' | 'deco' | 'scallop' | 'stars' | 'waves'
 export type WeddingFrame = 'mat' | 'plain' | 'arch' | 'print'
 export type WeddingLayout = 'formal' | 'relaxed' | 'spare' | 'lush' | 'reel' | 'cover'

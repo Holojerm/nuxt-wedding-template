@@ -232,12 +232,6 @@ export function formatPlainDate(date: string): string {
 export const longestWord = (text: string): number =>
   Math.max(1, ...text.split(/[\s-]+/).map((word) => [...word].length))
 
-/** The names either side of the "&" that joins them, or null when a title is not written that way. */
-export const splitAmpersand = (title: string): [string, string] | null => {
-  const names = title.trim().split(/\s+&\s+/)
-  return names.length === 2 && names[0] && names[1] ? [names[0], names[1]] : null
-}
-
 /** Enough to catch a slip of the thumb before sending; the server's check is stricter. */
 export const looksLikeEmail = (s: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim())
 
