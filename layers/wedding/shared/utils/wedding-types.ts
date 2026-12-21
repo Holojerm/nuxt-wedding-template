@@ -56,8 +56,8 @@ export interface WeddingPhoto {
   /** Kept off the home page: shown only by the Nearby place or place to stay that names it. */
   guideOnly?: boolean
   /**
-   * Scrolls behind the names when the layout is `reel`, instead of standing as a plate lower on
-   * the home page. With no photo marked, the reel shows every home page photo and the plates stay.
+   * Scrolls in the band of photos at the top when the layout is `reel`, instead of standing as a
+   * plate lower on the home page. With no photo marked, the reel shows every home page photo and the plates stay.
    */
   reel?: boolean
 }

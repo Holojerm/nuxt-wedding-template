@@ -20,6 +20,7 @@ import {
   heroPhoto,
   homePhotos,
   platePhotos,
+  reelPass,
   reelPhotos,
   weddingForHost,
 } from '../shared/utils/wedding'
@@ -171,6 +172,29 @@ describe('the photos on the home page', () => {
   it('never shows a guide photo, and has no reel without photos', () => {
     expect(srcs(reelPhotos(looking('reel', [photo('/g.jpg', { guideOnly: true, reel: true })])))).toEqual([])
     expect(reelPhotos(looking('reel', []))).toEqual([])
+  })
+
+  it('repeats the reel to a pass wider than any window, each photo in its own shape', () => {
+    const wide = photo('/wide.jpg', { width: 1920, height: 1282 })
+    const pass = reelPass([...booth, wide])
+    expect(pass.moving).toBe(true)
+    expect(pass.tiles).toHaveLength(12)
+    expect(srcs(pass.tiles.map((t) => t.photo)).slice(0, 4)).toEqual([
+      '/booth-1.jpg',
+      '/booth-2.jpg',
+      '/wide.jpg',
+      '/booth-1.jpg',
+    ])
+    // A strip three times as tall as it is wide is held to 3:4; a landscape photo keeps its own.
+    expect(pass.tiles.slice(0, 3).map((t) => t.shape)).toEqual([0.75, 0.75, 1.498])
+    expect(pass.span).toBeCloseTo(4 * (0.75 + 0.75 + 1.498), 1)
+    expect(reelPass([...booth, ...booth, ...booth, ...booth, ...booth]).tiles).toHaveLength(20)
+  })
+
+  it('stands a single reel photo still across the band', () => {
+    const pass = reelPass([booth[0]!])
+    expect(pass.moving).toBe(false)
+    expect(pass.tiles).toHaveLength(1)
   })
 
   it('treats a marked photo as any other in the other layouts', () => {
