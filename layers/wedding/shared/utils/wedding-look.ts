@@ -63,7 +63,7 @@ export const LOOK_CHOICES = {
     stationery:
       'A soft, warm serif over a friendly sans. Like a letterpress card. Gently rounded corners.',
     italic:
-      'The fine old-style serif set in flowing italics. Romantic, and easier to read than the handwritten script.',
+      'The fine old-style serif set in flowing italics. Romantic, and easier to read than the script.',
     marquee:
       'Widely spaced geometric capitals. Art deco, city hall, black tie, or modernist. Sharp corners.',
     poster:
@@ -71,7 +71,7 @@ export const LOOK_CHOICES = {
     plain:
       'One clean sans for everything, in sentence case. Modern and calm, like a gallery or an architect.',
     handwritten:
-      'The names and headings in a loose, handwritten script, as if written with a felt-tip pen, over a friendly sans for everything else. Personal and casual. Rounded corners.',
+      'The names and headings in a smooth, classic script, a formal roundhand like an engraved invitation, over a friendly sans for everything else. Elegant and romantic. Rounded corners.',
   },
   ornament: {
     none: 'No ornament: space and hairlines only.',

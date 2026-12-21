@@ -235,18 +235,19 @@
 }
 
 :root[data-wedding-type='handwritten'] {
-  --font-display: 'Homemade Apple', 'Segoe Script', 'Bradley Hand', cursive;
+  --font-display: 'Pinyon Script', 'Snell Roundhand', 'Segoe Script', cursive;
   --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
   --ui-radius: 0.5rem;
-  /* The script's lowercase is as tall as most faces' capitals, so it is set smaller. */
-  --text-2xl: 1.25rem;
-  --text-3xl: 1.5rem;
-  --text-4xl: 1.75rem;
-  --text-5xl: 2.25rem;
-  --text-6xl: 2.75rem;
-  --text-8xl: 4.5rem;
-  /* Measured on long names (Christopher 0.59, Bartholomew 0.67), plus the slant's overhang. */
-  --wedding-em: 0.74;
+  /* A roundhand's lowercase is a third of its size (Figtree's is half), and its
+   * hairlines vanish when small, so every display size is set larger. */
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 2.75rem;
+  --text-5xl: 3.5rem;
+  --text-6xl: 4.25rem;
+  --text-8xl: 7rem;
+  /* Measured on long names (Christopher 0.36, Bartholomew 0.43), plus the slant's overhang. */
+  --wedding-em: 0.5;
 }
 
 :root:is([data-wedding-type='bookish'], [data-wedding-type='marquee']) body {
@@ -300,27 +301,50 @@
   letter-spacing: -0.035em;
 }
 :root[data-wedding-type='handwritten'] :is(h1, h2, h3, .wedding-display) {
-  font-family: 'Homemade Apple', 'Segoe Script', 'Bradley Hand', cursive;
+  font-family: 'Pinyon Script', 'Snell Roundhand', 'Segoe Script', cursive;
   font-weight: 400;
   font-style: normal;
   /* One weight and no italic: a browser's slanted or emboldened copy would smear it. */
   font-synthesis: none;
   letter-spacing: 0;
-  /* Its loops reach 1.3em above the baseline and 0.85em below, so lines need room. */
-  line-height: 1.6;
+  /* Its capitals and ascenders reach 0.86em above the baseline and its tails 0.38em
+   * below, so lines need a little room; the J's swash reaches back 0.26em. */
+  line-height: 1.3;
 }
 :root[data-wedding-type='handwritten'] .wedding-names {
-  line-height: 1.45;
+  line-height: 1.2;
 }
-/* The header clips at two lines, which would cut the loops off at a tighter leading,
- * and a long first name is fitted to the room the buttons leave rather than broken. */
+/* The header is 4rem tall and clips at two lines, and Pinyon needs a 1.4 leading
+ * to keep its capitals' flourishes inside the clip: so a title is set at most
+ * 1.375rem when it may take two lines (a long one, or on a phone), and a long
+ * first name is fitted to the room the buttons leave rather than broken. Below
+ * 1.25rem the hairlines break up, so it never goes smaller. */
 :root[data-wedding-type='handwritten'] header .wedding-display {
-  font-size: min(var(--text-xl), calc((100vw - 12rem) / (var(--wedding-longest) * var(--wedding-em))));
-  line-height: 1.6;
+  font-size: max(
+    1.25rem,
+    min(var(--text-2xl), calc((100vw - 12rem) / (var(--wedding-longest) * var(--wedding-em))))
+  );
+  line-height: 1.4;
+  /* Room inside the clip for the J's swash. */
+  padding-inline-start: 0.15em;
+}
+:root[data-wedding-type='handwritten'] header .wedding-wordmark {
+  font-size: max(
+    1.25rem,
+    min(1.375rem, calc((100vw - 12rem) / (var(--wedding-longest) * var(--wedding-em))))
+  );
 }
 @media (width >= 48rem) {
   :root[data-wedding-type='handwritten'] header .wedding-display {
-    font-size: var(--text-xl);
+    font-size: var(--text-3xl);
+  }
+  :root[data-wedding-type='handwritten'] header .wedding-wordmark {
+    font-size: 1.375rem;
+  }
+}
+@media (width >= 64rem) {
+  :root[data-wedding-type='handwritten'] header .wedding-wordmark {
+    font-size: var(--text-2xl);
   }
 }
 
@@ -332,16 +356,10 @@
   font-style: normal;
   font-weight: 400;
 }
-/* Its ampersand reads as a small "e": the one in a title is the sans's. */
-:root[data-wedding-type='handwritten'] .wedding-amp {
-  font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.85em;
-  color: var(--ui-primary);
-}
-/* Written in the same hand, a little smaller, as on an envelope. */
+/* Written in the same hand and the same ink as the names, as on an engraved card. */
 :root[data-wedding-type='handwritten'] .wedding-and {
   font-style: normal;
-  line-height: 1.2;
+  color: inherit;
 }
 
 /* ── Ornament ─────────────────────────────────────────────────────────────
@@ -477,9 +495,9 @@
     --wedding-names-size: calc(var(--text-8xl) * 1.6);
   }
 }
-/* Set that tight, a script's loops would run into the line above. */
+/* Set that tight, a script's capitals would run into the tails above. */
 :root[data-wedding-type='handwritten'][data-wedding-layout='spare'] .wedding-names {
-  line-height: 1.3;
+  line-height: 1.15;
 }
 :root[data-wedding-layout='spare'] .wedding-column {
   max-width: var(--ui-container);
@@ -640,7 +658,12 @@
   }
 }
 :root[data-wedding-type='handwritten'] .wedding-reel-words {
-  line-height: 1.6;
+  line-height: 1.3;
+}
+/* A roundhand's hairlines are a fraction of a stroke's width, so the photos under
+ * them are darkened further. */
+:root[data-wedding-type='handwritten'] .wedding-reel::after {
+  background: rgb(0 0 0 / 0.6);
 }
 :root[data-wedding-layout='reel'] .wedding-names {
   --wedding-names-size: var(--text-5xl);
