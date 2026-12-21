@@ -15,8 +15,7 @@ useSeo({
 <template>
   <section class="wedding-column mx-auto max-w-2xl px-4 py-16 sm:px-6">
     <WeddingHeading :level="1" label="The weekend" title="Schedule" />
-    <WeddingSchedule :wedding="wedding" numbered>
-      <WeddingTabPhoto tab="details" class="mt-10" />
-    </WeddingSchedule>
+    <WeddingTabPhoto tab="details" class="mt-8" />
+    <WeddingSchedule :wedding="wedding" numbered />
   </section>
 </template>
