@@ -501,7 +501,12 @@ export function colorName(hex: string): string {
   if (chroma < 0.028) {
     if (L > 0.985 && chroma < 0.004) return 'white'
     if (L > 0.94) return chroma < 0.006 ? 'off-white' : warm ? (chroma > 0.014 ? 'cream' : 'ivory') : 'cool white'
-    if (L < 0.33) return chroma < 0.008 ? 'near-black' : warm ? 'warm near-black' : 'blue-black'
+    if (L < 0.33) {
+      if (chroma < 0.008) return 'near-black'
+      if (warm) return 'warm near-black'
+      if (rosy) return 'plum-black'
+      return hue <= 185 ? 'green-black' : hue <= 290 ? 'blue-black' : 'aubergine-black'
+    }
     const tone = L > 0.8 ? 'pale' : L > 0.6 ? 'soft' : L > 0.42 ? 'mid' : 'dark'
     return `${tone} ${chroma < 0.008 ? 'gray' : warm ? 'warm gray' : 'cool gray'}`
   }

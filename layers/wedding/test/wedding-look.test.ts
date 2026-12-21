@@ -189,6 +189,13 @@ describe('the rest of a look', () => {
     ['#c0512f', 'terracotta'],
     ['#332f2c', 'near-black'],
     ['#83595a', 'brownish mauve'],
+    // Every dark ink with a cool tint was called blue-black, the green ones too.
+    ['#232b22', 'green-black'],
+    ['#1f2a24', 'green-black'],
+    [NAMED_PALETTES['ink-blue'].ink, 'blue-black'],
+    ['#26222f', 'aubergine-black'],
+    ['#2f2329', 'plum-black'],
+    ['#2b2a20', 'warm near-black'],
   ])('calls %s %s', (hex, name) => {
     expect(colorName(hex)).toBe(name)
   })
