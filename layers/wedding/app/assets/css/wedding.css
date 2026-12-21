@@ -545,8 +545,13 @@
  * before its photo arrives, so nothing shifts, and the photo is cropped to it
  * (object-fit), never stretched. The look's frame dresses the plates below, not
  * the band. */
+/* The band is at least this tall and grows with its line, so a long one on a
+ * narrow phone is never cut off; the photos fill whatever height it takes. */
 .wedding-reel {
-  height: clamp(17rem, 52svh, 38rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(17rem, 52svh, 38rem);
   container-type: inline-size;
   /* Shown while the photos load, and behind a still one that is cropped. design-check-ignore */
   background: #2b2724;
@@ -562,9 +567,11 @@
   background: rgb(0 0 0 / 0.5);
 }
 .wedding-reel-track {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
   display: flex;
   width: max-content;
-  height: 100%;
   /* A band height every 9 s: about 50px a second on a phone or a computer. */
   animation: wedding-reel calc(var(--wedding-reel-span) * 9s) linear infinite;
   will-change: transform;
@@ -595,21 +602,19 @@
   flex: 1;
 }
 .wedding-reel-line {
-  position: absolute;
-  inset: 0;
+  position: relative;
   z-index: 10;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 1.5rem;
-  pointer-events: none;
+  width: 100%;
+  /* Clear of the pause button in the corner when a long line fills the band. */
+  padding: 3.5rem 1.5rem;
 }
 /* The line is set as large as two lines of it allow, between the size of a
  * heading and the size of the names, and wraps evenly when it needs more. */
 .wedding-reel-words {
   --wedding-line-room: min(100cqi - 3rem, 64rem);
   max-width: var(--wedding-line-room);
-  pointer-events: auto;
   font-size: clamp(
     var(--text-2xl),
     calc(2 * (var(--wedding-line-room)) / (var(--wedding-line-chars) * var(--wedding-em, 0.56))),
@@ -662,11 +667,8 @@
     display: none;
   }
   .wedding-reel {
-    height: auto;
+    min-height: 0;
     background: none;
-  }
-  .wedding-reel-line {
-    position: static;
   }
   .wedding-reel-words {
     color: inherit;

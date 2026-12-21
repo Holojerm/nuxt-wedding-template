@@ -118,8 +118,9 @@ with the invitation line written across it.
 
 `reel` rules:
 
-- **The band:** one row of photos from edge to edge, under the header, `clamp(17rem, 52svh,
-  38rem)` tall (about half the first screen on a phone or a computer). The photos stand side by
+- **The band:** one row of photos from edge to edge, under the header, at least `clamp(17rem,
+  52svh, 38rem)` tall (about half the first screen on a phone or a computer), and taller when a
+  long line on a narrow phone needs it, so no word is ever cut off. The photos stand side by
   side at the band's height with nothing between or around them, and are cut off at both edges
   of the screen as they pass. The look's frame dresses the plates below, never the band.
 - **The line:** the `tagline`, in the display face, white, centred straight on the photos. No
