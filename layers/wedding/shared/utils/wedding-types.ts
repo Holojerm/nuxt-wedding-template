@@ -160,6 +160,11 @@ export interface WeddingConfig {
   }
   /** A line under the names on the home page. */
   tagline: string
+  /**
+   * A second, short line for the `cover` home page, under the photos, such as "Save the date!".
+   * Left out or empty, nothing is shown; the other layouts ignore it.
+   */
+  announcement?: string
   story: string[]
   events: WeddingEvent[]
   travel: { intro: string; hotels: WeddingHotel[]; gettingThere: string[] }

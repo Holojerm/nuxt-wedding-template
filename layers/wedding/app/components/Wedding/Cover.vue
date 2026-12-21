@@ -2,10 +2,10 @@
 import type { WeddingConfig } from '../../../shared/utils/wedding-types'
 
 // The whole home page in the `cover` layout: the invitation line across the
-// band of photos, the date and one button. What, When and Where take the date's
-// place once a picture stands over one of them. The names are in the header right
-// above it, so here they are only for screen readers and for print, which has
-// no header. DESIGN.md › Looks › Layout.
+// band of photos, the couple's announcement if they wrote one, the date and one
+// button. What, When and Where take the date's place once a picture stands over
+// one of them. The names are in the header right above it, so here they are only
+// for screen readers and for print, which has no header. DESIGN.md › Looks › Layout.
 const props = defineProps<{ wedding: WeddingConfig; dateLine: string; closed: boolean }>()
 const url = useWeddingUrl()
 
@@ -37,6 +37,14 @@ const row = computed(() => homeRowColumns(props.wedding))
         <WeddingStoredText field="tagline" :text="wedding.tagline" />
       </p>
     </div>
+
+    <p
+      v-if="wedding.announcement"
+      class="wedding-cover-announcement wedding-display text-primary"
+      :style="{ '--wedding-line-chars': Math.max(wedding.announcement.length, 12) }"
+    >
+      <WeddingStoredText field="announcement" :text="wedding.announcement" />
+    </p>
 
     <WeddingHomeRow v-if="row.length" :columns="row" />
 

@@ -708,14 +708,15 @@
   padding: 3.5rem 1.5rem;
 }
 /* The line is set as large as two lines of it allow, between the size of a
- * heading and the size of the names, and wraps evenly when it needs more. */
-:is(.wedding-reel-words, .wedding-cover-words) {
+ * heading and the size of the names, and wraps evenly when it needs more. The
+ * cover's announcement shrinks the same way from a size of its own. */
+:is(.wedding-reel-words, .wedding-cover-words, .wedding-cover-announcement) {
   --wedding-line-room: min(100cqi - 3rem, 64rem);
   max-width: var(--wedding-line-room);
   font-size: clamp(
     var(--text-2xl),
     calc(2 * (var(--wedding-line-room)) / (var(--wedding-line-chars) * var(--wedding-em, 0.56))),
-    var(--text-6xl)
+    var(--wedding-line-most, var(--text-6xl))
   );
   line-height: 1.25;
   text-align: center;
@@ -730,16 +731,16 @@
     0 0 1.5rem rgb(0 0 0 / 0.5);
 }
 @media (width >= 40rem) {
-  :is(.wedding-reel-words, .wedding-cover-words) {
+  :is(.wedding-reel-words, .wedding-cover-words, .wedding-cover-announcement) {
     font-size: clamp(
       var(--text-3xl),
       calc(2 * (var(--wedding-line-room)) / (var(--wedding-line-chars) * var(--wedding-em, 0.56))),
-      var(--text-8xl)
+      var(--wedding-line-most, var(--text-8xl))
     );
   }
 }
 :root:is([data-wedding-type='handwritten'], [data-wedding-type='engraved'])
-  :is(.wedding-reel-words, .wedding-cover-words) {
+  :is(.wedding-reel-words, .wedding-cover-words, .wedding-cover-announcement) {
   line-height: 1.3;
 }
 /* A roundhand's hairlines are a fraction of a stroke's width, so the photos under
@@ -781,9 +782,9 @@
   }
 }
 
-/* cover: the names over a row of tabs, and a home page that is the reel's band,
- * the date and one button. Only the tabs stick, so the names scroll away and the
- * bar a phone keeps is no taller than the other layouts'. */
+/* cover: the names over a row of tabs, and a home page that is the reel's band, an
+ * announcement if there is one, the date and one button. Only the tabs stick, so the
+ * names scroll away and the bar a phone keeps is no taller than the other layouts'. */
 :root[data-wedding-layout='cover'] {
   --ui-header-height: 3.5rem;
 }
@@ -854,6 +855,19 @@
 }
 .wedding-cover-words {
   color: var(--ui-text-highlighted);
+}
+/* The couple's announcement, between the band and what follows it, which brings the
+ * space below. Full width, so a box to edit it in is too. */
+.wedding-cover-announcement {
+  --wedding-line-most: var(--text-4xl);
+  width: 100%;
+  margin: 2.5rem auto 0;
+}
+@media (width >= 40rem) {
+  .wedding-cover-announcement {
+    --wedding-line-most: var(--text-6xl);
+    margin-top: 3.25rem;
+  }
 }
 .wedding-cover-date {
   font-size: var(--text-lg);
