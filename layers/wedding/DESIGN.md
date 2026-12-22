@@ -48,7 +48,7 @@ printed back as hex, and the rest are keys.
 | --- | --- | --- |
 | `palette` | `brick`, `ink-blue`, or four hex colors | `wedding.css` for the named two, `lookCss()` for the rest |
 | `type` | `bookish` `stationery` `italic` `marquee` `poster` `plain` `handwritten` `engraved` | `wedding.css` › Type |
-| `ornament` | `none` `rules` `sprig` `deco` `scallop` `stars` `waves` | `components/Wedding/Ornament.vue` |
+| `ornament` | `none` `rules` `sprig` `deco` `scallop` `stars` `waves` `ribbon` | `components/Wedding/Ornament.vue`; `ribbon` in `RibbonFrame.vue` |
 | `frame` | `mat` `plain` `arch` `print` | `wedding.css` › Photo frames |
 | `layout` | `formal` `relaxed` `spare` `lush` `reel` `cover` | `components/Wedding/Hero.vue`, `Reel.vue`, `Cover.vue`, `CoverHeader.vue` and `wedding.css` › Layout |
 
@@ -231,7 +231,8 @@ with the invitation line written across it.
      same capitals, its name in the display face at `text-4xl`, and its note in italics. No boxes, tints
      or side rules. The place is left out when it is the venue above; a room of it is named alone, and a
      place elsewhere is one small line that opens the maps app. Dress, if given, is a line like it. Its
-     heading, "Schedule", is only for screen readers.
+     heading, "Schedule", is only for screen readers. With the `ribbon` ornament, 5 and 6 are inside
+     the ribbon frame (Motifs), the heading too where it shows.
   6. RSVP and Add to calendar, in capitals like the tabs, then one quiet line: "Invited to something not
      listed here? It will be on your RSVP." It is on every site, because shown only where there are
      private events it would tell the guests who are not invited to them.
@@ -371,6 +372,25 @@ Used sparingly. Each one has a job beyond decoration.
   title, time, place, dress, note — on an elevated card (R12). `formal` gives it a 2px primary
   rule on the left, `relaxed` rounds it, `spare` leaves one line, `lush` frames it.
 - **Ornament** (`WeddingOrnament`): at the head of the home page, each section and the footer.
+  `ribbon` draws none of these marks (`hasOrnamentMark()`), so a couple who want the frame below get
+  nothing else; there the Details divider is the hairlines and diamond.
+- **Ribbon frame** (`WeddingRibbonFrame`, the `ribbon` ornament): a hand-drawn ribbon tied in a bow at the
+  top centre, around the Schedule on the `cover` layout's Details page, heading included. Elsewhere, and in
+  every other layout, `ribbon` is the same as `none`.
+  - **Drawn, not stretched.** `shared/utils/wedding-ribbon.ts` draws it for the section's measured size: two
+    edge lines of one ribbon that turns over about once a wave, gentle waves on each side recounted to a
+    whole number for its length, rounded corners and the bow at a fixed size, so nothing distorts at any
+    width or height. A small fixed unsteadiness makes it read as pen on paper. Nothing random: one size is
+    always the same drawing.
+  - **Color:** the accent, as no other ornament is. It is a decoration a couple asked for to sit with their
+    accent words and buttons, and the accent reads on any paper the validator accepts, dark included. The
+    knot is filled with the paper.
+  - **Room:** `.wedding-ribboned` is at most 36rem wide and padded 116px at the top (the bow and its tails),
+    28px at the sides (48px from 40rem) and 44px at the foot, so no word or button touches the line. The
+    line stays inside the box, which a test holds, so it adds no sideways scroll at 320px.
+  - It is `aria-hidden` and changes no heading or reading order. It appears once the box is measured;
+    its room is there before, so nothing moves. In print it is left off with its padding, as it was
+    measured for the screen.
 - **Divider** (`WeddingDivider`): between the parts of the `cover` layout's Details page. It is the
   look's ornament, or two hairlines and a small diamond in the trim where the look has none.
 - **Draft ribbon**: an inverted bar at the very top while the wedding's `placeholders` list is

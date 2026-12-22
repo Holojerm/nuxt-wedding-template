@@ -35,7 +35,7 @@ const SCALLOPS = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 
 <template>
   <svg
-    v-if="kind !== 'none'"
+    v-if="hasOrnamentMark(kind)"
     :viewBox="kind === 'waves' ? '28 0 124 28' : '0 0 180 28'"
     fill="none"
     stroke="currentColor"

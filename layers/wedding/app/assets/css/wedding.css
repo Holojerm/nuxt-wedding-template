@@ -369,6 +369,33 @@
 .wedding-ornament {
   color: var(--wedding-trim);
 }
+/* The `ribbon` frame (components/Wedding/RibbonFrame.vue) is drawn in the accent, which
+ * reads on any paper the validator accepts. The padding keeps every word clear of it: the
+ * top is RIBBON.top + RIBBON.tails (shared/utils/wedding-ribbon.ts) and a gap, in px as the
+ * drawing is. On paper it would be measured for the screen's width, so it is left off. */
+.wedding-ribboned {
+  position: relative;
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: 116px 28px 44px;
+}
+@media (width >= 40rem) {
+  .wedding-ribboned {
+    padding-inline: 48px;
+  }
+}
+.wedding-ribbon {
+  color: var(--ui-primary);
+}
+@media print {
+  .wedding-ribboned {
+    padding: 0;
+  }
+  .wedding-ribbon {
+    display: none;
+  }
+}
 :root[data-wedding-ornament='scallop'] :is(.wedding-band, section.wedding-field) {
   position: relative;
   border-bottom-width: 0;
