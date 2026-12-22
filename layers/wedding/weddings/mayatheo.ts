@@ -1,5 +1,6 @@
 import { PRESET_LOOKS } from '../shared/utils/wedding-look'
 import type { WeddingConfig } from '../shared/utils/wedding-types'
+import { journeyMaps } from './mayatheo.journey-map'
 import { guideMap, travelMap } from './mayatheo.map'
 
 // The sample wedding: a fictional couple at a real, public venue. Copy this
@@ -29,6 +30,28 @@ export const mayatheo: WeddingConfig = {
     'Maya and Theo met in a community garden plot neither of them was any good at keeping. Seven summers and one surviving fig tree later, Theo proposed on the bench beside it.',
     'This is where the long version goes: how you met, the first apartment, the proposal. Two or three short paragraphs read best on a phone.',
   ],
+  // Where they lived, year by year: a town or a neighbourhood, never a street.
+  // `bun run map mayatheo journey` draws the map behind it.
+  journey: {
+    stops: [
+      { years: '2015', first: { name: 'Erie', position: { lat: 42.12922, lng: -80.08506 } } },
+      {
+        years: '2016–2019',
+        first: { name: 'State College', position: { lat: 40.79339, lng: -77.86 } },
+        second: { name: 'Cleveland', position: { lat: 41.4993, lng: -81.69436 } },
+        lines: ['Maya: architecture', 'Theo: nursing school'],
+      },
+      {
+        years: '2019–2024',
+        first: { name: 'Lawrenceville', position: { lat: 40.46733, lng: -79.96072 } },
+      },
+      {
+        years: '2024',
+        first: { name: 'Squirrel Hill', position: { lat: 40.43391, lng: -79.92303 } },
+      },
+    ],
+    maps: journeyMaps,
+  },
   events: [
     {
       id: 'welcome',

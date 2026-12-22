@@ -34,7 +34,8 @@ const LAYERS: ReadonlySet<string> = new Set([
 
 /** The shapes in the file, back to front. WeddingPlaceMap.vue gives each a colour. */
 export const MAP_SHAPES = ['green', 'water', 'river', 'rail', 'street', 'road', 'highway'] as const
-type Shape = (typeof MAP_SHAPES)[number]
+export type MapShape = (typeof MAP_SHAPES)[number]
+type Shape = MapShape
 
 const ROADS: Record<string, Shape> = {
   motorway: 'highway',
@@ -214,6 +215,8 @@ export interface MapDrawing {
 export function drawMapTiles(
   bounds: MapBounds,
   tiles: { z: number; x: number; y: number; bytes: Uint8Array }[],
+  /** The shapes to keep, and the least area of water or green worth drawing, in square px. */
+  { keep = MAP_SHAPES, minArea = 40 }: { keep?: readonly MapShape[]; minArea?: number } = {},
 ): MapDrawing {
   const topLeft = project({ lat: bounds.north, lng: bounds.west })
   const bottomRight = project({ lat: bounds.south, lng: bounds.east })
@@ -245,11 +248,12 @@ export function drawMapTiles(
     const toMap = (part: number[]) => part.map((value, i) => (i % 2 ? top : left) + value * size)
 
     for (const feature of readMapTile(tile.bytes, LAYERS)) {
-      const shape = shapeOf(feature)
+      const found = shapeOf(feature)
+      const shape = found && keep.includes(found) ? found : null
       if (shape && feature.kind === 'polygon') {
         for (const part of feature.parts) {
           const ring = clipRing(toMap(part), rect)
-          if (ring.length < 6 || ringArea(ring) < 40) continue
+          if (ring.length < 6 || ringArea(ring) < minArea) continue
           paths[shape].push(pathData(simplify(ring, 0.9), true))
         }
       } else if (shape) {
@@ -324,6 +328,15 @@ export function drawMapTiles(
   }
 }
 
+/**
+ * How the journey's drawings are made (DESIGN.md › The journey): shores and rivers only on the
+ * whole route, with no pond small enough to read as a speck, and the highways too on a closer one.
+ */
+export const JOURNEY_DRAWING = {
+  whole: { keep: ['water', 'river'], minArea: 1500 },
+  close: { keep: ['water', 'river', 'highway'], minArea: 200 },
+} as const satisfies Record<string, { keep: readonly MapShape[]; minArea: number }>
+
 /** The tiles that cover an area, at the closest zoom that keeps them few. */
 export function tilesFor(bounds: MapBounds): { z: number; x: number; y: number }[] {
   const topLeft = project({ lat: bounds.north, lng: bounds.west })
@@ -349,6 +362,8 @@ export async function drawMap(
     /** Names the site to the tile service, as its terms ask. */
     userAgent: string
     fetch?: typeof globalThis.fetch
+    keep?: readonly MapShape[]
+    minArea?: number
   },
 ): Promise<MapDrawing> {
   const get = async (url: string): Promise<Response> => {
@@ -383,5 +398,5 @@ export async function drawMap(
     })
     tiles.push(...(await Promise.all(batch)))
   }
-  return drawMapTiles(bounds, tiles)
+  return drawMapTiles(bounds, tiles, options)
 }

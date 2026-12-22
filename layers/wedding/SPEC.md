@@ -38,9 +38,9 @@ pages don't exist there.
 
 | Path | Purpose | Must have |
 | --- | --- | --- |
-| `/` | Landing | Names, date, venue, countdown, RSVP + add-to-calendar buttons; an "at a glance" band (when / where / dress / reply-by) right below; story; public schedule (R8). In the last 14 days before the deadline, a "N days left to reply" line; after it, the RSVP button becomes "RSVPs have closed · Email us". **Day-of mode:** across the wedding weekend the page opens with Today: the next event, its time, dress and a Directions button, then the rest of the day |
+| `/` | Landing | Names, date, venue, countdown, RSVP + add-to-calendar buttons; an "at a glance" band (when / where / dress / reply-by) right below; story; public schedule (R8). Optionally the journey: where the couple lived, year by year, beside a map the two of them travel as the guest scrolls, ending at the venue (DESIGN.md › The journey). In the last 14 days before the deadline, a "N days left to reply" line; after it, the RSVP button becomes "RSVPs have closed · Email us". **Day-of mode:** across the wedding weekend the page opens with Today: the next event, its time, dress and a Directions button, then the rest of the day |
 | `/schedule` | When and where | Public events as wall-label cards, numbered, each address a map link; local-time note; calendar download |
-| `/details` | Wedding Details | Only with the `cover` layout, whose home page is just the band of photos, a second line if the couple wrote one, the date (or a What, When and Where row with the couple's pictures) and an RSVP button. One centred column, like an invitation: a picture, the venue, the schedule (a start time, a name and a note each), and the story if there is one. It can open on the What, When and Where row instead of the picture and the venue's name. `/schedule` redirects here; in the other layouts this redirects to `/schedule` |
+| `/details` | Wedding Details | Only with the `cover` layout, whose home page is just the band of photos, a second line if the couple wrote one, the date (or a What, When and Where row with the couple's pictures) and an RSVP button, then the journey if they gave one. One centred column, like an invitation: a picture, the venue, the schedule (a start time, a name and a note each), and the story if there is one. It can open on the What, When and Where row instead of the picture and the venue's name. `/schedule` redirects here; in the other layouts this redirects to `/schedule` |
 | `/travel` | Getting there | Laid out like Nearby: the venue card with links to a map and the venue's own site, beside a map of the venue and the places to stay; then the places to stay as numbered rows (area, two lines of the note, Map and "Book a room", an optional photo), and the transit lines. Complete without a map or photos |
 | `/registry` | Gifts | Intro; outbound links. Works with zero links |
 | `/faq` | Questions | Dress code explained, kids, plus-ones, accessibility, photos, deadline. Plain text, searchable |
@@ -139,7 +139,7 @@ Rotating the token signs out every device.
 | --- | --- | --- |
 | Names, date, venue, story, events, travel, registry, FAQ, look, deadline | `weddings/<slug>.ts` (typed `WeddingConfig`) | a commit or PR |
 | Guest list, aliases, RSVPs, notes, addresses | D1: `wedding_households`, `wedding_guests`, `wedding_guest_aliases`, `wedding_responses` | `/manage` and guests |
-| Photos, share image, Nearby guide, the Nearby and Travel maps | `public/weddings/<slug>/`, listed in the config | a PR |
+| Photos, share image, Nearby guide, the Nearby, Travel and journey maps, the journey's figures | `public/weddings/<slug>/`, listed in the config | a PR |
 
 Content in code keeps v1 small and versioned; the couple rarely changes it, and a PR is a fine
 approval step. Event ids are stored with every RSVP, so **never rename an event id after
