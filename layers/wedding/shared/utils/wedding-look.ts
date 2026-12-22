@@ -32,7 +32,19 @@ export type WeddingType =
   | 'plain'
   | 'handwritten'
   | 'engraved'
-export type WeddingOrnament = 'none' | 'rules' | 'sprig' | 'deco' | 'scallop' | 'stars' | 'waves'
+export type WeddingOrnament =
+  | 'none'
+  | 'rules'
+  | 'sprig'
+  | 'deco'
+  | 'scallop'
+  | 'stars'
+  | 'waves'
+  | 'ribbon'
+
+/** Whether the ornament draws its small mark at the heads of pages. `ribbon` only frames the schedule. */
+export const hasOrnamentMark = (ornament: WeddingOrnament): boolean =>
+  ornament !== 'none' && ornament !== 'ribbon'
 export type WeddingFrame = 'mat' | 'plain' | 'arch' | 'print'
 export type WeddingLayout = 'formal' | 'relaxed' | 'spare' | 'lush' | 'reel' | 'cover'
 
@@ -84,6 +96,8 @@ export const LOOK_CHOICES = {
     scallop: 'A row of scallops, which also edges the tinted bands. Playful, retro, sunny.',
     stars: 'A few four-pointed stars on a fine line. Winter, evening, the night sky.',
     waves: 'Loose hand-drawn waves. Coast, lakes, islands.',
+    ribbon:
+      'A hand-drawn ribbon tied in a bow at the top, in the accent color, around the schedule on the cover layout’s Wedding Details page. Nothing anywhere else: in the other layouts it is the same as none.',
   },
   frame: {
     mat: 'Each photo in a bordered mat with a plate number, like a museum catalogue.',
@@ -539,7 +553,7 @@ function describeField({ palette: chosen, ornament }: WeddingLook): string {
     ...(luminance(accent) > luminance(paper)
       ? ['The page is dark but this block is light, and on the home page it fills the first screen.']
       : []),
-    ...(drawn === trim || ornament === 'none'
+    ...(drawn === trim || !hasOrnamentMark(ornament)
       ? []
       : [`${sentence(colorName(trim))} would not show on it, so the ornament there is ${colorName(drawn)}.`]),
   ].join(' ')
