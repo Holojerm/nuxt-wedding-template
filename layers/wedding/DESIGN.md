@@ -32,8 +32,9 @@ rule there is scoped to a `data-wedding-*` attribute on `<html>`, which only
    numbering, not illustrations (R11, R12).
 6. **Quiet by default.** No ads, no countdown animations, no autoplaying music, no parallax. The
    only motion is NuxtUI's own (focus, hover and the menu sliding in, R9) and the `reel` and `cover`
-   layouts' band of photos, which a couple chooses, drifts slowly and pauses at a tap. All of it
-   stops under `prefers-reduced-motion`.
+   layouts' band of photos, which a couple chooses, drifts slowly and pauses at a tap, and the
+   journey's map (The journey), which a couple also chooses and which moves only as far as the guest
+   scrolls. All of it stops under `prefers-reduced-motion`.
 
 ---
 
@@ -189,7 +190,8 @@ with the invitation line written across it.
   RSVP.
 - **Home page:** the reel's band with the invitation line (47% of the screen rather than 52%, for the
   taller header), then the announcement, if there is one (below), then the date, or What, When and Where (below) in its place, and one RSVP button, or
-  "RSVPs have closed · Email us" after the deadline. Nothing else: no venue, countdown, calendar button, deadline nudge or Today. The names
+  "RSVPs have closed · Email us" after the deadline, then the journey if the couple gave one (The journey), below the
+  first screen. Nothing else: no venue, countdown, calendar button, deadline nudge or Today. The names
   are in the header just above, so the `<h1>` is only for screen readers and for print. The footer is
   the contact line and the site's links, as its names and date would repeat the page. The band's
   photos are chosen as for `reel`. With none, the line is written in the ink on the paper, under the
@@ -434,7 +436,10 @@ of it:
 - No page scrolls sideways at 320px, whatever the couple's names or venue: their names and
   the venue are set smaller to fit (`wedding-names`, `wedding-fit`), and any other long word breaks.
 - Nothing moves on its own except the `reel` and `cover` layouts' band of photos, which pauses at a tap and never
-  moves under `prefers-reduced-motion`.
+  moves under `prefers-reduced-motion`. The journey's map moves only with the guest's own scrolling, and under
+  `prefers-reduced-motion` stands still.
+- What a picture shows is also words on the page: the journey's map is hidden from screen readers because its
+  stops are an ordered list that reads on its own.
 - A guest never sees a raw error. `guestErrorMessage()` passes on a sentence the API wrote for
   them and replaces everything else.
 - After submitting, the page reads every answer back so mistakes are caught before the day
@@ -569,6 +574,48 @@ its own drawing of its own places, so a hotel downtown does not shrink the Nearb
   has its `area` in the list.
 - **Credit:** "© OpenMapTiles, data from OpenStreetMap", linked, always visible under the map. The
   data's licenses require it.
+
+---
+
+## The journey
+
+`WeddingJourney` (`journey` in the content): where the couple lived, year by year, as a chronology
+beside a drawn map on which the two of them travel as the guest scrolls. It is opt-in, and a site
+without it is unchanged. Every word in it is the couple's or the site's: places, years and up to
+three short lines a stop. It is never filled in for a couple.
+
+- **Where:** on the home page under everything else; on the `cover` layout, under the RSVP button,
+  so the first screen is unchanged. Heading "How we got here", in the display face.
+- **The stops** are an `<ol>`: the years in small spaced capitals, the place in the display face at
+  `text-4xl`, and the couple's lines in the running face at `text-lg`. A stop apart names both places,
+  each with its person's name in small capitals. They read as plain text with no script, and a screen
+  reader hears "2016–2019. Maya in State College. Theo in Cleveland." The stop being read is full
+  ink and the others are 35%; its words hold in place while it is read.
+- **The last stop is the wedding**, when the venue has a position: the date as the page writes it, the
+  venue's name and `city`, marked on the map by a small heart in the accent. These are the site's own
+  facts, so there is nothing to type.
+- **Layout:** from 48rem the stops are the left two fifths and the map the right three, held in view
+  beside them. Below 48rem the map is held under the header at 42% of the screen and the stops pass
+  beneath it, fading into the paper. No sideways scroll at 320px.
+- **The map** is drawn on a canvas from the engine's own drawings (The maps), in pencil: shores twice,
+  a hair apart, in the ink at 55% and 20%, water hatched in screen space, rivers at 40%. The whole route
+  has shores and rivers only, and no pond small enough to be a speck; a closer drawing, for stops near
+  each other, adds highways at 6%. The view eases from one stop to the next, out over both and in again.
+  On a phone its foot fades into the paper; from 48rem all four edges do.
+- **The two of them** are the couple's own drawings, one each (`figures`): a full-length figure stands 84px
+  (58px on a phone) and anything squarer, such as a locket, 48px (38px). Without one, a 2rem disc with
+  their initial, in the accent and the trim. In one place they stand side by side, overlapping a little.
+- **Moves** are dotted lines in the accent along a gentle arc. Only the latest is strong; older ones fade
+  to 22%, so the map never carries more than one strong line. **Apart**, the second visits the first and
+  goes home, then the first visits the second, each leaving a short dashed trail in the trim that
+  follows them back. A stop apart is twice as long to scroll through, for the visits.
+- **Motion** is tied to the scroll position and runs both ways; nothing moves by itself. Under
+  `prefers-reduced-motion` the map stands still with the whole route, every place named and every
+  move drawn, and nothing is held in view. In print the map is left out.
+- **Speed:** the stops are in the first HTML. The map's script and drawings load only when the
+  section is a screen away, from the site's own origin, and redraw the map only when the view
+  changes; the figures are lazy.
+- **Credit:** "© OpenMapTiles, data from OpenStreetMap" under the map, as on the other maps.
 
 ---
 

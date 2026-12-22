@@ -163,6 +163,28 @@ or `travelMap` with the file's path as `src`. When the bounds still equal the st
 (`sameBounds()`), the drawing is current. The path has to be on the site's own origin, because
 browsers refuse `<use>` from any other.
 
+### The journey
+
+`journey` puts where the couple lived, year by year, on the home page: the stops beside a map on
+which the two of them travel as a guest scrolls (DESIGN.md › The journey). Each stop is the years
+and where the first of the couple (`couple.first`) was; a `second` place means they lived apart,
+and up to three short `lines` are the couple's own words. A town or a neighbourhood, never a street.
+With a `position` on `venue` it ends at the wedding. `figures` gives each of them a drawing of their
+own (a full-length figure or something small, such as a locket); without one, their initial.
+`journeyProblems()` says what stops one from being drawn.
+
+```bash
+bun run map <slug> journey
+```
+
+This writes `public/weddings/<slug>/journey-map-*.svg` and `journeyMaps` in
+`weddings/<slug>.journey-map.ts`; set it as `journey.maps`. The first drawing is the whole route and
+the rest are closer ones where stops are near each other. A host that keeps weddings elsewhere
+calls `journeyDrawings(journeyToWedding(wedding, '').journey)` for the areas and draws each with
+`drawMap(bounds, { userAgent, ...JOURNEY_DRAWING.whole })` for the first and
+`JOURNEY_DRAWING.close` for the rest. The
+page reads the drawings with `fetch()`, so they too must be on the site's own origin.
+
 ## Letters that open later (optional)
 
 Set `letters: { url, opensOn }` in a wedding's file to print cards that ask guests to write

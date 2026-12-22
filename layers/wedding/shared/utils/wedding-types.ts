@@ -128,6 +128,49 @@ export interface WeddingMap {
   labels: { name: string; x: number; y: number; kind: 'place' | 'water' }[]
 }
 
+/** A place on the home page's map of the couple's years together. */
+export interface JourneyPlace {
+  /** As a friend would say it: a town or a neighbourhood, never a street. */
+  name: string
+  position: WeddingPosition
+}
+
+/** One stretch of the couple's years together: where each of them was. */
+export interface JourneyStop {
+  /** As the couple write it: "2017", "2018–2020". */
+  years: string
+  /** Where the first of the couple (`couple.first`) was. */
+  first: JourneyPlace
+  /** Where the second was, when they lived apart. Left out, both were at `first`. */
+  second?: JourneyPlace
+  /** Up to three short lines of the couple's own, such as "Theo: law school". */
+  lines?: string[]
+}
+
+/** A drawing of one of the couple alone, full length: dark lines on white or transparent. */
+export interface JourneyFigure {
+  src: string
+  width: number
+  height: number
+}
+
+/**
+ * The home page's map of the couple's years together: the stops down one side and a drawn map
+ * beside them, where the two of them travel as a guest scrolls. DESIGN.md › The journey.
+ */
+export interface WeddingJourney {
+  /** In order, oldest first. */
+  stops: JourneyStop[]
+  /** Each of them on the map. Without a figure, a disc with their initial. */
+  figures?: { first?: JourneyFigure; second?: JourneyFigure }
+  /**
+   * The drawings behind it, made by `journeyDrawings()` and server/utils/wedding-map-draw.ts: the
+   * whole route first, then closer ones where stops are near each other. Without them the map is
+   * plain paper with the places on it.
+   */
+  maps?: WeddingMap[]
+}
+
 export interface MailingAddress {
   line1: string
   line2: string
@@ -173,6 +216,8 @@ export interface WeddingConfig {
    */
   rowPage?: RowPage
   story: string[]
+  /** Optional: where the couple lived, year by year, drawn as a map on the home page. */
+  journey?: WeddingJourney
   events: WeddingEvent[]
   travel: { intro: string; hotels: WeddingHotel[]; gettingThere: string[] }
   registry: { intro: string; links: WeddingRegistry[] }

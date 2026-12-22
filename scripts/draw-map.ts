@@ -1,10 +1,13 @@
-// Draws the Nearby and Travel maps for a wedding kept as a file:
-// `bun run map <slug>`. Run it again after changing a position. README.md › The maps.
+// Draws the Nearby and Travel maps into `<slug>.map.ts`, and the journey's into
+// `<slug>.journey-map.ts`, for a wedding kept as a file: `bun run map <slug>`, or
+// `bun run map <slug> journey` for the journey's alone. Run it again after changing a
+// position. README.md › The maps.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-import { drawMap } from '../layers/wedding/server/utils/wedding-map-draw'
+import { drawMap, JOURNEY_DRAWING } from '../layers/wedding/server/utils/wedding-map-draw'
 import { weddingBySlug } from '../layers/wedding/shared/utils/wedding'
+import { journeyDrawings, journeyToWedding } from '../layers/wedding/shared/utils/wedding-journey'
 import {
   guideMapBounds,
   numberGuide,
@@ -16,6 +19,7 @@ import {
 import type { WeddingMap } from '../layers/wedding/shared/utils/wedding-types'
 
 const slug = process.argv[2] ?? ''
+const only = process.argv[3]
 const wedding = weddingBySlug(slug)
 if (!wedding) throw new Error(`No wedding called "${slug}" in layers/wedding/weddings`)
 
@@ -32,19 +36,26 @@ const wanted = [
     bounds: travelMapBounds(wedding.venue.position, wedding.travel),
     places: (map: WeddingMap) => numberStays(wedding.travel, map),
   },
-].filter((map): map is typeof map & { bounds: MapBounds } => !!map.bounds)
-if (!wanted.length) {
-  throw new Error('Give `venue` and at least one Nearby place or place to stay a `position` first')
+]
+  .filter((map): map is typeof map & { bounds: MapBounds } => !!map.bounds)
+  .filter(() => only !== 'journey')
+// The journey ends at the venue, so its drawings take the venue in.
+const journeyAreas = wedding.journey
+  ? journeyDrawings(journeyToWedding({ ...wedding, journey: wedding.journey }, '').journey)
+  : []
+if (!wanted.length && !journeyAreas.length) {
+  throw new Error(
+    'Give `venue` and at least one Nearby place or place to stay a `position`, or add a `journey`, first',
+  )
 }
+// The tile service asks every caller to name itself.
+const userAgent = process.env.MAP_USER_AGENT ?? 'nuxt-wedding-template'
 
 const at = (path: string) => fileURLToPath(new URL(`../${path}`, import.meta.url))
 mkdirSync(at(`public/weddings/${slug}`), { recursive: true })
 const written: string[] = []
 for (const { name, file, bounds, places } of wanted) {
-  // The tile service asks every caller to name itself.
-  const { svg, map } = await drawMap(bounds, {
-    userAgent: process.env.MAP_USER_AGENT ?? 'nuxt-wedding-template',
-  })
+  const { svg, map } = await drawMap(bounds, { userAgent })
   const src = `/weddings/${slug}/${file}`
   const drawn: WeddingMap = { src, ...map }
   writeFileSync(at(`public${src}`), svg)
@@ -55,11 +66,26 @@ for (const { name, file, bounds, places } of wanted) {
     `Drew ${src} with ${entries.length - off.length} pins.${off.length ? ` Without one: ${off.join(', ')}.` : ''}`,
   )
 }
-writeFileSync(
-  at(`layers/wedding/weddings/${slug}.map.ts`),
-  `// Written by \`bun run map ${slug}\`. Do not edit.
+const journeyMaps: WeddingMap[] = []
+for (const [i, bounds] of journeyAreas.entries()) {
+  const { svg, map } = await drawMap(bounds, {
+    userAgent,
+    ...(i === 0 ? JOURNEY_DRAWING.whole : JOURNEY_DRAWING.close),
+  })
+  const src = `/weddings/${slug}/journey-map-${i + 1}.svg`
+  writeFileSync(at(`public${src}`), svg)
+  journeyMaps.push({ src, ...map, labels: map.labels.filter((label) => label.kind === 'water') })
+  console.warn(`Drew ${src}.`)
+}
+const header = `// Written by \`bun run map ${slug}\`. Do not edit.
 import type { WeddingMap } from '../shared/utils/wedding-types'
-
-${written.join('\n\n')}
-`,
-)
+`
+if (written.length) {
+  writeFileSync(at(`layers/wedding/weddings/${slug}.map.ts`), `${header}\n${written.join('\n\n')}\n`)
+}
+if (journeyMaps.length) {
+  writeFileSync(
+    at(`layers/wedding/weddings/${slug}.journey-map.ts`),
+    `${header}\nexport const journeyMaps: WeddingMap[] = ${JSON.stringify(journeyMaps, null, 2)}\n`,
+  )
+}
