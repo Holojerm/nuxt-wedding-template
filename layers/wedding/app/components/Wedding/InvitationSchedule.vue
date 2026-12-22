@@ -5,12 +5,15 @@ import type { WeddingConfig } from '../../../shared/utils/wedding-types'
 // The line at the end is on every site, private events or not: shown only where
 // there are some, it would tell the guests who are not invited to them.
 // `titled` prints the heading, which is otherwise only for screen readers.
+// The `ribbon` ornament draws its frame around all of it, heading included.
 const props = defineProps<{ wedding: WeddingConfig; titled?: boolean }>()
 const days = computed(() => scheduleDays(props.wedding))
+const ribboned = computed(() => props.wedding.look.ornament === 'ribbon')
 </script>
 
 <template>
-  <section aria-labelledby="weekend">
+  <section aria-labelledby="weekend" :class="{ 'wedding-ribboned': ribboned }">
+    <WeddingRibbonFrame v-if="ribboned" />
     <h2
       id="weekend"
       :class="titled ? 'wedding-schedule-title mb-8 text-highlighted' : 'sr-only'"
