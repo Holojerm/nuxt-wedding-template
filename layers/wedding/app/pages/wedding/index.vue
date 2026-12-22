@@ -111,6 +111,13 @@ const nudge =
 
     <WeddingStory :story="wedding.story" :number="1" class="py-20" />
 
+    <WeddingJourney
+      v-if="wedding.journey?.stops.length"
+      :journey="wedding.journey"
+      :when="dateLine"
+      class="pb-20"
+    />
+
     <WeddingVenue v-if="venueShown" :wedding="wedding" :number="2" />
 
     <section aria-labelledby="weekend" class="wedding-column mx-auto max-w-2xl px-4 pb-24 sm:px-6">

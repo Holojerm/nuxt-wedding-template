@@ -1020,3 +1020,213 @@
 .wedding-labels {
   page: wedding-labels;
 }
+
+/* ── The journey ──────────────────────────────────────────────────────────── */
+/* Where the couple lived, year by year (Journey.vue): the stops down the left and the map
+ * held beside them; on a phone the map is held under the header and the stops pass beneath
+ * it. Each stop is tall enough that reading it is a stretch of scrolling, and one apart
+ * from the other is taller, for the visits. DESIGN.md › The journey. */
+.wedding-journey {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 4rem 1rem 2rem;
+}
+.wedding-journey-title {
+  text-align: center;
+  font-size: var(--text-5xl);
+  line-height: 1.2;
+}
+.wedding-journey-body {
+  display: grid;
+  margin-top: 1.5rem;
+}
+.wedding-journey-map-wrap {
+  position: sticky;
+  top: var(--ui-header-height);
+  z-index: 1;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  background: var(--ui-bg);
+}
+/* The stops pass under the map into the paper, with no hard edge. */
+.wedding-journey-map-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 2rem;
+  background: linear-gradient(var(--ui-bg), transparent);
+  pointer-events: none;
+}
+.wedding-journey-map {
+  position: relative;
+  height: 42svh;
+  min-height: 15rem;
+  overflow: hidden;
+}
+.wedding-journey-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wedding-journey-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* design-check-ignore: names on a drawing, laid out at a fixed size like the maps' */
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ui-text-toned);
+  opacity: 0;
+  pointer-events: none;
+  text-shadow:
+    0 0 2px var(--ui-bg),
+    0 0 2px var(--ui-bg),
+    0 0 4px var(--ui-bg);
+  transition: opacity 0.25s;
+}
+.wedding-journey-figure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.wedding-journey-disc {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid currentColor;
+  border-radius: 9999px;
+  background: var(--ui-bg);
+  font-family: var(--font-display, inherit);
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+.wedding-journey-credit {
+  padding-block: 0.25rem;
+  text-align: right;
+  font-size: var(--text-xs);
+  color: var(--ui-text-muted);
+}
+.wedding-journey-stop {
+  min-height: 62svh;
+  padding-block: 2rem 4rem;
+  text-align: center;
+}
+.wedding-journey-stop[data-apart] {
+  min-height: 170svh;
+}
+/* The words stay in view, under the map, for as long as their stop is read. */
+.wedding-journey-words {
+  position: sticky;
+  top: calc(var(--ui-header-height) + max(42svh, 15rem) + 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  max-width: 26rem;
+  margin-inline: auto;
+  transition: opacity 0.3s;
+}
+.wedding-journey[data-live] .wedding-journey-stop:not([data-current]) .wedding-journey-words {
+  opacity: 0.35;
+}
+.wedding-journey-years {
+  font-size: var(--text-sm);
+  letter-spacing: 0.16em;
+}
+.wedding-journey-where {
+  display: flex;
+  flex-direction: column;
+}
+.wedding-journey-place {
+  font-size: var(--text-4xl);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.wedding-journey-who {
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+}
+.wedding-journey-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  font-size: var(--text-lg);
+}
+@media (width >= 48rem) {
+  .wedding-journey {
+    padding-inline: 1.5rem;
+  }
+  .wedding-journey-body {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 3rem;
+  }
+  .wedding-journey-map-wrap {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: start;
+    top: calc(var(--ui-header-height) + 1.5rem);
+    margin-inline: 0;
+    padding-inline: 0;
+    background: none;
+  }
+  .wedding-journey-map-wrap::after {
+    content: none;
+  }
+  .wedding-journey-map {
+    height: calc(100svh - var(--ui-header-height) - 4.5rem);
+    /* The drawing fades into the paper rather than stopping at a box. */
+    mask-image:
+      linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+      linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+    mask-composite: intersect;
+  }
+  .wedding-journey-stops {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .wedding-journey-stop {
+    min-height: 80svh;
+    padding-top: 20svh;
+    text-align: left;
+  }
+  .wedding-journey-words {
+    top: calc(50svh - 5rem);
+    margin-inline: 0;
+  }
+  .wedding-journey-stop[data-apart] {
+    min-height: 200svh;
+  }
+}
+/* Still: the whole route at once, held nowhere, and the stops close together. */
+@media (prefers-reduced-motion: reduce) {
+  .wedding-journey-map-wrap,
+  .wedding-journey-words {
+    position: relative;
+    top: auto;
+  }
+  .wedding-journey-stop,
+  .wedding-journey-stop[data-apart] {
+    min-height: 0;
+    padding-block: 1.25rem;
+  }
+}
+@media print {
+  .wedding-journey-map-wrap {
+    display: none;
+  }
+  .wedding-journey-stop,
+  .wedding-journey-stop[data-apart] {
+    min-height: 0;
+    padding-block: 0.75rem;
+  }
+}
+/* A figure is dark lines on a clear ground; on dark paper the lines turn light. */
+.wedding-journey-figure-dark {
+  filter: invert(1);
+}
