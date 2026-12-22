@@ -186,6 +186,7 @@ onMounted(() => {
         waterCtx.globalCompositeOperation = 'source-over'
         waterCtx.clearRect(0, 0, water.width, water.height)
         place(waterCtx)
+        // A mask the water's hatching is cut to, never seen: design-check-ignore
         waterCtx.fillStyle = '#000'
         waterCtx.fill(sea)
         waterCtx.setTransform(1, 0, 0, 1, 0, 0)

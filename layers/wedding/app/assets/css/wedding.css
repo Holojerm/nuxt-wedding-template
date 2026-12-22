@@ -1182,8 +1182,8 @@
     height: calc(100svh - var(--ui-header-height) - 4.5rem);
     /* The drawing fades into the paper rather than stopping at a box. */
     mask-image:
-      linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
-      linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+      linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), /* a mask, not a color: design-check-ignore */
+      linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent); /* design-check-ignore */
     mask-composite: intersect;
   }
   .wedding-journey-stops {
