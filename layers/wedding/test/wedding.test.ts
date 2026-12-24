@@ -610,7 +610,7 @@ describe('wedding email', () => {
       message: '<script>alert(1)</script>',
     })
     const [saved] = await listHouseholds(db, wedding.slug)
-    const mail = rsvpConfirmationMail(wedding, saved!, 'https://mayatheo.example.com')
+    const mail = rsvpConfirmationMail(wedding, saved!, 'https://mayatheo.example.com', true)
     expect(mail?.to).toEqual(['sam@example.com'])
     expect(mail?.html).toContain(`/rsvp?code=${saved!.inviteCode}`)
     expect(mail?.html).toContain('Attending · Fish')

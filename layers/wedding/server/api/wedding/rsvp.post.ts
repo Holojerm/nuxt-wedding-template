@@ -51,8 +51,9 @@ export default defineEventHandler(async (event) => {
   // Awaited, not deferred: one batch call, and a send that silently never
   // happened is worse than a slower button. sendWeddingMail() never throws.
   const origin = weddingOrigin(event)
+  const withCode = before !== null && codeCanGoTo(before, household.email)
   const mails = [
-    rsvpConfirmationMail(wedding, household, origin),
+    rsvpConfirmationMail(wedding, household, origin, withCode),
     coupleNoticeMail(wedding, household, origin, before?.respondedAt === null),
   ].filter((m) => m !== null)
   const emailed = (await sendWeddingMail(wedding, mails)) > 0 && Boolean(household.email)

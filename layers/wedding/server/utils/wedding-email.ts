@@ -182,13 +182,29 @@ function answerBlocks(events: WeddingEvent[], household: HouseholdView, timeZone
   }))
 }
 
-const rsvpLink = (origin: string, household: HouseholdView) =>
-  `${origin}/rsvp?code=${household.inviteCode}`
+/**
+ * Whether mail to `email` may carry the household's invite code. The code opens
+ * the household's mailing address, while a name is enough to open either guest
+ * form, so only an address the couple entered gets it: the one stored while
+ * neither form had been sent.
+ */
+export function codeCanGoTo(stored: HouseholdView, email: string | null): boolean {
+  return (
+    email !== null &&
+    stored.email === email &&
+    stored.respondedAt === null &&
+    stored.addressUpdatedAt === null
+  )
+}
+
+const rsvpLink = (origin: string, household: HouseholdView, withCode: boolean) =>
+  withCode ? `${origin}/rsvp?code=${household.inviteCode}` : `${origin}/rsvp`
 
 export function rsvpConfirmationMail(
   wedding: WeddingConfig,
   household: HouseholdView,
   origin: string,
+  withCode: boolean,
 ): WeddingMail | null {
   if (!household.email) return null
   const events = eventsForHousehold(wedding, household.invitedEventIds)
@@ -199,11 +215,13 @@ export function rsvpConfirmationMail(
       ...answerBlocks(events, household, wedding.timeZone),
       {
         paragraphs: [
-          `Add your events to your calendar: ${origin}/wedding.ics?code=${household.inviteCode}`,
+          withCode
+            ? `Add your events to your calendar: ${origin}/wedding.ics?code=${household.inviteCode}`
+            : 'To change your answers or add your events to your calendar, find your invitation again with your name or the code printed on it.',
         ],
       },
     ],
-    button: { label: 'Change your answers', url: rsvpLink(origin, household) },
+    button: { label: 'Change your answers', url: rsvpLink(origin, household, withCode) },
     footnote: wedding.rsvp.deadline
       ? `You can change your answers until ${formatPlainDate(wedding.rsvp.deadline)}. Reply to this email with any questions.`
       : 'Reply to this email with any questions.',
@@ -249,6 +267,7 @@ export function reminderMail(
   origin: string,
 ): WeddingMail | null {
   if (!household.email) return null
+  const withCode = codeCanGoTo(household, household.email)
   const opts = {
     title: `${household.label}, will you join us?`,
     blocks: [
@@ -257,11 +276,13 @@ export function reminderMail(
           wedding.rsvp.deadline
             ? `We’re finalizing numbers and would love to hear from you by ${formatPlainDate(wedding.rsvp.deadline)}.`
             : 'We’re finalizing numbers and would love to hear from you.',
-          'The link below opens your invitation; it takes about a minute.',
+          withCode
+            ? 'The link below opens your invitation; it takes about a minute.'
+            : 'Open the link below and find your invitation by name; it takes about a minute.',
         ],
       },
     ],
-    button: { label: 'RSVP now', url: rsvpLink(origin, household) },
+    button: { label: 'RSVP now', url: rsvpLink(origin, household, withCode) },
     footnote: 'Already replied by phone or in person? Reply to this email and we’ll mark it down.',
   }
   return {

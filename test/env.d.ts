@@ -5,7 +5,6 @@ declare global {
   namespace Cloudflare {
     interface Env {
       DB: D1Database
-      KV: KVNamespace
       /** Migrations read from server/db/migrations, applied by test/setup.ts. */
       TEST_MIGRATIONS: D1Migration[]
     }

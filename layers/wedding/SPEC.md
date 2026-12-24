@@ -51,7 +51,7 @@ pages don't exist there.
 | `/manage` | Couple's back office | See Admin below. Never linked from public pages |
 | `/labels` | Printing | Avery 5160 address labels (30 per letter sheet) from collected addresses; country omitted for domestic mail |
 | `/qr-sheet` | Printing | Every household's RSVP or address link as a cut-out QR card (`?link=rsvp\|address`) |
-| `/wedding.ics` | Calendar | Every public event, one file for Apple / Google / Outlook. `?code=` or `?h=` adds the household's private events; the RSVP confirmation (page and email) links to that version |
+| `/wedding.ics` | Calendar | Every public event, one file for Apple / Google / Outlook. `?code=` or `?h=` adds the household's private events; the RSVP confirmation page links to that version, and so does the email when it may carry the code (Privacy model) |
 
 Private events (a brunch, a rehearsal dinner) never appear on public pages. Invited households
 see them on their RSVP (R4).
@@ -71,7 +71,7 @@ see them on their RSVP (R4).
 3. **Code typed by hand.** Six characters, no 0/O/1/I/L.
 
 A miss shows "We couldn't find that name" plus the couple's email (R2). Lookups are rate-limited
-per IP (20 per 10 minutes).
+per IP (20 per 10 minutes, shared with `/wedding.ics?code=` and `?h=`).
 
 **Answer.** One form for the whole household. Per person, per event they're invited to: two big
 buttons, "Joyfully accepts" / "Regretfully declines". If attending an event with meals, a
@@ -87,7 +87,7 @@ guest can come back any time before the deadline, find themselves the same way, 
 
 **Confirm by email.** The form offers a copy only when the site can send mail. If the household
 has an email (stored or typed on the form), it gets a copy of every answer with a "Change your
-answers" button to its personal link. Everyone in the config's `rsvp.notifyEmails` gets a notice
+answers" button. Everyone in the config's `rsvp.notifyEmails` gets a notice
 per reply, quoting the household's note. Emails send as the couple ("Maya & Theo"), reply-to the
 contact email, and never block saving.
 
@@ -102,6 +102,8 @@ the config.
 - The guest view never includes the household's email, invite code or aliases, because a name
   lookup can match a namesake's household. A stored mailing address is shown back only to someone
   who arrived with the household's code.
+- Mail carries the code only to an address the couple entered, while the household has sent
+  neither guest form. Anyone else's copy links to `/rsvp`, where they look themselves up.
 - Every query filters on the wedding slug resolved from the request's **host**, never from the
   request body. One deployment can serve several weddings with no way to reach another couple's
   list.

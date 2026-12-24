@@ -28,7 +28,7 @@ Cloudflare Workers' free tier. No ads, no upsells, no guest accounts.
 - A look of your own from five choices (palette, type, ornament, photo frame, layout), checked for
   contrast. [`DESIGN.md`](layers/wedding/DESIGN.md#looks) shows nine.
 
-Stack: Nuxt 4, NuxtUI, D1 (SQLite) via Drizzle, KV for rate limiting. The whole product is one
+Stack: Nuxt 4, NuxtUI, D1 (SQLite) via Drizzle. The whole product is one
 Nuxt layer, [`layers/wedding`](layers/wedding): [README](layers/wedding/README.md) ·
 [product spec](layers/wedding/SPEC.md) · [design system](layers/wedding/DESIGN.md).
 
@@ -54,10 +54,9 @@ You need a free Cloudflare account and [bun](https://bun.sh).
 ```bash
 bunx wrangler login
 bunx wrangler d1 create my-wedding-db
-bunx wrangler kv namespace create my-wedding-kv
 ```
 
-Put the two ids those commands print into `wrangler.toml`, set `name` and `database_name` there
+Put the id that prints into `wrangler.toml`, set `name` and `database_name` there
 (and the database name in `package.json`'s `db:migrate:remote`), add your hostname to `hosts`
 in your wedding config, then:
 

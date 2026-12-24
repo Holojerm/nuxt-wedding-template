@@ -8,7 +8,7 @@ to Cloudflare. This repo is the layer's source of truth.
   `weddings/index.ts`. Photos go in `public/weddings/<slug>/`.
 - **Read first:** `layers/wedding/README.md` (operations), `SPEC.md` (product), `DESIGN.md`
   (design system; change a value there before changing `wedding.css`).
-- Host seams the layer needs: `server/utils/rate-limit.ts` (KV counter),
+- Host seams the layer needs: `server/utils/rate-limit.ts` (D1 counter),
   `server/utils/public-routes.ts` (no-op, as there are no sessions), `app/composables/useSeo.ts`.
 - Event ids are stored with every RSVP. Never rename one after invitations go out.
 - The engine stays free of any one couple's names, domains or venue. Those belong in `weddings/`.

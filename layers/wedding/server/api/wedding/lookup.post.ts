@@ -10,7 +10,7 @@ const bodySchema = z.union([
 // standing between the guest list and anyone who can guess names.
 export default defineEventHandler(async (event) => {
   const wedding = requireWedding(event)
-  await rateLimit(event, { name: `wedding-lookup:${wedding.slug}`, limit: 20, windowSeconds: 600 })
+  await limitInvitationLookups(event, wedding)
   const body = await readValidatedBody(event, bodySchema.parse)
   const about = { closed: rsvpClosed(wedding), emailsCopy: weddingEmailEnabled() }
 
