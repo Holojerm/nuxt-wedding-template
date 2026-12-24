@@ -46,6 +46,11 @@ export function requireWedding(event: H3Event): WeddingConfig {
   return wedding
 }
 
+/** One budget per client for every way to look up an invitation, whichever route it goes through. */
+export async function limitInvitationLookups(event: H3Event, wedding: WeddingConfig) {
+  await rateLimit(event, { name: `wedding-lookup:${wedding.slug}`, limit: 20, windowSeconds: 600 })
+}
+
 /** The site's public address, for links in mail and calendars: the origin plus any mount path. */
 export function weddingOrigin(event: H3Event): string {
   return `${getRequestURL(event).origin}${event.context.weddingBase ?? ''}`

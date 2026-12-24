@@ -5,13 +5,6 @@ export default defineNuxtConfig({
 
   hub: {
     db: 'sqlite',
-    kv: true,
-  },
-
-  // `nuxt dev` runs on Nitro 3's Node runner, which has no Cloudflare
-  // bindings: every KV read would throw `Invalid binding KV`. Dev keeps KV on disk.
-  $development: {
-    hub: { kv: { driver: 'fs-lite', base: '.data/kv' } },
   },
 
   app: {
