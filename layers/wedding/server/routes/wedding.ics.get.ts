@@ -3,12 +3,15 @@ import { icsDate, icsText } from '../utils/wedding-ics'
 // "Add to calendar". One file works for Apple, Google and Outlook. Without a
 // household it lists public events only, because the plain link is shareable;
 // `?code=` (from the confirmation email) or `?h=` (the household id the RSVP
-// page holds) adds the private events that household is invited to.
+// page holds) adds the private events that household is invited to. Those two
+// are lookups, so they spend the lookup budget, and a miss answers like a hit.
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export default defineEventHandler(async (event) => {
   const wedding = requireWedding(event)
   const query = getQuery(event)
+  const personal = Boolean(query.code || query.h)
+  if (personal) await limitInvitationLookups(event, wedding)
   const household =
     typeof query.code === 'string' && query.code
       ? await findByCode(db, wedding.slug, query.code)
@@ -44,7 +47,7 @@ export default defineEventHandler(async (event) => {
   setResponseHeaders(event, {
     'Content-Type': 'text/calendar; charset=utf-8',
     'Content-Disposition': `attachment; filename="${wedding.slug}.ics"`,
-    'Cache-Control': household ? 'private, no-store' : 'public, max-age=300',
+    'Cache-Control': personal ? 'private, no-store' : 'public, max-age=300',
   })
   return lines.join('\r\n')
 })
